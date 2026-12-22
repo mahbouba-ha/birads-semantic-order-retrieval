@@ -14,7 +14,7 @@ feature bank is kept, on Google Drive.
 | --- | --- | --- | --- |
 | 0. Descriptor checks, pilot selection, H1 power | anywhere (done) | no | `results/protocol_descriptor_only/` |
 | 1. CSV-to-IDC mapping | anywhere (done here, 3,568 of 3,568 rows) | no (idc-index only) | `results/idc_mapping/` |
-| 2. Remote read test | Colab (blocked in the Claude workspace) | one object | `feasibility_gcs.json` on Drive |
+| 2. Remote read test | Colab (blocked in the cloud workspace) | one object | `feasibility_gcs.json` on Drive |
 | 3. Feature extraction, pilot (452 views, 7.8 GB streamed) | Colab, CPU runtime is enough | yes, streamed and discarded | `bank_pilot/` on Drive |
 | 4. Methodology on the bank (notebooks 02b to 07) | Colab, or here once the bank is attached | no | `results/pilot_idc/` on Drive |
 | 5. Pilot stop rule | read `07_pilot_stop_rule.json` | no | go, or the failure-mechanism analysis |

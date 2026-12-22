@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+FINAL_W = 160 / 25.4   # printed width in inches: full text width (160 mm) of the sn-jnl two-column layout
 
 _plugins = os.environ.get("CS_PLUGINS") or (os.environ["CS_WORKDIR"].rpartition("/claude-science-work/")[0] if os.environ.get("CS_WORKDIR") else os.environ.get("HOME", "")) + "/.claude/plugins/synced/*"
 try:
@@ -45,17 +46,17 @@ def fig_fidelity(dev, out):
         return None
     R = pd.read_csv(f); R = R[(R.encoder == "resnet18") & (R.positives >= 20)].copy()
     R["task_name"] = R.task.map({"mass": "Masses", "calc": "Calcifications"})
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.4), sharex=True, gridspec_kw={"width_ratios": [11, 12], "wspace": 0.95})
-    for ax, (task, name) in zip(axes, (("mass", "Masses"), ("calc", "Calcifications"))):
+    fig, axes = plt.subplots(1, 2, figsize=(FINAL_W, 3.3), sharex=True, layout="constrained", gridspec_kw={"width_ratios": [11, 12]})
+    for ax, letter, (task, name) in zip(axes, "ab", (("mass", "Masses"), ("calc", "Calcifications"))):
         T = R[R.task == task].sort_values("auroc")
         y = np.arange(len(T)); low = T.auroc < 0.60
         ax.hlines(y, 0.5, T.auroc, color="#B0B0B0", lw=0.8, zorder=1)
-        ax.scatter(T.auroc[~low], y[~low], s=22, color="#1f4e79", zorder=3, label="AUROC $\\geq$ 0.60")
+        ax.scatter(T.auroc[~low], y[~low], s=22, color="#1f4e79", zorder=3, label="AUROC \u2265 0.60")
         ax.scatter(T.auroc[low], y[low], s=22, facecolor="white", edgecolor="#1f4e79", lw=1.0, zorder=3, label="AUROC < 0.60 (no explanation)")
         ax.axvline(0.60, color="#6B6B6B", lw=0.8, ls=":"); ax.axvline(0.5, color="#6B6B6B", lw=0.6)
         med = T.auroc.median(); ax.axvline(med, color="#1f4e79", lw=0.8, ls="--")
         ax.set_yticks(y); ax.set_yticklabels([f"{concept_label(c)} ({int(p)})" for c, p in zip(T.concept, T.positives)])
-        ax.set_title(f"{name}: median {med:.2f}", loc="left"); ax.set_xlim(0.45, 0.95); ax.set_xlabel("Out-of-fold AUROC")
+        ax.set_title(f"({letter}) {name}, median {med:.2f}", loc="left"); ax.set_xlim(0.45, 0.95); ax.set_xlabel("Out-of-fold AUROC")
         ax.margins(y=0.04)
     h, l = axes[0].get_legend_handles_labels()
     if len(h) < 2:
@@ -68,7 +69,7 @@ def fig_fidelity(dev, out):
     # 4. Dashed line: median per lesion type; dotted line: 0.60, below which a concept is never used in explanations.
     p = out / "fig_concept_fidelity.pdf"; fig.savefig(p, bbox_inches="tight")
     scratch = Path(os.environ.get("CS_WORKDIR", "/tmp")) / ".cache"; scratch.mkdir(parents=True, exist_ok=True); fig.savefig(scratch / "fig_concept_fidelity.png", dpi=200, bbox_inches="tight")
-    print("render check:", {k: v for k, v in render_check(fig, final_width_in=7.2, min_pt=6.5).items() if v})
+    print("render check:", {k: v for k, v in render_check(fig, final_width_in=FINAL_W, min_pt=8).items() if v})
     plt.close(fig); return p
 
 
@@ -77,22 +78,21 @@ def fig_within_tie(dev, conf, out):
     if not f or not f.exists():
         return None
     T = pd.read_csv(f).sort_values("within_tie_auc"); D = pd.read_csv(dev / "dev_within_tie_pooled.csv").set_index("key") if (dev / "dev_within_tie_pooled.csv").exists() else None
-    fig, ax = plt.subplots(figsize=(7.2, 0.28 * len(T) + 1.0))
+    fig, ax = plt.subplots(figsize=(FINAL_W, 0.30 * len(T) + 0.9), layout="constrained")
     y = np.arange(len(T))
     focal = T.key.str.startswith("soft concepts | resnet18")
-    col = np.where(focal, "#c0392b", "#2b2b2b")
     ax.errorbar(T.within_tie_auc, y, xerr=[T.within_tie_auc - T.ci95_low, T.ci95_high - T.within_tie_auc], fmt="none", ecolor="#8a8a8a", elinewidth=1.0, capsize=0, zorder=2)
-    ax.scatter(T.within_tie_auc, y, s=26, c=col, zorder=3, label="test (pooled, 95% CI)")
+    ax.scatter(T.within_tie_auc[~focal], y[~focal], s=26, c="#2b2b2b", zorder=3, label="test (pooled, 95% CI)")
+    ax.scatter(T.within_tie_auc[focal], y[focal], s=34, marker="s", c="#c0392b", zorder=3.5, label="proposed: ResNet-18 soft concepts (test)")
     if D is not None:
         d = T.key.map(D.within_tie_auc)
         ax.scatter(d, y, s=22, marker="D", facecolor="white", edgecolor="#6B6B6B", lw=0.9, zorder=2.5, label="development (training, out-of-fold)")
     ax.axvline(0.5, color="#6B6B6B", lw=0.7); ax.axvline(0.55, color="#6B6B6B", lw=0.7, ls=":")
     ax.set_yticks(y); ax.set_yticklabels([k.replace("|", "-") for k in T.key])
     ax.set_xlabel("Within-tie AUC (same vs. different pathology inside the top descriptor tie)")
-    ax.set_title(f"Tie resolution on {int(T.queries.iloc[0])} eligible test queries", loc="left")
     ax.margins(y=0.03)
     h, l = ax.get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, frameon=False)
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False)
     # Methods: fig_within_tie.pdf
     # 1. Official test lesions are queries against the training gallery; only eligible queries (top descriptor tie block holds both pathologies).
     # 2. Within each query's top tie block, each secondary key's AUC for same- versus different-pathology lesions; mean over queries.
@@ -101,14 +101,17 @@ def fig_within_tie(dev, conf, out):
     # 5. Vertical lines: 0.50 (any descriptor-only key) and 0.55 (H1 threshold).
     p = out / "fig_within_tie.pdf"; fig.savefig(p, bbox_inches="tight")
     scratch = Path(os.environ.get("CS_WORKDIR", "/tmp")) / ".cache"; fig.savefig(scratch / "fig_within_tie.png", dpi=200, bbox_inches="tight")
-    print("render check:", {k: v for k, v in render_check(fig, final_width_in=7.2, min_pt=6.5).items() if v})
+    print("render check:", {k: v for k, v in render_check(fig, final_width_in=FINAL_W, min_pt=8).items() if v})
     plt.close(fig); return p
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", default="real"); ap.add_argument("--out", default=str(ROOT / "manuscript" / "figures"))
     a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    apply_figure_style(sizes=(8, 7.5, 7.5))
+    apply_figure_style(sizes=(8, 8, 8))
+    # PAA artwork rules: Helvetica/Arial-type lettering, 8-12 pt at final size, fonts embedded, no titles inside the artwork.
+    plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Nimbus Sans", "Liberation Sans", "DejaVu Sans"],
+                         "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8, "pdf.fonttype": 42, "ps.fonttype": 42})
     dev = ROOT / "results" / a.run / "development"; conf = None
     rec = ROOT / "results" / a.run / "confirmatory" / "UNBLINDING_RECORD.json"
     if rec.exists():

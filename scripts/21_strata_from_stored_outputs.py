@@ -22,7 +22,7 @@ import cbisret as cr, confirm as cf  # noqa: E402
 ap = argparse.ArgumentParser(); ap.add_argument("--run", default="real"); ap.add_argument("--attempt", default="attempt_0")
 a = ap.parse_args()
 CFG = yaml.safe_load(open(ROOT / "config" / "frozen_protocol.yaml")); B = CFG["statistics"]["bootstrap"]["B"]
-CSV_DIR = os.environ.get("CBIS_CSV_DIR", "/home/claude/kdd/data")
+CSV_DIR = os.environ.get("CBIS_CSV_DIR", str(ROOT / "data"))
 CD = ROOT / "results" / a.run / "confirmatory" / a.attempt
 PQ = pd.read_csv(CD / "test_within_tie_per_query.csv")
 

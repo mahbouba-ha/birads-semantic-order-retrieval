@@ -2,6 +2,21 @@
 
 All dates are 2026. Entries for package 1.3.0 and earlier were made before any CBIS-DDSM image was read; 1.3.1 says what had been read.
 
+## Package 1.4.4 (22 December): language edit and PAA guideline compliance, accepted by the authors
+
+No change to the protocol, the locked code, any result file or any number in the text.
+
+- Language polish of the introduction, related work, research gap and method; AI-use statement covers language editing.
+- Author contributions (author's answer, 22 December): T.K. conceptualisation and the original internship code; M.H.
+  methodology, formal analysis, the current pipeline, writing.
+- Removable Related-work paragraph on domain-specific foundation models (Mammo-CLIP, BiomedCLIP, a MICCAI 2025 bias
+  study), with the protocol's Mammo-CLIP condition and BiomedCLIP exclusion. Limitations now state that two protocol
+  secondary keys (Mammo-CLIP embedding, radiomics) were not computed, and why.
+- Conclusion: CT (LIDC-IDRI) named as an untested future application. Data availability cites the CBIS-DDSM data set DOI.
+- Figures (`scripts/20_result_figures.py`): Helvetica-type lettering at about 8 pt at printed width, no figure title,
+  panel letters, the proposed key drawn as a red square. TikZ overview in 9 pt sans serif.
+- `manuscript/build_submission_extras.py`: separate title page with the Declarations, Fig1-Fig4 as EPS/TIFF.
+
 ## Package 1.4.3 (22 December): revision after a pre-submission review; post hoc analyses
 
 No change to the protocol, the locked code (lock `28d138c2…`), the confirmatory record (`results/real/confirmatory/`,
@@ -54,7 +69,7 @@ No change to the protocol, the locked code (lock `28d138c2…`), any result file
 No change to the protocol, the locked code (lock `28d138c2…`), any result or the manuscript text (main.tex and
 supplementary.tex rebuild byte-identical).
 
-- **Claude Code layer** (`.claude/`, `CLAUDE.md`): a PreToolUse guard and deny rules that block edits to the locked
+- **Guard layer** (`.claude/`, `CLAUDE.md`): a PreToolUse guard and deny rules that block edits to the locked
   files, the protocol, `results/real/`, the feature bank and the generated manuscript, and any second confirmatory run
   or re-lock; a Stop hook (`defensibility_gate.py`) that will not let a turn end while the lock is broken, the record
   shows a second evaluation, ruff finds a bug, a test fails or the manuscript's numbers cannot be traced; subagents

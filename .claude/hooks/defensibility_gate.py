@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stop hook: Claude cannot end its turn while the work is not defensible.
+"""Stop hook: the coding assistant cannot end its turn while the work is not defensible.
 
 Checks, in order (each one cheap; the whole gate takes a few seconds):
   1. Code lock: the hash-locked files still match config/confirmatory_lock.json.
@@ -7,8 +7,8 @@ Checks, in order (each one cheap; the whole gate takes a few seconds):
   3. ruff (bugs only, see pyproject.toml): no syntax errors or undefined names.
   4. pytest: the fast tests pass (tests/; slow ones are skipped).
   5. Manuscript provenance: scripts/check_manuscript_provenance.py passes.
-On a failure it exits 2 and Claude gets the report on stderr and keeps working. When nothing in the project changed
-since the last pass, it exits at once. If the same failure comes back on the immediate retry (something Claude cannot
+On a failure it exits 2 and the assistant gets the report on stderr and keeps working. When nothing in the project changed
+since the last pass, it exits at once. If the same failure comes back on the immediate retry (something the assistant cannot
 fix, such as a missing tool), it lets the turn end and shows you the report instead of looping.
 Standard library only; the project's Python (CBIS_PYTHON, else .venv/bin/python, else python3) runs the tests.
 """
@@ -109,7 +109,7 @@ def main():
     report = "Defensibility gate: fix these before finishing.\n\n" + "\n\n".join(problems)
     digest = hashlib.sha256(report.encode()).hexdigest()
     if payload.get("stop_hook_active") and state.get("last_failure") == digest:
-        # same failure right after Claude tried again: hand it to the person instead of looping
+        # same failure right after the assistant tried again: hand it to the person instead of looping
         print(json.dumps({"systemMessage": report[:4000]}))
         return 0
     json.dump({"last_failure": digest, "passed_stamp": state.get("passed_stamp")}, open(STATE, "w"))

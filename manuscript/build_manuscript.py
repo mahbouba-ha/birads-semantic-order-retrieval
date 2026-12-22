@@ -282,7 +282,7 @@ Gate & Quantity & Pass criterion & Decision\\
 def figure_overview():
     return r"""\begin{figure*}[t]
 \centering
-\begin{tikzpicture}[font=\footnotesize, box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=25mm, inner sep=2pt}, arr/.style={-{Stealth[length=2mm]}, thick}]
+\begin{tikzpicture}[font=\small\sffamily, box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=26mm, inner sep=2pt, execute at begin node={\hyphenpenalty=10000\relax}}, arr/.style={-{Stealth[length=2mm]}, thick}]
 \node[box] (img) {ROI crops of all views\\$x_v,\ v\in V(\ell)$};
 \node[box, right=5mm of img] (enc) {frozen ResNet-18\\$z_v=\phi_s(x_v)$};
 \node[box, right=5mm of enc] (heads) {masked concept heads\\$u_c(v)$, Eq.~(\ref{eq:mask})};
@@ -293,7 +293,7 @@ def figure_overview():
 \node[box, below=9mm of S, fill=black!6] (lex) {order by $(J,\ S,\ -h)$\\no reversal of $J$};
 \draw[arr] (img) -- (enc); \draw[arr] (enc) -- (heads); \draw[arr] (heads) -- (cal); \draw[arr] (cal) -- (S);
 \draw[arr] (desc) -- (J); \draw[arr] (J) -- (lex); \draw[arr] (S) -- (lex);
-\draw[arr, dashed] (desc) -- node[left, font=\scriptsize, align=right]{targets;\\masked if $\bot$} (heads);
+\draw[arr, dashed] (desc) -- node[left, font=\small\sffamily, align=right]{targets;\\masked if $\bot$} (heads);
 \end{tikzpicture}
 \caption{Semantic-order-preserving retrieval. The radiologist's descriptors define the primary order; image-estimated, calibrated descriptor probabilities only reorder lesions that the descriptors tie. Descriptor annotations are the training targets of the concept heads (dashed) and are masked where a field was not recorded.}\label{fig:overview}
 \end{figure*}"""
@@ -397,7 +397,7 @@ def confirmatory_tables(cd):
         figs.append(r"""\begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_within_tie.pdf}
-\caption{Tie resolution on the eligible test queries: within-tie AUC of every secondary key (filled points, 95\% patient-bootstrap intervals) and its development estimate on training queries (open diamonds). Red: the proposed ResNet-18 soft concepts. Lines at 0.50 (every descriptor-only key) and 0.55 (H1 threshold).}\label{fig:withintie}
+\caption{Tie resolution on the eligible test queries: within-tie AUC of every secondary key (filled points, 95\% patient-bootstrap intervals) and its development estimate on training queries (open diamonds). Red square: the proposed ResNet-18 soft concepts. Lines at 0.50 (every descriptor-only key) and 0.55 (H1 threshold).}\label{fig:withintie}
 \end{figure*}""")
     out = [confirmatory_narrative(cd)] + figs + [f"Results of the single confirmatory evaluation are in Table~\\ref{{tab:gates}} (decisions) and Tables~\\ref{{tab:keys}}--\\ref{{tab:secondary}}."]
     K = pd.read_csv(cd / "comparison_all_keys.csv").sort_values("within_tie_auc", ascending=False)
@@ -580,8 +580,9 @@ COAUTHORS_TEX = "\n".join([
 COAFFILS_TEX = "\n".join([r"\affil[2]{\orgname{ESPRIT}, \orgaddress{\city{Tunis}, \country{Tunisia}}}", r"\affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}"])
 CODE_REPOSITORY = "https://github.com/mahbouba-ha/birads-semantic-order-retrieval"
 FUNDING_TEXT = "No funding was received for this work."
-CONTRIB_TEXT = ("T.K.: conceptualisation, software. "
-                "M.H.: methodology, formal analysis, writing (original draft, review and editing); contributed to all parts of the work. "
+CONTRIB_TEXT = ("T.K.: conceptualisation; software (the original internship code). "
+                "M.H.: methodology, formal analysis, software (the current pipeline), "
+                "writing (original draft, review and editing); contributed to all parts of the work. "
                 "A.M.: validation. "
                 "All authors read and approved the final manuscript.")
 
@@ -596,10 +597,7 @@ def contrib_text():
 
 
 def ai_text():
-    return ("Generative AI (Claude, Anthropic) was used substantively under the authors' direction: to reanalyse the descriptor data, "
-            "write and test the analysis and extraction code, draft the protocol amendments and draft parts of this manuscript. "
-            "All analyses were executed as recorded code; every number in this article is generated from result files by a build script. "
-            "The authors reviewed, verified and take responsibility for the content.")
+    return ("A large language model (Claude, Anthropic) was used to help write the analysis and image-extraction code and to draft and edit the manuscript, under the authors' direction. The authors reviewed all output and take full responsibility for the content.")
 
 
 # ----------------------------------------------------------------------------------------------------------- build
@@ -878,7 +876,9 @@ def conclusion_written():
             "and its non-inferiority to a plain image embedding was not established. "
             "The contribution is therefore methodological: a formulation of descriptor degeneracy, an evaluation restricted to what the descriptors leave undetermined that exposes annotation shortcuts, "
             "a reproducible storage-bounded pipeline, and a negative result that bounds what the frozen generic image representations tested add to expert descriptors. "
-            "Domain-specific encoders, higher input resolution for calcifications, reader similarity judgements and external cohorts are the natural next tests.")
+            "Domain-specific encoders, higher input resolution for calcifications, reader similarity judgements and external cohorts are the natural next tests. "
+            "The formulation does not depend on mammography, and a similar study could be made in other modalities whose findings radiologists rate with a coarse categorical lexicon, "
+            "for example the thoracic CT scans of LIDC-IDRI, in which up to four radiologists rated the characteristics of each nodule of 3 mm or more \\cite{armato2011lidc}; relevance would then need a definition other than pathology, which is recorded for only part of that collection. We have not tested this.")
 
 
 if __name__ == "__main__":

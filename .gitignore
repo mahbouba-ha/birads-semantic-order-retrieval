@@ -5,7 +5,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
-# Claude Code: local preferences and the Stop gate's cache
+# Guard layer: local preferences and the Stop gate's cache
 CLAUDE.local.md
 .claude/settings.local.json
 .claude/.gate_state.json
@@ -20,3 +20,4 @@ manuscript/submission/*.log
 manuscript/submission/*.out
 manuscript/submission/*.blg
 manuscript/submission/*.bbl
+manuscript/submission_extras/

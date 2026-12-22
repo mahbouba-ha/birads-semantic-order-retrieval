@@ -179,9 +179,9 @@ not exclude a true effect between 0.50 and about 0.57.
 - Manuscript and supplementary material: `manuscript/submission/` (built by `manuscript/build_manuscript.py` and
   `manuscript/build_supplement.py` from the result files).
 
-## Working with Claude Code (package 1.4.1)
+## Defensibility guard (package 1.4.1)
 
-Open the project folder in Claude Code and the layer in `.claude/` loads with `CLAUDE.md`:
+The guard layer in `.claude/` (with `CLAUDE.md`) is loaded by the coding assistant when the project folder is opened; the same checks run in CI:
 
 | Piece | What it does |
 | --- | --- |

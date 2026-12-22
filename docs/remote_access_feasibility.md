@@ -7,7 +7,7 @@ Can the CBIS-DDSM ROI-mask and cropped images be read remotely, one object at a 
 
 ## What was tested, and where
 
-All tests ran from the Claude cloud workspace on 14 December 2026. The raw log is `results/idc_access/feasibility_probe_log.json`.
+All tests ran from a cloud workspace on 14 December 2026. The raw log is `results/idc_access/feasibility_probe_log.json`.
 
 | Test | Endpoint | Result |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ storage endpoint is blocked by the workspace's network allowlist, not by IDC. Th
    and AWS S3 directly. `colab/CBIS_DDSM_IDC_staged.ipynb` performs the whole workflow there. Its first code
    step after setup is a real read of one IDC object, and it stops if that fails.
 2. **Allowing the hosts for this workspace.** You can add `storage.googleapis.com` (or
-   `idc-open-data.s3.amazonaws.com`) under claude.ai Settings, Capabilities. I could then run the same scripts here.
+   `idc-open-data.s3.amazonaws.com`) in the workspace's network settings. I could then run the same scripts here.
    An entry opens the whole host to code in your chats, which can send data to it as well as read from it.
 
 ## What the index says (offline, verified for every CSV row)

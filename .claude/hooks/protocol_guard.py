@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook: keep the pre-registration intact.
 
-Blocks (exit 2, reason on stderr, which Claude reads):
+Blocks (exit 2, reason on stderr, which the assistant reads):
   1. Edit/Write/NotebookEdit of a hash-locked file, the frozen protocol, the lock, any file holding development or
      unblinded confirmatory results, the feature bank's records, or the generated manuscript (which is rebuilt from
      its template, never edited by hand).
