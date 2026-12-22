@@ -572,11 +572,12 @@ These are statistical simulations, not results: they show that true effects near
 
 
 # Author-supplied declarations (22 Dec 2026: authors Mahbouba Hattab, Tasnim Kheder, Ahmed Maalel, in that order; no funding).
+# Co-author emails are deliberately not printed (personal addresses; entered in the submission system).
 # Details still missing are red \pending marks; the submission check refuses a manuscript that still has one.
 COAUTHORS_TEX = "\n".join([
-    r"\author[2]{\fnm{Tasnim} \sur{Kheder}}\email{\pending{email of Tasnim Kheder}}",
-    r"\author[3]{\fnm{Ahmed} \sur{Maalel}}\email{\pending{email of Ahmed Maalel}}"])
-COAFFILS_TEX = "\n".join([r"\affil[2]{\pending{affiliation of Tasnim Kheder}}", r"\affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}"])
+    r"\author[2]{\fnm{Tasnim} \sur{Kheder}}",
+    r"\author[3]{\fnm{Ahmed} \sur{Maalel}}"])
+COAFFILS_TEX = "\n".join([r"\affil[2]{\orgname{ESPRIT}, \orgaddress{\city{Tunis}, \country{Tunisia}}}", r"\affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}"])
 CODE_REPOSITORY = "https://github.com/mahbouba-ha/birads-semantic-order-retrieval"
 FUNDING_TEXT = "No specific funding was received for this work."
 CONTRIB_TEXT = (r"M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). "

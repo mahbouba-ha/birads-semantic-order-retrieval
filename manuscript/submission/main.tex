@@ -68,11 +68,11 @@
 \title[Semantic-order-preserving concept-based retrieval]{Beyond Discrete BI-RADS: Semantic-Order-Preserving Concept-Based Retrieval of Mammographic Lesions}
 
 \author*[1]{\fnm{Mahbouba} \sur{Hattab}}\email{hattab.mahbouba@gmail.com}
-\author[2]{\fnm{Tasnim} \sur{Kheder}}\email{\pending{email of Tasnim Kheder}}
-\author[3]{\fnm{Ahmed} \sur{Maalel}}\email{\pending{email of Ahmed Maalel}}
+\author[2]{\fnm{Tasnim} \sur{Kheder}}
+\author[3]{\fnm{Ahmed} \sur{Maalel}}
 
 \affil*[1]{\orgdiv{Institut Sup\'erieur d'Informatique et des Techniques de Communication (ISITCOM)}, \orgname{Universit\'e de Sousse}, \orgaddress{\city{Hammam Sousse}, \country{Tunisia}}}
-\affil[2]{\pending{affiliation of Tasnim Kheder}}
+\affil[2]{\orgname{ESPRIT}, \orgaddress{\city{Tunis}, \country{Tunisia}}}
 \affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}
 
 \abstract{Case retrieval with expert vocabularies is explainable, but categorical descriptors are often too coarse to order a collection. We study this pattern-retrieval problem with the radiologists' Breast Imaging Reporting and Data System (BI-RADS) descriptors of mammographic lesions in the public Curated Breast Imaging Subset of the Digital Database for Screening Mammography (CBIS-DDSM), where descriptor similarity ties the median test mass with \TopBlockMass{} training lesions at its best similarity level and missing descriptors almost perfectly mark benign outcomes. We formalise this descriptor degeneracy and test semantic-order-preserving retrieval: a lexicographic ranking that keeps descriptor similarity as the primary key and uses calibrated, image-estimated descriptor probabilities only to order cases within ties. Five gates were fixed in an internal, hash-locked protocol, and the method was evaluated once on the official test partition. Concept fidelity passed in development (median area under the receiver operating characteristic curve 0.728), pooled calibration error was 0.016, the leakage diagnostic was not triggered, and soft-concept neighbours shared slightly more held-out morphology than a pathology ranker's (+0.032; target 0.05). Inside ties, however, the concepts added little pathology information (within-tie area under the curve 0.520, 95\% confidence interval 0.504--0.537, below the 0.55 target), and non-inferiority to a plain ResNet-18 embedding was not established (difference $-$0.010, margin $-$0.02). Exploratory sensitivity analyses agreed, and the method claim fails. The study shows how to evaluate retrieval inside descriptor ties, and that the frozen generic image representations tested add little there.}
