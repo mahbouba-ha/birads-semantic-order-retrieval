@@ -28,12 +28,12 @@ def block(t, start, end):
 
 def title_page(t):
     title = re.search(r"\\title\[[^\]]*\]\{(.+?)\}\n", t).group(1)
-    front = block(t, r"\author*[1]", r"\abstract{")
-    authors = re.findall(r"\\author\*?\[(\d)\]\{\\fnm\{([^}]*)\} \\sur\{([^}]*)\}\}", front)
+    front = block(t, r"\author*[", r"\abstract{")
+    authors = re.findall(r"\\author\*?\[([\d,]+)\]\{\\fnm\{([^}]*)\} \\sur\{([^}]*)\}\}", front)
     affils = re.findall(r"\\affil\*?\[(\d)\]\{(.+)\}\n", front)
     email = re.search(r"\\email\{([^}]*)\}", front).group(1)
     clean = lambda a: re.sub(r"\\(orgdiv|orgname|orgaddress|city|country|street|postcode)\{", "{", a).replace("{", "").replace("}", "")
-    auth = ", ".join(f"{f} {s}\\textsuperscript{{{n}}}" + ("\\textsuperscript{*}" if n == "1" else "") for n, f, s in authors)
+    auth = ", ".join(f"{f} {s}\\textsuperscript{{{n}}}" + ("\\textsuperscript{*}" if n.startswith("1") else "") for n, f, s in authors)
     aff = "\n".join(f"\\noindent\\textsuperscript{{{n}}}{clean(a)}\\par" for n, a in affils)
     ack = block(t, r"\bmhead{Acknowledgements}", r"\begin{itemize}")
     tail = t[t.index(r"\bmhead{Acknowledgements}"):]
