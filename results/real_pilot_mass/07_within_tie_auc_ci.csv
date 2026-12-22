@@ -1,0 +1,8 @@
+secondary_key,within_tie_auc,lo,hi,queries,banner
+ImageNet embedding (cosine),0.5352681046048279,0.5022128101396878,0.5690644401695629,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+hard predicted concepts,0.4951485103515371,0.47525565096804606,0.514147953181426,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+log-ratio metric learning (frozen features),0.48058307148079044,0.44894168354127,0.5107796750249741,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+pathology classifier,0.5273467750682473,0.48840655589726406,0.5681305700824242,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+random,0.4907643850169965,0.46008337953394873,0.5245897709386651,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+reader subtlety+density (non-image),0.4539733407822056,0.41332703492945455,0.49209242426714617,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+soft concepts (fuzzy min/max),0.4880930234359192,0.455153735186837,0.5203742156170952,203,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot

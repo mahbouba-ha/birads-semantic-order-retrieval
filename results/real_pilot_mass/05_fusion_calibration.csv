@@ -1,0 +1,7 @@
+fusion,views,ece_pooled,mean_pred_minus_rate,banner
+mean_logit + Platt by view count,1,0.03686673608252282,-0.0003970241800361207,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+mean_logit + Platt by view count,2,0.02146888955510972,0.0009733216995677363,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+noisy-OR (uncalibrated),1,0.1310468335260206,0.09948181713173743,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+noisy-OR (uncalibrated),2,0.24251360276034029,0.23867621135762151,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+max (uncalibrated),1,0.1310468335260206,0.09948181713173743,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+max (uncalibrated),2,0.16453357043854108,0.16091468873457287,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot

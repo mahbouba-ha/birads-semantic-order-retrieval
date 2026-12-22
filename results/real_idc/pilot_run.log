@@ -1,0 +1,102 @@
+
+=== 2026-12-14T15:18:35Z /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/bin/python scripts/run_pipeline.py --run real_pilot_mass --csv-dir /home/claude/kdd/data --feature-bank results/real_idc/bank --task mass --cohort pilot --start 02b_feature_bank
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "/home/claude/results/cbis_retrieval_pipeline/scripts/run_pipeline.py", line 56, in <module>
+    build(); run(a)
+             ~~~^^^
+  File "/home/claude/results/cbis_retrieval_pipeline/scripts/run_pipeline.py", line 40, in run
+    NotebookClient(nb, timeout=7200, kernel_name="python3", resources={"metadata": {"path": str(ROOT / "notebooks")}}).execute()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/lib/python3.13/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "/root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/lib/python3.13/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/lib/python3.13/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import os, sys, json, yaml
+from pathlib import Path
+import numpy as np, pandas as pd
+ROOT = Path(os.environ.get("CBIS_ROOT", Path.cwd().parent)).resolve()
+sys.path.insert(0, str(ROOT / "src")); import cbisret as cr
+CFG = yaml.safe_load(open(ROOT / "config" / "frozen_protocol.yaml"))
+CSV_DIR = os.environ["CBIS_CSV_DIR"]; DICOM_DIR = os.environ.get("CBIS_DICOM_DIR", "")
+RUN = os.environ.get("CBIS_RUN", "pilot"); OUT = ROOT / "results" / RUN; OUT.mkdir(parents=True, exist_ok=True)
+CACHE = OUT / "cache"; CACHE.mkdir(exist_ok=True)
+SYNTHETIC = RUN.startswith("smoke_test")
+TASK = os.environ.get("CBIS_TASK", "mass"); COHORT = os.environ.get("CBIS_COHORT", "pilot")   # pilot (mass training, 240 patients) | train (development)
+assert TASK in ("mass", "calc") and COHORT in ("pilot", "train"), (TASK, COHORT)
+assert not (COHORT == "pilot" and TASK != "mass"), "the protocol's scientific pilot is the 452 mass-training views of 240 patients"
+F1, F2 = cr.FIELDS[TASK]
+EVIDENCE = ("SYNTHETIC SOFTWARE VALIDATION - NOT A RESULT" if SYNTHETIC else
+            "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate)" if COHORT == "pilot" else
+            "REAL IMAGES - DEVELOPMENT (training partition, cross-validated; no gate)")
+BANNER = f"{EVIDENCE} | task {TASK} | cohort {COHORT}"
+def select_rows():
+    rows = cr.load_rows(CSV_DIR, TASK, "train")
+    if COHORT == "pilot":
+        pilot = set(pd.read_csv(ROOT / "results/protocol_descriptor_only/pilot_patients.csv").patient_id)
+        rows = rows[rows.patient_id.isin(pilot)]
+    return rows.reset_index(drop=True)
+print(BANNER, "|", OUT)
+BANK = Path(os.environ["CBIS_FEATURE_BANK"]); man = json.load(open(BANK / "manifest.json"))
+rows = select_rows()   # pilot: the 452 mass-training views of the 240 pilot patients only (stage-1 calcification views are not part of it)
+if COHORT == "pilot":   # engineering integrity samples (stage 1's calcification views) can never enter the scientific pilot
+    assert len(rows) == CFG["pilot"]["n_views"] and set(rows.task) == {"mass"} and set(rows.split) == {"train"}, (len(rows), set(rows.task))
+V = pd.read_parquet(BANK / "views.parquet"); I = pd.read_parquet(BANK / "instances.parquet")
+V = V[V.view_id.isin(set(rows.view_id))]; I = I[I.view_id.isin(set(V.view_id))]
+ENC = os.environ.get("CBIS_ENCODER", "resnet18")   # resnet18 = the protocol's primary encoder; others are exploratory
+vids = np.load(BANK / "view_ids.npy"); E_all = np.load(BANK / f"embeddings__{ENC}.npy")
+pos = {v: i for i, v in enumerate(vids)}; ok = [v for v in rows.view_id if v in pos and (V.loc[V.view_id == v, "status"] == "ok").any()]
+E = E_all[[pos[v] for v in ok]]
+crops = np.load(BANK / "crops224_f16.npy", mmap_mode="r")[[pos[v] for v in ok]] if (BANK / "crops224_f16.npy").exists() else np.zeros((len(ok), 1, 1), np.float16)
+np.savez_compressed(CACHE / "crops_224.npz", view_id=np.array(ok), images=np.asarray(crops))
+np.save(CACHE / "view_embeddings_bank.npy", E)
+assert np.isfinite(E).all(), f"{ENC}: some pilot views have no embedding; run scripts/12_add_encoder.py first"
+json.dump({"source": "feature bank", "bank": str(BANK), "bank_created_utc": man["created_utc"], "encoder_name": ENC,
+           "encoder": man["config"]["encoders"].get(ENC, man.get("added_encoders", {}).get(ENC)),
+           "embeddings_sha256": man["files"][f"embeddings__{ENC}.npy"]["sha256"]}, open(CACHE / "bank_encoder.json", "w"), indent=1)
+------------------
+
+----- stdout -----
+REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot | /home/claude/results/cbis_retrieval_pipeline/results/real_pilot_mass
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mFileNotFoundError[39m                         Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 26[39m
+[32m     22[39m         pilot = set(pd.read_csv(ROOT / [33m"results/protocol_descriptor_only/pilot_patients.csv"[39m).patient_id)
+[32m     23[39m         rows = rows[rows.patient_id.isin(pilot)]
+[32m     24[39m     [38;5;28;01mreturn[39;00m rows.reset_index(drop=[38;5;28;01mTrue[39;00m)
+[32m     25[39m print(BANNER, [33m"|"[39m, OUT)
+[32m---> [39m[32m26[39m BANK = Path(os.environ[[33m"CBIS_FEATURE_BANK"[39m]); man = json.load(open(BANK / [33m"manifest.json"[39m))
+[32m     27[39m rows = select_rows()   [38;5;66;03m# pilot: the 452 mass-training views of the 240 pilot patients only (stage-1 calcification views are not part of it)[39;00m
+[32m     28[39m [38;5;28;01mif[39;00m COHORT == [33m"pilot"[39m:   [38;5;66;03m# engineering integrity samples (stage 1's calcification views) can never enter the scientific pilot[39;00m
+[32m     29[39m     [38;5;28;01massert[39;00m len(rows) == CFG[[33m"pilot"[39m][[33m"n_views"[39m] [38;5;28;01mand[39;00m set(rows.task) == {[33m"mass"[39m} [38;5;28;01mand[39;00m set(rows.split) == {[33m"train"[39m}, (len(rows), set(rows.task))
+
+[31mFileNotFoundError[39m: [Errno 2] No such file or directory: 'results/real_idc/bank/manifest.json'
+
+
+=== 2026-12-14T15:19:17Z /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/bin/python scripts/run_pipeline.py --run real_pilot_mass --csv-dir /home/claude/kdd/data --feature-bank /home/claude/results/cbis_retrieval_pipeline/results/real_idc/bank --task mass --cohort pilot --start 02b_feature_bank
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+02b_feature_bank: ok in 3.1 s
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+03_lesion_dataset: ok in 1.6 s
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+04_concept_training: ok in 11.7 s
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+05_concept_calibration: ok in 3.1 s
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+06_retrieval_and_baselines: ok in 54.0 s
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+07_statistical_analysis: ok in 10.2 s

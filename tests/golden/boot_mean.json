@@ -1,0 +1,15 @@
+{
+ "data_seed": 7,
+ "n": 120,
+ "patients": 40,
+ "B": 500,
+ "boot_seed": 11,
+ "values": {
+  "estimate": 0.5002419198101841,
+  "lower_one_sided_95": 0.4552821210139649,
+  "upper_one_sided_95": 0.5439439105716275,
+  "ci95_low": 0.4452163413631478,
+  "ci95_high": 0.5544693720533936
+ },
+ "note": "Software test values from the locked confirm.boot_mean (code lock 28d138c2). Not a result."
+}

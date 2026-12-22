@@ -1,0 +1,136 @@
+{
+ "H1": {
+  "estimate": {
+   "estimate": 0.52021438004556,
+   "lower_one_sided_95": 0.5060610553418238,
+   "upper_one_sided_95": 0.5338002722093947,
+   "ci95_low": 0.5035756553276903,
+   "ci95_high": 0.536729228040427,
+   "n": 338
+  },
+  "rejected": true,
+  "status": "estimation",
+  "rule": "lower 95% bound <= 0.50 or point estimate < 0.55",
+  "per_task": {
+   "mass": {
+    "estimate": 0.5203983069742206,
+    "lower_one_sided_95": 0.5011632510519227,
+    "upper_one_sided_95": 0.5390134123424192,
+    "ci95_low": 0.49751062457337425,
+    "ci95_high": 0.542968117998561,
+    "n": 181
+   },
+   "calc": {
+    "estimate": 0.5200023368985053,
+    "lower_one_sided_95": 0.5002517318147868,
+    "upper_one_sided_95": 0.5402770445280137,
+    "ci95_low": 0.49640733901032724,
+    "ci95_high": 0.5438207177877239,
+    "n": 157
+   }
+  }
+ },
+ "HI": {
+  "baseline": "resnet18",
+  "estimate": {
+   "estimate": -0.01014721917744201,
+   "lower_one_sided_95": -0.02679804562249998,
+   "upper_one_sided_95": 0.005028902529523102,
+   "ci95_low": -0.029663751745877754,
+   "ci95_high": 0.007579514713297859,
+   "n": 338
+  },
+  "rejected": true,
+  "superiority": false,
+  "rule": "lower 95% bound < -0.02 (superiority claimed only if lower bound > 0)"
+ },
+ "HF": {
+  "median_oof_auroc_pooled": 0.7281219712219489,
+  "n_reportable": 23,
+  "per_task_median": {
+   "calc": 0.7564496912881646,
+   "mass": 0.6604634527009451
+  },
+  "threshold": 0.7,
+  "rejected": false,
+  "concepts_below_0.60_excluded_from_explanations": [
+   "mass_shape=ROUND",
+   "mass_margins=MICROLOBULATED",
+   "calc_type=FINE_LINEAR_BRANCHING",
+   "calc_type=PUNCTATE"
+  ],
+  "decision_rule": "reject if the point estimate < 0.70 (D1, D3)",
+  "computed_in": "development (out-of-fold), as the protocol defines HF"
+ },
+ "HL": {
+  "per_task": {
+   "mass": {
+    "ctl": {
+     "estimate": -0.035062853546073365,
+     "lower_one_sided_95": -0.07653572375386299,
+     "upper_one_sided_95": 0.0073662077040221,
+     "ci95_low": -0.08369307378855989,
+     "ci95_high": 0.015373929993020783,
+     "n": 212
+    },
+    "ctl_detected": false,
+    "dis": {
+     "estimate": 0.3909487434165064,
+     "lower_one_sided_95": 0.18430453047535253,
+     "upper_one_sided_95": 0.5105000834660857,
+     "ci95_low": 0.14866235664250144,
+     "ci95_high": 0.5460406147939103,
+     "n": 212
+    }
+   },
+   "calc": {
+    "ctl": {
+     "estimate": -0.08606488382003318,
+     "lower_one_sided_95": -0.1762564140604534,
+     "upper_one_sided_95": -0.0009878348381859884,
+     "ci95_low": -0.19742575840941204,
+     "ci95_high": 0.013132536375946103,
+     "n": 153
+    },
+    "ctl_detected": false,
+    "dis": {
+     "estimate": 0.27057310923720745,
+     "lower_one_sided_95": 0.20918625855097714,
+     "upper_one_sided_95": 0.6452650574974207,
+     "ci95_low": 0.16780710899263437,
+     "ci95_high": 0.7033403120787644,
+     "n": 153
+    }
+   }
+  },
+  "rejected": false,
+  "applicable": false,
+  "target_dis_le_0.25_met": {
+   "mass": false,
+   "calc": false
+  }
+ },
+ "H3": {
+  "estimate": {
+   "estimate": 0.032305825242718446,
+   "lower_one_sided_95": 0.018913232946081136,
+   "upper_one_sided_95": 0.04454179743730106,
+   "ci95_low": 0.017040604979615608,
+   "ci95_high": 0.04734449144094107,
+   "n": 412
+  },
+  "rejected": false,
+  "target_0.05_met": false
+ },
+ "method_claim": {
+  "gates_tested": [
+   "HF",
+   "HL",
+   "HI",
+   "H3"
+  ],
+  "all_tested_gates_pass": false,
+  "h1_reported_as": "estimation (pre-registered: power < 0.8 at AUC 0.55)"
+ },
+ "banner": "EXPERIMENTAL EFFECTIVENESS - CONFIRMATORY (held-out official test partition of a public dataset; NOT independent clinical validation)"
+}

@@ -1,0 +1,5 @@
+task,queries,stratum,n_queries,eligible,median_top_block
+mass,test,all,223,181,41.0
+mass,test,non_bwc,198,166,41.5
+calc,test,all,189,157,55.0
+calc,test,non_bwc,153,142,248.0

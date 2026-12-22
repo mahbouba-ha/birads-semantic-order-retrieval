@@ -1,0 +1,6 @@
+{
+ "median_auroc_reportable": 0.604913413558791,
+ "n_reportable": 10,
+ "min_auroc_reportable": 0.3625036221385106,
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot"
+}

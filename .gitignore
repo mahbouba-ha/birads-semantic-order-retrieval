@@ -1,0 +1,22 @@
+# Python and tools
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# Claude Code: local preferences and the Stop gate's cache
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/.gate_state.json
+# Large or regenerable data (re-extracted from IDC with the manifest)
+results/real_idc/bank/shards/
+results/real_idc/bank/crops224_f16.npy
+results/real_idc/bank/crops448_f16.npy
+results/**/cache/
+# LaTeX intermediates
+manuscript/submission/*.aux
+manuscript/submission/*.log
+manuscript/submission/*.out
+manuscript/submission/*.blg
+manuscript/submission/*.bbl

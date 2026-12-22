@@ -1,0 +1,5 @@
+task,split,csv_rows,same_series_for_crop_and_mask,distinct_series,rows_missing_uid
+mass,train,1318,1226,1410,0
+mass,test,378,367,389,0
+calc,train,1546,1545,1547,0
+calc,test,326,326,326,0

@@ -1,0 +1,68 @@
+
+=== 2026-12-14T15:18:34Z /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/bin/python scripts/14_resolution_decision.py --bank results/real_idc/bank --task mass --cohort pilot
+{
+ "chosen_size": 224,
+ "reason": "median retention at 224 >= 0.5",
+ "cohort": "pilot",
+ "views": 452,
+ "views_with_enough_native_spots": 451,
+ "median_retention": {
+  "224": 0.944,
+  "448": 1.243,
+  "672": 1.477
+ },
+ "iqr_retention": {
+  "224": [
+   0.714,
+   1.231
+  ],
+  "448": [
+   1.0,
+   1.5945
+  ],
+  "672": [
+   1.2205,
+   2.0215
+  ]
+ },
+ "median_downscale_factor": {
+  "224": 1.688,
+  "448": 0.844
+ },
+ "decided_utc": "2026-12-14T15:18:35Z"
+}
+applied: {'mass': {'size': 224, 'rows': 452}}
+
+=== 2026-12-14T16:53:45Z /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/bin/python scripts/14_resolution_decision.py --bank /home/claude/results/cbis_retrieval_pipeline/results/real_idc/bank --task calc --cohort train
+{
+ "chosen_size": 224,
+ "reason": "median retention at 224 >= 0.5",
+ "cohort": "train",
+ "views": 1546,
+ "views_with_enough_native_spots": 1518,
+ "median_retention": {
+  "224": 0.884,
+  "448": 1.1269999999999998,
+  "672": 1.2854999999999999
+ },
+ "iqr_retention": {
+  "224": [
+   0.543,
+   1.211
+  ],
+  "448": [
+   0.83675,
+   1.529
+  ],
+  "672": [
+   0.97325,
+   1.778
+  ]
+ },
+ "median_downscale_factor": {
+  "224": 1.6005,
+  "448": 0.8005
+ },
+ "decided_utc": "2026-12-14T16:53:45Z"
+}
+applied: {'mass': {'size': 224, 'rows': 1696}, 'calc': {'size': 224, 'rows': 1872}}

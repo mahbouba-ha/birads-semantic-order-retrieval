@@ -1,0 +1,152 @@
+{
+ "0": {
+  "stage": 0,
+  "name": "connectivity",
+  "utc": "2026-12-14T14:24:29Z",
+  "views": 4,
+  "views_ok": 4,
+  "checks": {
+   "all_stage_views_attempted": true,
+   "no_view_waiting_for_retry": true,
+   "identification_failures_at_most_2pct": true,
+   "objects_read": true,
+   "no_md5_mismatch": true,
+   "every_object_uid_and_identity_ok": true,
+   "sop_instance_uids_unique": true,
+   "no_unknown_pixel_class": true,
+   "crops_smaller_than_masks": true,
+   "embeddings_finite__resnet18": true,
+   "embeddings_vary_across_views__resnet18": true,
+   "embeddings_finite__resnet18_448": true,
+   "embeddings_vary_across_views__resnet18_448": true
+  },
+  "passed": true,
+  "failed": [],
+  "md5_coverage": 1.0,
+  "failed_views": []
+ },
+ "1": {
+  "stage": 1,
+  "name": "image integrity",
+  "utc": "2026-12-15T09:55:57Z",
+  "views": 20,
+  "views_ok": 20,
+  "checks": {
+   "all_stage_views_attempted": true,
+   "no_view_waiting_for_retry": true,
+   "identification_failures_at_most_2pct": true,
+   "objects_read": true,
+   "no_md5_mismatch": true,
+   "every_object_uid_and_identity_ok": true,
+   "sop_instance_uids_unique": true,
+   "no_unknown_pixel_class": true,
+   "crops_smaller_than_masks": true,
+   "embeddings_finite__resnet18": true,
+   "embeddings_vary_across_views__resnet18": true,
+   "embeddings_finite__resnet18_448": true,
+   "embeddings_vary_across_views__resnet18_448": true,
+   "crop_found_in_full_image_every_cc_view": true,
+   "lesion_correspondence_every_cc_view": true,
+   "visual_review_confirmed_by_user": true,
+   "inspection_images_written": true
+  },
+  "passed": true,
+  "failed": [],
+  "md5_coverage": 1.0,
+  "failed_views": [],
+  "csv_crop_mask_study_swaps": [],
+  "visual_review_note": "Gallery pages reviewed and conditionally approved by the investigator on 15 Dec 2026. Mismatched-frame masks (crop and mask in different studies; P_01048 RIGHT confirmed) are flagged in results/real_idc/mask_frame_flags.csv and excluded from mask-dependent analyses; no confirmatory analysis uses mask pixels or geometry."
+ },
+ "overrides": [
+  {
+   "stage": 2,
+   "utc": "2026-12-14T15:05:30Z",
+   "reason": "Stage-1 automated checks all passed on 14 Dec 2026 (identity 40/40, MD5 40/40, crop found in every CC full image, correspondence 7/8 located + 1 source-data exception P_01048 RIGHT, crop and mask in different studies). Gallery reviewed by Claude: no defect seen. Investigator's visual confirmation requested and pending; no result is used before it is given."
+  }
+ ],
+ "2": {
+  "stage": 2,
+  "name": "technical pilot",
+  "utc": "2026-12-14T15:08:00Z",
+  "views": 100,
+  "views_ok": 100,
+  "checks": {
+   "all_stage_views_attempted": true,
+   "no_view_waiting_for_retry": true,
+   "identification_failures_at_most_2pct": true,
+   "objects_read": true,
+   "no_md5_mismatch": true,
+   "every_object_uid_and_identity_ok": true,
+   "sop_instance_uids_unique": true,
+   "no_unknown_pixel_class": true,
+   "crops_smaller_than_masks": true,
+   "embeddings_finite__resnet18": true,
+   "embeddings_vary_across_views__resnet18": true,
+   "embeddings_finite__resnet18_448": true,
+   "embeddings_vary_across_views__resnet18_448": true,
+   "interruption_resume_no_duplicate_ok_views": true,
+   "interruption_resume_completed_all_views": true,
+   "resource_log_present": true
+  },
+  "passed": true,
+  "failed": [],
+  "md5_coverage": 1.0,
+  "failed_views": []
+ },
+ "3": {
+  "stage": 3,
+  "name": "scientific pilot",
+  "utc": "2026-12-14T15:20:44Z",
+  "views": 462,
+  "views_ok": 462,
+  "checks": {
+   "all_stage_views_attempted": true,
+   "no_view_waiting_for_retry": true,
+   "identification_failures_at_most_2pct": true,
+   "objects_read": true,
+   "no_md5_mismatch": true,
+   "every_object_uid_and_identity_ok": true,
+   "sop_instance_uids_unique": true,
+   "no_unknown_pixel_class": true,
+   "crops_smaller_than_masks": true,
+   "embeddings_finite__resnet18": true,
+   "embeddings_vary_across_views__resnet18": true,
+   "embeddings_finite__resnet18_448": true,
+   "embeddings_vary_across_views__resnet18_448": true,
+   "protocol_pilot_stop_rule_not_fired": true
+  },
+  "passed": true,
+  "failed": [],
+  "md5_coverage": 1.0,
+  "failed_views": []
+ },
+ "4": {
+  "stage": 4,
+  "name": "full extraction",
+  "utc": "2026-12-14T16:56:30Z",
+  "views": 3568,
+  "views_ok": 3568,
+  "checks": {
+   "all_stage_views_attempted": true,
+   "no_view_waiting_for_retry": true,
+   "identification_failures_at_most_2pct": true,
+   "objects_read": true,
+   "no_md5_mismatch": true,
+   "every_object_uid_and_identity_ok": true,
+   "sop_instance_uids_unique": true,
+   "no_unknown_pixel_class": true,
+   "crops_smaller_than_masks": true,
+   "embeddings_finite__resnet18": true,
+   "embeddings_vary_across_views__resnet18": true,
+   "embeddings_finite__resnet18_448": true,
+   "embeddings_vary_across_views__resnet18_448": true
+  },
+  "passed": true,
+  "failed": [],
+  "md5_coverage": 1.0,
+  "failed_views": [],
+  "csv_crop_mask_study_swaps": [
+   "P_00474|LEFT|1|calc|MLO"
+  ]
+ }
+}

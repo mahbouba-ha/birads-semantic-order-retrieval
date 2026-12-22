@@ -1,0 +1,1447 @@
+%% JDSA submission source. Built by manuscript/build_manuscript.py, which replaces every %%AUTO:...%% line with content
+%% generated from result files and inlines the bibliography, so that the submitted file is one self-contained .tex.
+%% No number in this file is typed by hand where a result file exists: numbers come from \input-free macros defined in
+%% the AUTO:NUMBERS block. A value whose source file does not exist yet is printed as a red "pending" mark.
+\documentclass[pdflatex,iicol,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\theoremstyle{thmstyleone}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
+
+\raggedbottom
+
+\newcommand{\CohortMassTrainLesions}{782}
+\newcommand{\TiesMassGallery}{782}
+\newcommand{\TiesMassDistinct}{112}
+\newcommand{\TiesMassMedian}{24}
+\newcommand{\TiesCalcGallery}{856}
+\newcommand{\TiesCalcDistinct}{90}
+\newcommand{\TiesCalcMedian}{53}
+\newcommand{\EligMass}{181}
+\newcommand{\EligCalc}{157}
+\newcommand{\EligPooled}{338}
+\newcommand{\TestQueriesPooled}{412}
+\newcommand{\TopBlockMass}{41}
+\newcommand{\TopBlockCalc}{55}
+\newcommand{\KtwoMassClassifierMAP}{0.816}
+\newcommand{\KtwoMassJaccardMAP}{0.635}
+\newcommand{\MissCalcDistTrain}{205}
+\newcommand{\MissCalcDistTest}{34}
+\newcommand{\MissCalcDistMalignant}{none}
+\newcommand{\ViewsTotal}{3{,}568}
+\newcommand{\CropMaskDiffStudy}{104}
+\newcommand{\RoleUnreadable}{3{,}464}
+\newcommand{\IdcCropMaskGB}{60.9}
+\newcommand{\IdcFullGB}{102.6}
+\newcommand{\ProtocolVersion}{1.1.2}
+
+\newcommand{\pending}[1]{\textcolor{red}{[pending: #1]}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\begin{document}
+
+\title[Semantic-order-preserving concept-based retrieval]{Beyond Discrete BI-RADS: Semantic-Order-Preserving Concept-Based Retrieval of Mammographic Lesions}
+
+\author*[1]{\fnm{Mahbouba} \sur{Hattab}}\email{hattab.mahbouba@gmail.com}
+% co-authors: to be confirmed by the corresponding author
+
+\affil*[1]{\orgdiv{Institut Sup\'erieur d'Informatique et des Techniques de Communication (ISITCOM)}, \orgname{Universit\'e de Sousse}, \orgaddress{\city{Hammam Sousse}, \country{Tunisia}}}
+
+\abstract{Case retrieval with expert vocabularies is explainable, but categorical descriptors are often too coarse to order a collection. We study this data-science problem in mammographic lesion retrieval with BI-RADS descriptors on CBIS-DDSM, where descriptor similarity ties the median test mass with \TopBlockMass{} training lesions at its best similarity level and missing descriptors almost perfectly mark benign outcomes. We propose semantic-order-preserving retrieval: a lexicographic ranking that keeps radiologists' descriptor similarity as the primary key and uses calibrated, image-estimated descriptor probabilities only to order cases within ties. Five gates were pre-registered, the analysis code was hash-locked, and the method was evaluated once on the official test partition, with all \ViewsTotal{} views streamed from the NCI Imaging Data Commons. Concept fidelity passed (median AUROC 0.728 over 23 concepts), the descriptor order was never reversed, calibration error was 0.016, soft-concept neighbours shared more held-out morphology than a pathology ranker's (+0.032), and no concept-to-label leakage was detected. Within ties, however, soft concepts separated pathologies only marginally (AUC 0.520, 95\% CI 0.504--0.537; target 0.55), and non-inferiority to a plain ResNet-18 embedding was not shown (difference $-$0.010, lower bound $-$0.027; margin $-$0.02). The method claim therefore fails. Descriptor degeneracy proved to be a data limit that frozen generic image features do not resolve, and evaluating inside ties kept classification gains from passing as retrieval gains.}
+
+\keywords{case-based retrieval, categorical descriptors, concept representation learning, calibration, evaluation methodology, data leakage}
+
+\maketitle
+
+%% ===================================================================================================================
+\section{Introduction}\label{sec:intro}
+
+Many decision-support settings retrieve past cases rather than predict a label. A user poses a query case and expects a ranked list of similar, already resolved cases whose similarity can be explained in the vocabulary of the domain. In medicine, radiology and dermatology, this vocabulary is often a human-defined set of categorical descriptors: a lexicon whose terms are standardised, interpretable and auditable, but coarse \cite{muller2004review,li2018largescale,kumar2013survey}. The same situation arises well beyond medicine, wherever experts annotate heterogeneous objects with a few categorical fields (failure modes in maintenance records, product attributes, legal case features). This paper studies a general data-science problem that such vocabularies create: \emph{how to retrieve heterogeneous cases when the human-defined categorical descriptors are insufficiently discriminative}, without discarding the semantic order that those descriptors define.
+
+Our empirical application is mammographic lesion retrieval with the Breast Imaging Reporting and Data System (BI-RADS) lexicon \cite{dorsi2013birads}. The public CBIS-DDSM collection \cite{lee2017cbis} annotates every mass with a shape and a margin and every calcification cluster with a morphology type and a distribution. Two properties of these descriptors make descriptor-based retrieval degenerate. First, the descriptor space is small relative to the number of cases: in the training partition, \TiesMassGallery{} mass lesions share only \TiesMassDistinct{} distinct descriptor profiles, and \TiesCalcGallery{} calcification lesions share \TiesCalcDistinct{} (Section~\ref{sec:data}). A median test mass has \TiesMassMedian{} training lesions with exactly its profile; a median test calcification has \TiesCalcMedian{}. Any similarity computed from the descriptors therefore returns large blocks of exact ties whose internal order is arbitrary. Second, the descriptors are recorded with error and incompletely: reported inter-observer agreement on BI-RADS morphology is moderate \cite{berg2000birads,lazarus2006birads}, and in CBIS-DDSM the absence of a recorded calcification distribution is itself almost perfectly predictive of a benign outcome (Section~\ref{sec:data}), which turns a missing value into a label proxy \cite{sperrin2020missing}.
+
+A natural reaction is to replace the descriptors by learned image embeddings \cite{jiang2015scalable,tsochatzidis2017cbir} or by a classifier that ranks gallery cases by predicted malignancy. Both give up the property that made the descriptors useful: an ordering that a radiologist can read and check. Our descriptor-level reanalysis of CBIS-DDSM showed the risk concretely (Section~\ref{sec:data}): when relevance is defined as ``same pathology'', a classifier that sorts the gallery by predicted malignancy attains a mean average precision of \KtwoMassClassifierMAP{} on masses against \KtwoMassJaccardMAP{} for descriptor Jaccard similarity. Under that relevance definition the best ``retrieval method'' is a classifier, and a retrieval contribution cannot be distinguished from a classification contribution.
+
+We therefore pose retrieval as an \emph{order-preserving refinement} problem. The radiologist's descriptors define a primary semantic order that must not be violated; image-derived information may only resolve ties inside that order. The image information enters through \emph{soft concepts}: calibrated probabilities that a lesion carries each BI-RADS descriptor, learned from images with the radiologist's annotations as targets, so that the refinement is expressed in the same vocabulary as the primary order \cite{koh2020cbm,kim2018tcav}. The result is a lexicographic ranking whose first key is the human-defined similarity and whose second key is a fuzzy set similarity between calibrated concept vectors.
+
+This formulation shifts the burden of proof to evaluation. We define the evaluation so that it can fail: concept fidelity is tested against the radiologists' labels; tie resolution is measured only inside tie blocks that contain both pathologies, where every descriptor-only method scores exactly one half; the method must carry morphology that a pathology ranker does not (a cross-fitted test on a held-out descriptor field); and the learned concepts are screened for annotation shortcuts, i.e.\ for pathology information that bypasses the descriptors \cite{geirhos2020shortcut,degrave2021shortcuts,oakdenrayner2020hidden}. All decision rules, thresholds and analysis code were fixed and cryptographically hashed before any test-partition image was read.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \emph{Descriptor degeneracy as a data property.} We formalise the tie structure of categorical-descriptor similarity and quantify, on CBIS-DDSM, how much of the ranking it leaves undetermined, how much of its apparent signal comes from informative missingness, and why pathology-as-relevance cannot separate retrieval from classification (Sections~\ref{sec:problem} and~\ref{sec:data}).
+\item \emph{Semantic-order-preserving retrieval.} We define a lexicographic ranking that provably never reverses the human-defined order and uses calibrated soft concepts only within ties; we contrast it with score fusion, which trades semantic order for image similarity (Section~\ref{sec:method}).
+\item \emph{Reliable concept representation.} Concepts are learned with field-wise loss masking for unrecorded descriptors, fused across mammographic views and calibrated separately for one- and two-view lesions (Section~\ref{sec:method}).
+\item \emph{Evaluation that disentangles retrieval from classification.} Within-tie discrimination, cross-fitted descriptor concordance against a pathology ranker, order-reversal counts and leakage diagnostics, with patient-level resampling and pre-specified gates (Sections~\ref{sec:metrics} and~\ref{sec:stats}).
+\item \emph{Reproducibility under storage constraints.} The complete image pipeline streams DICOM objects from the NCI Imaging Data Commons \cite{fedorov2021idc,fedorov2023idc} into memory with integrity gates, so that the study can be reproduced without downloading the collection; protocol, code lock and results are released (Section~\ref{sec:protocol}).
+\end{enumerate}
+
+\paragraph{Findings.} In the single, locked evaluation on the official test partition, the concept layer met its fidelity gate (median out-of-fold AUROC 0.728 over 23 concepts), the descriptor order was never reversed, and soft-concept neighbours agreed more on a held-out descriptor field than the neighbours of a pathology ranker (+0.032). Inside descriptor ties, however, soft concepts separated pathologies only marginally (within-tie AUC 0.520, 95\% CI 0.504--0.537), below the pre-specified 0.55, and their non-inferiority to a plain ResNet-18 embedding was not shown. The method claim therefore fails; we report it as a pre-registered negative result and analyse why.
+
+The paper does not propose a diagnostic system and makes no claim of clinical effectiveness. Pathology labels are used only to evaluate whether the refinement orders cases in a direction that matters, never to train the retrieval keys.
+
+%% ===================================================================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Content-based medical image retrieval and the semantic gap.} Content-based image retrieval was early framed around the semantic gap between low-level image similarity and the user's notion of similarity \cite{smeulders2000cbir}. Medical retrieval systems inherited the problem and the evaluation habits of the general field \cite{muller2004review,kumar2013survey,li2018largescale}. Two families address the gap with explicit semantics. Systems that attach controlled-vocabulary annotations to images compute similarity in the annotation space, sometimes combined with image features; liver CT retrieval with RadLex-coded semantic features is an early example \cite{napel2010liver}, and combinations of image-based and ontology-based dissimilarities followed \cite{kurtz2014semantic}. For mammography, retrieval has been learned within BI-RADS categories \cite{wei2011birads} or with supervised hashing and relevance learning on image features \cite{jiang2015scalable,tsochatzidis2017cbir}. Most recently, concept identifiers from the UMLS have been combined with hypergraph guidance to make medical image retrieval concept-aware \cite{saad2026hypergraph}. These works either rely on annotations being available at query time, learn a single similarity in which concepts and image features are traded against each other, or evaluate retrieval with pathology labels as relevance. None of them treats the human-defined order as a constraint that image information may refine but not override, and none evaluates retrieval only where the annotation space is too coarse to order the gallery.
+
+\paragraph{Concept-based representations.} Concept bottleneck models predict human-defined concepts and then the target from those concepts \cite{koh2020cbm}; concept activation vectors probe a trained network for human concepts \cite{kim2018tcav}. In mammography, case-based prototypes aligned with margin annotations have been used to make mass classification interpretable \cite{barnett2021iaiabl}. Concept models are usually judged by downstream classification accuracy and by concept accuracy. We use concepts for a different purpose (ordering cases inside descriptor ties), which requires calibrated probabilities rather than accurate hard labels \cite{platt1999,niculescu2005calibration,guo2017calibration}, and we test the concept layer separately for fidelity and for leakage of the target.
+
+\paragraph{Metric learning with graded similarity.} Deep metric learning normally uses binary same/different supervision; the log-ratio loss learns embeddings whose distance ratios follow continuous similarity labels \cite{kim2019logratio}. It is the closest learned competitor to our formulation and is included as one (Arm A). Benchmarking work has shown that metric-learning gains often vanish under fair protocols \cite{musgrave2020reality}, which motivates our pre-specified comparisons on identical queries and keys.
+
+\paragraph{Shortcuts, leakage and informative missingness.} Models exploit shortcuts that correlate with the label in the training distribution \cite{geirhos2020shortcut,degrave2021shortcuts}, and aggregate metrics can hide clinically meaningful failures in subgroups \cite{oakdenrayner2020hidden}. Leakage of target information through features, preprocessing or splits is a leading cause of irreproducible machine-learning results \cite{kapoor2023leakage,varoquaux2022failures}. In prediction, missingness patterns can legitimately carry signal \cite{sperrin2020missing}; in retrieval with a human vocabulary, a missing descriptor that encodes the outcome is an annotation artefact that a similarity key must not learn. Our leakage gate targets exactly this case.
+
+\paragraph{Evaluation of retrieval.} Graded relevance measures such as nDCG \cite{jarvelin2002ndcg} and rank correlations \cite{kendall1938tau} assume that relevance grades are available and reliable. When the only graded signal is the coarse descriptor similarity itself, evaluation must be restricted to the part of the ranking the descriptors leave open; this is the role of our within-tie analysis.
+
+%% ===================================================================================================================
+\section{Research gap and scientific contributions}\label{sec:gap}
+
+Existing approaches leave three questions open. (i) \emph{Degeneracy:} how much of a descriptor-defined ranking is actually determined by the descriptors, and what remains for any additional information to resolve? (ii) \emph{Order:} can image information be added without overriding the human-defined order, and is the result measurably better than adding an uninterpretable embedding? (iii) \emph{Validity:} can retrieval gains be separated from classification gains and from annotation artefacts in a public dataset whose labels are available to the method developer?
+
+We address them with four pre-specified hypotheses (Table~\ref{tab:gates}). \textbf{HF} (concept fidelity): image-derived concepts agree with radiologist descriptors well enough to be used as a vocabulary. \textbf{H1} (tie resolution): within descriptor tie blocks, soft-concept similarity ranks same-pathology lesions above different-pathology lesions more often than chance by a margin worth a method claim. \textbf{HI} (incremental utility): this is not worse, beyond a small margin, than the strongest uninterpretable image-embedding similarity. \textbf{H3} (not classification): soft-concept retrieval returns lesions that agree on a descriptor field held out from its own construction more than a pathology ranker's neighbours do. A fifth gate, \textbf{HL} (leakage), guards against the concepts carrying pathology through a route that contradicts the descriptors. The method claim requires all five; a failure of any is reported as such.
+
+%% ===================================================================================================================
+\section{Problem formulation}\label{sec:problem}
+
+Let $t\in\{\textsc{mass},\textsc{calc}\}$ be a lesion type. A lesion $\ell$ belongs to patient $p(\ell)$ and is imaged in a set of views $V(\ell)\subseteq\{\mathrm{CC},\mathrm{MLO}\}$ with $m(\ell)=|V(\ell)|\in\{1,2\}$. For each descriptor field $f\in F_t$ ($F_{\textsc{mass}}=\{\text{shape},\text{margins}\}$, $F_{\textsc{calc}}=\{\text{type},\text{distribution}\}$) with vocabulary $\Sigma_f$, the radiologist annotation is a set $A_f(\ell)\subseteq\Sigma_f$ or the symbol $\bot$ (not recorded). Annotations of the views of one lesion are merged by union. The concept set of type $t$ is $\mathcal{C}_t=\bigcup_{f\in F_t}\Sigma_f$, and the lesion's radiologist concept vector is $r(\ell)\in\{0,1\}^{|\mathcal{C}_t|}$. A pathology label $y(\ell)\in\{0,1\}$ (malignant or not) exists but is used only for evaluation.
+
+Given a query lesion $q$, the gallery is $G(q)=\{g:\ t(g)=t(q),\ p(g)\neq p(q)\}$: lesions of the same type from \emph{other} patients. A retrieval method returns a total order $\pi_q$ on $G(q)$.
+
+\begin{definition}[Observed-field Jaccard]\label{def:J}
+Let $F_{qg}=\{f\in F_t: A_f(q)\neq\bot,\ A_f(g)\neq\bot\}$. Then
+\begin{equation}
+J(q,g)=\frac{1}{|F_{qg}|}\sum_{f\in F_{qg}}\frac{|A_f(q)\cap A_f(g)|}{|A_f(q)\cup A_f(g)|}\label{eq:J}
+\end{equation}
+if $F_{qg}\neq\emptyset$, and $J(q,g)=0$ otherwise.
+\end{definition}
+
+$J$ is the primary, human-defined similarity \cite{jaccard1912flora}. Averaging over fields recorded in \emph{both} lesions prevents a missing field from being treated as a shared item; the alternative that encodes ``not recorded'' as an item is excluded because it reproduces the annotation artefact described in Section~\ref{sec:data}.
+
+\begin{definition}[Tie block]
+The top tie block of $q$ is $B(q)=\{g\in G(q): J(q,g)=\max_{g'\in G(q)}J(q,g')\}$. Query $q$ is \emph{eligible} if $B(q)$ contains lesions of both pathologies.
+\end{definition}
+
+\begin{proposition}[Descriptor degeneracy]\label{prop:degenerate}
+Any scoring function that depends on a gallery lesion only through $J(q,\cdot)$ assigns equal scores to all of $B(q)$. Its within-block discrimination of same- versus different-pathology lesions, measured by the area under the ROC curve with ties counted as one half \cite{hanley1982auc}, is exactly $1/2$ for every eligible query.
+\end{proposition}
+The proof is immediate. The proposition makes the size of $B(q)$ and the number of eligible queries the quantities that bound what descriptor similarity can deliver; Section~\ref{sec:data} reports them.
+
+\paragraph{Objective.} We seek an order $\pi_q$ that (a) \emph{preserves} the primary order, i.e.\ $J(q,g)>J(q,g')\Rightarrow g\succ_{\pi_q}g'$ for all $g,g'\in G(q)$, and (b) within ties of $J$, ranks lesions by a similarity that is expressed in the descriptor vocabulary, estimated from images, and informative about clinically relevant differences. We measure departures from (a) by the reversal count
+\begin{equation}
+R(q)=\big|\{(g,g'):\ J(q,g)>J(q,g'),\ g'\succ_{\pi_q}g\}\big|,\label{eq:rev}
+\end{equation}
+a discordant-pair count in the sense of Kendall \cite{kendall1938tau}.
+
+%% ===================================================================================================================
+\section{Methodology}\label{sec:method}
+
+\subsection{Image representation}
+Each view $v$ yields a region-of-interest crop $x_v$ (Section~\ref{sec:data}). The crop is windowed to its own 0.5th and 99.5th intensity percentiles, padded to a square with zeros and resized bilinearly to $s\times s$ pixels, with $s=224$ unless the label-free resolution rule of Section~\ref{sec:protocol} selects $s=448$ for the lesion type. A frozen ImageNet-pretrained ResNet-18 \cite{he2016resnet,deng2009imagenet} maps the grey image, replicated to three channels, to $z_v=\phi_s(x_v)\in\mathbb{R}^{512}$ by global average pooling. Embeddings are standardised with training-fold statistics, giving $\tilde z_v$. The encoder is deliberately small and frozen: the study isolates the effect of the retrieval formulation from the effect of representation capacity, which is examined separately through baselines (Section~\ref{sec:protocol}).
+
+\subsection{Masked concept learning}
+For each concept $c\in\mathcal{C}_t$ of field $f(c)$, a view-level logit $u_c(v)=\beta_c^\top\tilde z_v+\beta_{c0}$ is fitted by L2-regularised logistic regression on the lesion-level radiologist label $r_c(\ell(v))$ assigned to each view of the lesion. A view contributes to the loss of concept $c$ only if field $f(c)$ was recorded for its lesion:
+\begin{multline}
+\mathcal{L}_c=\sum_{v}\mathbb{1}\big[A_{f(c)}(\ell(v))\neq\bot\big]\;w_{c}(r_c)\\
+\times\mathrm{BCE}\big(\sigma(u_c(v)),\,r_c\big)+\frac{1}{2C}\lVert\beta_c\rVert_2^2,\label{eq:mask}
+\end{multline}
+where $r_c$ abbreviates $r_c(\ell(v))$,
+class weights $w_c$ are balanced between positives and negatives (positive weight capped at 10) and $C\in\{0.01,0.1,1\}$ chosen by inner patient-grouped cross-validation. Masking prevents an unrecorded field from being learned as a set of negatives, which in CBIS-DDSM would teach the calcification-distribution concepts to recognise benign annotation practice.
+
+\subsection{View fusion and calibration}
+View logits are averaged, $\bar u_c(\ell)=m(\ell)^{-1}\sum_{v\in V(\ell)}u_c(v)$, and calibrated by Platt scaling \cite{platt1999}. One map per concept and view count is fitted on the out-of-fold fused logits of all training lesions and applied to gallery and query lesions alike:
+\begin{equation}
+q_c(\ell)=\sigma\big(a_{c,m(\ell)}\,\bar u_c(\ell)+b_{c,m(\ell)}\big).\label{eq:platt}
+\end{equation}
+Calibration by view count matters because averaging two logits shrinks their variance; without it, two-view lesions would systematically have less extreme concept probabilities than one-view lesions, and similarity would depend on how many views happened to be acquired. A single map per concept is also essential: separate maps per cross-validation fold, pooled, return roughly each training fold's prevalence when a concept's signal is weak, which reorders lesions between folds (amendment A5, Appendix~\ref{app:amend}). Out-of-sample calibration error is still estimated with cross-fitted maps.
+
+\subsection{Soft-concept similarity}
+The secondary similarity is the fuzzy (min/max) Jaccard index \cite{zadeh1965fuzzy} between calibrated concept vectors:
+\begin{equation}
+S(q,g)=\frac{\sum_{c\in\mathcal{C}_t}\min\{q_c(q),q_c(g)\}}{\sum_{c\in\mathcal{C}_t}\max\{q_c(q),q_c(g)\}}.\label{eq:S}
+\end{equation}
+$S$ reduces to the set Jaccard index when concept probabilities are 0 or 1, so the primary and secondary keys measure the same kind of agreement at two levels of resolution: recorded descriptors and image-estimated descriptor probabilities.
+
+\subsection{Semantic-order-preserving ranking}
+Let $h(g)$ be the SHA-256 digest of a fixed seed concatenated with the lesion identifier, used only to break exact ties reproducibly. The proposed order is lexicographic:
+\begin{multline}
+g\succ_{\pi_q}g'\iff\big(J(q,g),\,S(q,g),\,-h(g)\big)\\
+>_{\mathrm{lex}}\big(J(q,g'),\,S(q,g'),\,-h(g')\big).\label{eq:lex}
+\end{multline}
+By construction $R(q)=0$ for every query: the image can reorder lesions only among those the descriptors cannot separate. The natural alternative, score fusion $\alpha J+(1-\alpha)\tilde S$ with $\tilde S$ min--max scaled over the query's gallery, can produce $R(q)>0$ whenever $S$ disagrees strongly with $J$; we report it at $\alpha\in\{0.25,0.5,0.75\}$ as the primary competitor in an \emph{unrestricted} mode, together with ranking by $S$ alone. Figure~\ref{fig:overview} summarises the pipeline.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, text width=25mm, inner sep=2pt}, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (img) {ROI crops of all views\\$x_v,\ v\in V(\ell)$};
+\node[box, right=5mm of img] (enc) {frozen ResNet-18\\$z_v=\phi_s(x_v)$};
+\node[box, right=5mm of enc] (heads) {masked concept heads\\$u_c(v)$, Eq.~(\ref{eq:mask})};
+\node[box, right=5mm of heads] (cal) {view fusion, Platt\\by view count: $q_c(\ell)$};
+\node[box, right=5mm of cal] (S) {fuzzy Jaccard\\$S(q,g)$, Eq.~(\ref{eq:S})};
+\node[box, below=9mm of heads] (desc) {radiologist descriptors\\$A_f(\ell)$ or $\bot$};
+\node[box, right=5mm of desc] (J) {observed-field Jaccard\\$J(q,g)$, Eq.~(\ref{eq:J})};
+\node[box, below=9mm of S, fill=black!6] (lex) {order by $(J,\ S,\ -h)$\\no reversal of $J$};
+\draw[arr] (img) -- (enc); \draw[arr] (enc) -- (heads); \draw[arr] (heads) -- (cal); \draw[arr] (cal) -- (S);
+\draw[arr] (desc) -- (J); \draw[arr] (J) -- (lex); \draw[arr] (S) -- (lex);
+\draw[arr, dashed] (desc) -- node[left, font=\scriptsize, align=right]{targets;\\masked if $\bot$} (heads);
+\end{tikzpicture}
+\caption{Semantic-order-preserving retrieval. The radiologist's descriptors define the primary order; image-estimated, calibrated descriptor probabilities only reorder lesions that the descriptors tie. Descriptor annotations are the training targets of the concept heads (dashed) and are masked where a field was not recorded.}\label{fig:overview}
+\end{figure*}
+
+\subsection{Competing secondary keys}
+Every competitor is used as a secondary key under the same primary key $J$, on the same eligible queries, so that differences reflect only what is added inside ties: (i) a random key; (ii) reader subtlety and breast density, the two non-morphological fields recorded by the radiologists; (iii) a pathology classifier trained on the same frozen embedding, with similarity $-|\hat p(q)-\hat p(g)|$ between predicted malignancy probabilities; (iv) cosine similarity of raw lesion embeddings from each eligible encoder: ResNet-18, ResNet-50 \cite{he2016resnet} and DINOv2 ViT-S/14 \cite{oquab2023dinov2}, all frozen and applied to the same stored $224\times224$ inputs; (v) hard concepts (Jaccard index of $q_c>0.5$); (vi) log-ratio metric learning (Arm A) \cite{kim2019logratio}: a multilayer perceptron (512--256--64) on standardised lesion embeddings trained so that embedding distance ratios follow $1-J+0.05$ on training-fold pairs from different patients, five seeds; and (vii) the proposed soft concepts. The pathology classifier is the key whose success would indicate that a method is classifying rather than retrieving.
+
+%% ===================================================================================================================
+\section{Data}\label{sec:data}
+
+\subsection{Collection and lesion reconstruction}
+CBIS-DDSM is a curated, decompressed and re-annotated subset of the Digital Database for Screening Mammography distributed by The Cancer Imaging Archive \cite{lee2017cbis,clark2013tcia} and mirrored in the NCI Imaging Data Commons (IDC) \cite{fedorov2021idc,fedorov2023idc}. Four case-description files list one row per abnormality and view, with the official training/test split, BI-RADS descriptors, assessment, breast density, subtlety and pathology (malignant, benign, benign without callback). We reconstruct lesions with a laterality-aware key (patient, breast side, abnormality number), merge views by union of descriptors, normalise one synonym (\texttt{LUCENT\_CENTERED}$\to$\texttt{LUCENT\_CENTER}) and split compound values (e.g.\ \texttt{IRREGULAR-ARCHITECTURAL\_DISTORTION}) into items. Table~\ref{tab:cohort} gives the resulting cohort. The mass training partition contains \CohortMassTrainLesions{} lesions under this key, more than the 748 reported by \cite{lee2017cbis}; the difference is unexplained and is reported rather than reconciled.
+
+\begin{table*}[t]
+\caption{Lesion-level cohort reconstructed from the CBIS-DDSM case descriptions (laterality-aware lesion key; views merged by union). BWC: benign without callback. Missing: lesions with no recorded value of the first / second descriptor field (mass: shape / margins; calcification: type / distribution).}\label{tab:cohort}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrrrrrrr}
+\toprule
+Type & Split & Rows (views) & Lesions & Patients & Two-view lesions & Malignant (\%) & BWC & Missing \\
+\midrule
+mass & train & 1{,}318 & 782 & 691 & 536 & 375 (48.0) & 72 & 1 / 23 \\
+mass & test & 378 & 223 & 201 & 155 & 87 (39.0) & 25 & 0 / 11 \\
+calc & train & 1{,}546 & 856 & 602 & 690 & 304 (35.5) & 261 & 10 / 205 \\
+calc & test & 326 & 189 & 151 & 137 & 77 (40.7) & 36 & 2 / 34 \\
+\botrule
+\end{tabular*}
+\footnotetext{Source: T1b\_lesions.csv (descriptor reanalysis, scripts 01--05).}
+\end{table*}
+
+\subsection{Descriptor degeneracy and informative missingness}
+Table~\ref{tab:ties} quantifies the degeneracy of Proposition~\ref{prop:degenerate} on the official test queries. With the observed-field Jaccard key, the median top tie block contains \TopBlockMass{} training masses and \TopBlockCalc{} training calcifications, and \EligPooled{} of \TestQueriesPooled{} test queries (\EligMass{} masses, \EligCalc{} calcifications) are eligible, i.e.\ their top block contains both pathologies. These \EligPooled{} queries are the population on which tie resolution is tested.
+
+\begin{table*}[t]
+\caption{Descriptor degeneracy. Gallery: training lesions; queries: official test lesions. Exact matches: training lesions with the query's full descriptor profile. Top block: training lesions tied at the query's maximum observed-field Jaccard. Eligible: queries whose top block holds both pathologies.}\label{tab:ties}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrrr}
+\toprule
+ & Gallery & Profiles & Queries & \multicolumn{2}{c}{Exact matches} & Top block & Eligible\\
+ & & & & median & share $\ge$10 & median & \\
+\midrule
+Mass & 782 & 112 & 223 & 24 & 0.68 & 41 & 181 \\
+Calcification & 856 & 90 & 189 & 53 & 0.78 & 55 & 157 \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+Missingness is informative. The calcification distribution is unrecorded for \MissCalcDistTrain{} training and \MissCalcDistTest{} test lesions, of which \MissCalcDistMalignant{} are malignant; nearly all are benign without callback. A similarity or concept model that treats ``not recorded'' as information would therefore learn annotation practice rather than morphology, which motivates the observed-field key (\ref{eq:J}) and the loss mask (\ref{eq:mask}).
+
+\subsection{Images}
+For each row, IDC holds the cropped region of interest and the binary lesion mask as DICOM objects; the full mammograms are separate series. Crop and mask are identified from pixel content (a binary mask has at most two values, one of them zero), never from file names or series descriptions, which are unreliable in this collection: for \RoleUnreadable{} of \ViewsTotal{} rows the two objects share one series, and for \CropMaskDiffStudy{} rows the CSV places crop and mask in different DICOM studies. The primary analysis uses only crops and masks (\IdcCropMaskGB{}~GB for all rows); full mammograms (\IdcFullGB{}~GB) were read only for the lesion-correspondence check.
+
+%% ===================================================================================================================
+\section{Experimental protocol}\label{sec:protocol}
+
+\subsection{Pre-registration and code lock}
+The protocol (version \ProtocolVersion) fixes data handling, the primary and secondary keys, all thresholds, the statistical procedures and the sequence of analyses. Its first frozen version predates any image access. Amendments are logged with their timing relative to data access (Appendix~\ref{app:amend}). The confirmatory code and configuration are hashed into a lock file; the evaluation script refuses to run if any locked file changed, if the development selection was produced by different code, or if it has already been run on the test partition. The test partition is the official CBIS-DDSM test split; its \emph{descriptors} were analysed during design (eligibility counts and power), its \emph{images} were not read before the lock.
+
+\subsection{Storage-bounded image extraction}
+Images are streamed object by object from IDC's public cloud buckets into memory, decoded, checked and reduced to a feature bank; no DICOM file is written to disk. Extraction proceeds in five stages, each gated by integrity checks on real objects before the next may start: connectivity (4 views), image integrity with visual review and lesion correspondence (20 views), a technical pilot with deliberate interruption and resumption (100 views), the scientific pilot (462 views) and full extraction (\ViewsTotal{} views). Checks include MD5 agreement with the object store, DICOM UID and patient/side/view/abnormality identity, uniqueness of SOP instance UIDs, finite and non-degenerate embeddings, and, at stage~1, exact localisation of each CC crop inside its full mammogram. Table~\ref{tab:extraction} reports the measured integrity and resource use.
+
+\begin{table*}[t]
+\caption{Storage-bounded extraction from IDC: integrity and resources measured on real CBIS-DDSM objects (cumulative over stages; CPU only, 2 cores). Generated from the feature bank's extraction report.}\label{tab:extraction}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lp{0.5\textwidth}}
+\toprule
+Quantity & Value\\
+\midrule
+Views extracted (status ok) / CSV rows & 3{,}568 / 3{,}568 \\
+DICOM objects read; MD5 checked against store & 7{,}136; 7{,}136 \\
+Objects with UID and identity agreement & 7{,}134 \\
+Metadata contradicting pixel content & 0 \\
+CC crops located in full mammogram & 7 of 8 (+ exceptions, see text) \\
+Photometric interpretation & MONOCHROME2 7136 \\
+Data streamed (GB); requests; retries & 58.4; 10{,}830; 0 \\
+Transfer rate (MB/s); seconds per view & 13.1; 1.80 \\
+Peak resident memory (MB); disk cache & 3046; none \\
+Feature bank on disk (MB) & 1734 \\
+Stage gates & 0:pass 1:pass 2:pass 3:pass 4:pass (stage-1 visual review: confirmed) \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Input resolution}
+At $224\times224$ pixels, large calcification crops are downsampled several-fold and individual microcalcifications can vanish. Before any label-bearing analysis, a label-free rule fixed the input size per lesion type (protocol amendment A4): for each training view, a white top-hat detector counts bright spots in the windowed native crop and in the $s\times s$ model input, and the retention ratio is their quotient. The smallest $s\in\{224,448\}$ with median retention $\ge0.5$ is used; $672$ would be examined only if both failed. Only training images enter the rule (the 452 mass pilot views for masses; all calcification training views for calcifications), and no label, descriptor or model output is used. Table~\ref{tab:resolution} reports the decision.
+
+\begin{table}[t]
+\caption{Label-free input-resolution decision (protocol amendment A4): median bright-spot retention of training views at each input size; views with fewer than three native bright spots are left out of the medians (counted in parentheses: views used).}\label{tab:resolution}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}llrrrr}
+\toprule
+Type & Views & $n$ (used) & $r_{224}$ & $r_{448}$ & Size\\
+\midrule
+Mass & pilot & 452 (451) & 0.94 & 1.24 & 224 \\
+Calcification & train & 1{,}546 (1{,}518) & 0.88 & 1.13 & 224 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Pilot, development and confirmatory evaluation}
+\emph{Pilot.} A seeded, pathology-stratified sample of 240 mass-training patients (452 views) checks software and signal; its only decision is a stop rule (median out-of-fold concept AUROC $<0.60$ stops the study for failure analysis). \emph{Development.} On the full training partition, patient-grouped five-fold cross-validation produces out-of-fold concepts, Platt maps, the pathology classifier, Arm A projections and the selection of the strongest eligible visual baseline for HI; the selection is written to a hashed file before any test embedding is read. \emph{Confirmatory evaluation.} Test lesions are queried once against the training gallery: gallery lesions keep their development out-of-fold representations, test queries use heads refitted on all training views with the development Platt maps. Lesions with no usable image are excluded and counted; evaluation refuses to run if more than 1\% of a partition's views lack an image.
+
+%% ===================================================================================================================
+\section{Evaluation metrics}\label{sec:metrics}
+
+\paragraph{Within-tie AUC (H1, HI).} For an eligible query $q$, let $B^+$ and $B^-$ be the members of $B(q)$ with the query's pathology and with the other pathology. Then
+\begin{equation}
+\mathrm{AUC}_q=\frac{\sum_{g\in B^+}\sum_{g'\in B^-}\kappa\big(S(q,g)-S(q,g')\big)}{|B^+|\,|B^-|},\label{eq:wtauc}
+\end{equation}
+with $\kappa(x)=\mathbb{1}[x>0]+\tfrac12\mathbb{1}[x=0]$,
+averaged over eligible queries with equal weight and pooled over lesion types. By Proposition~\ref{prop:degenerate} every descriptor-only key scores $1/2$. Pathology serves here as a probe of whether tie resolution moves in a clinically meaningful direction, not as the definition of retrieval relevance.
+
+\paragraph{Concept fidelity (HF).} Per-concept AUROC of the out-of-fold fused logits $\bar u_c$ against $r_c$ in development (calibration is monotone and does not change it), summarised by the median over concepts with at least 20 positive lesions. Concepts with AUROC below 0.60 are excluded from every reported explanation.
+
+\paragraph{Held-out-field concordance (H3).} Concepts of field $f_1$ alone define a similarity; the top-10 neighbours it returns are scored by the mean Jaccard index of their annotations on the other field $f_2$, and vice versa. The same is done for the pathology-classifier key. A method that carries morphology retrieves neighbours that agree on a field it never used; a pathology ranker need not.
+
+\paragraph{Order preservation (HO).} The reversal count (\ref{eq:rev}), zero by construction for (\ref{eq:lex}) and reported for the unrestricted competitors.
+
+\paragraph{Calibration (HC).} Expected calibration error with ten equal-mass bins and calibration slope of $q_c$ against $r_c$ \cite{guo2017calibration,niculescu2005calibration}, overall and by view count.
+
+\paragraph{Leakage (HL).} Concept-to-label leakage (CTL) is the out-of-fold reduction in pathology log-loss obtained by adding logit soft concepts to the radiologist concept vector $r$. If CTL is detected, the directional inconsistency (DIS) is the share of absolute logistic weight, within descriptor profiles, whose sign contradicts the marginal association of the same concept with malignancy. Soft concepts that carry pathology in the direction the descriptors imply are acceptable (DIS near 0); concepts that carry pathology against the descriptors' meaning (large DIS) indicate a shortcut.
+
+\paragraph{Conventional retrieval measures.} Precision@$k$ ($k\in\{5,10\}$), mean average precision with pathology relevance and nDCG with $J$ as graded relevance \cite{jarvelin2002ndcg}, tie-averaged over remaining exact ties, are reported for comparability with earlier work. They do not enter any decision, because each confounds retrieval with classification (Section~\ref{sec:intro}).
+
+%% ===================================================================================================================
+\section{Statistical analysis plan}\label{sec:stats}
+
+\paragraph{Gates.} Table~\ref{tab:gates} lists the five gates. The method claim is an intersection--union test: it holds only if every gate passes, each at one-sided $\alpha=0.05$, so no multiplicity correction is applied across gates. HI is a non-inferiority comparison with margin $-0.02$ in within-tie AUC \cite{lakens2017equivalence}; superiority is claimed only if its lower bound exceeds zero.
+
+\begin{table*}[t]
+\caption{Pre-specified gates of the method claim (protocol 1.1.2). Each is one-sided at $\alpha=0.05$ with patient-bootstrap bounds ($B=2000$); the claim requires all five (intersection--union). The decision column is filled from the confirmatory report.}\label{tab:gates}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}l>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}}
+\toprule
+Gate & Quantity & Pass criterion & Decision\\
+\midrule
+HF & Median OOF concept AUROC (development) & $\ge0.70$; no explained concept $<0.60$ & 0.728: passed \\
+H1 & Within-tie AUC, pooled eligible test queries & lower bound $>0.50$ and estimate $\ge0.55$ & 0.520 [0.504, 0.537]: not passed; reported as an estimate \\
+HL & DIS of within-profile pathology weights (if CTL detected) & upper bound $\le0.35$ & CTL not detected in either type: not triggered (not rejected) \\
+HI & Within-tie AUC, soft concepts minus strongest visual baseline & lower bound $\ge-0.02$ & -0.010 (lower -0.027): non-inferiority not shown \\
+H3 & Held-out-field top-10 Jaccard, soft concepts minus pathology key & lower bound $>0$ & +0.032 (lower +0.019): not rejected; 0.05 target not met \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{Resampling unit.} Queries from the same patient are correlated, and gallery membership depends on the patient. All intervals come from a nonparametric bootstrap over patients ($B=2000$; percentile intervals) \cite{efron1994bootstrap,field2007clustered}; for pooled analyses, patient identifiers are prefixed by lesion type. One-sided 95\% bounds are the 5th or 95th bootstrap percentiles.
+
+\paragraph{Secondary hypotheses.} Calibration (HC), order preservation (HO), missing-view robustness (HMV), missingness robustness (HMA), cross-view agreement (H2), reader agreement (H7) and external validation (H8) form a family adjusted by Holm's procedure \cite{holm1979} with $m=7$. H7 and H8 need data not available in this study and enter with $p=1$.
+
+\paragraph{Power and inconclusive results.} Semi-synthetic simulation on the actual eligible test queries showed that the H1 gate has limited power at the smallest effect of interest (Appendix~\ref{app:power}). A non-rejection of the null will therefore be reported with its interval as inconclusive, not as evidence of no effect \cite{altman1995absence}; the conclusion is drawn from the interval, not from the gate alone. Concept heads have few events per parameter for rare descriptors \cite{peduzzi1996epv,vansmeden2016epv,riley2020samplesize}; concepts below 20 positive lesions are not reported.
+
+\paragraph{Strata and sensitivity.} The protocol lists query strata (benign-without-callback status; one- or two-view lesions) and six sensitivity analyses: removing benign-without-callback lesions (S1), removing 16 breasts with possible identity mismatch (S2), a union-of-items primary key (S3), single-view lesions only (S4), a gallery reweighted to 20\% and 60\% malignant (S5) and digitiser strata (S6). The locked confirmatory code did not implement them. Query strata were computed after unblinding, descriptively, from the stored per-query results of the single run; S1--S5 change the gallery or the key and would have required ranking the test queries a second time, so they were not run, and S6 is not recoverable from the public metadata (Supplementary Section~S10). These are deviations from the protocol.
+
+\paragraph{Reporting.} The reporting follows the CLAIM 2024 checklist where it applies to a non-diagnostic retrieval study \cite{tejani2024claim}; TRIPOD+AI \cite{collins2024tripodai} informed the description of the concept and pathology models.
+
+%% ===================================================================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Real-image extraction}
+
+Table~\ref{tab:extraction} summarises the extraction from IDC. Every object read was checked against the object store's MD5 and against the CSV identifiers; all CC crops examined at stage~1 were found exactly inside their full mammograms (normalised correlation 1.0). For one lesion (P\_01048, right breast) the ROI mask belongs to an image frame of a different DICOM study than the crop, so the mask box does not coincide with the crop location. All rows whose crop and mask lie in different studies (\CropMaskDiffStudy{} in all) are kept, because the features use the crops alone, and are flagged and excluded from any mask-dependent use.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{real_examples_224_448.pdf}
+\caption{Real CBIS-DDSM training crops, streamed from IDC, as the encoder sees them at $224\times224$ and $448\times448$ pixels (central half of each input, equal field of view). Views were chosen by a fixed label-free rule (crop size nearest the median, and the 90th percentile for calcifications). The resolution rule quantifies the loss of small bright structures at 224 pixels (Table~\ref{tab:resolution}).}\label{fig:examples}
+\end{figure}
+
+\subsection{Input resolution}
+
+The label-free rule kept masses 224 pixels (median retention 0.94, interquartile range 0.71--1.23, over 451 training views) and calcifications 224 pixels (median retention 0.88, interquartile range 0.54--1.21, over 1{,}518 training views) (Table~\ref{tab:resolution}). Retention above one at 448 pixels mostly counts spurious detections in enlarged crops (the median calcification crop is enlarged at that size, downscale factor 0.80), not recovered detail. A quarter of calcification training views kept less than 0.54 of their native bright spots at 224 pixels; the rule accepts this by design, and it is a limitation for fine calcifications.
+
+\subsection{Pilot}
+
+On the 452 mass-training pilot views the median out-of-fold concept AUROC was 0.605; the stop rule (median $<0.60$) did not fire. The pilot evaluates no gate, and its numbers are descriptive (Table~\ref{tab:pilot}). The pilot also exposed a calibration defect: cross-fitted Platt maps, pooled across folds, reversed the ranking of four of the ten reportable mass concepts. It was corrected before development and before any test image was read (amendment A5, Appendix~\ref{app:amend}).
+
+\begin{table}[t]
+\caption{Pilot (452 mass-training views, 203 eligible training queries, out-of-fold): within-tie AUC of each secondary key with 95\% patient-bootstrap intervals. Descriptive only; computed before amendment A5.}\label{tab:pilot}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}p{0.5\columnwidth}rr}
+\toprule
+Secondary key & AUC & 95\% interval\\
+\midrule
+ImageNet embedding (cosine) & 0.535 & [0.502, 0.569] \\
+pathology classifier & 0.527 & [0.488, 0.568] \\
+hard predicted concepts & 0.495 & [0.475, 0.514] \\
+random & 0.491 & [0.460, 0.525] \\
+soft concepts (fuzzy min/max) & 0.488 & [0.455, 0.520] \\
+log-ratio metric learning (frozen features) & 0.481 & [0.449, 0.511] \\
+reader subtlety+density (non-image) & 0.454 & [0.413, 0.492] \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Development (training partition, out-of-fold)}
+
+Concept fidelity (HF) in development was a median out-of-fold AUROC of 0.728 over 23 reportable concepts (per type: calc 0.756 and mass 0.660); the pre-specified threshold is 0.70, so HF passes. Four concepts had AUROC below 0.60 (round (mass shape), microlobulated (mass margins), fine linear branching (calcification type), punctate (calcification type)); they stay in the HF median, as the protocol requires, and are excluded from every explanation. Computed instead on the cross-fitted calibrated probabilities that amendment A5 replaced, the median would be 0.725, so the HF decision does not depend on the amendment. The strongest eligible visual baseline selected for HI was \texttt{resnet18} among \texttt{resnet18, resnet50, dinov2\_vits14}. Development within-tie AUC of ResNet-18 soft concepts was 0.533; the semi-synthetic power of the H1 rule was 0.52 at a true AUC of 0.55, so H1 is reported as an estimate. As a development-only diagnostic (decision R2; the HL gate stays on the test partition), the leakage statistics on training lesions with both fields recorded were: masses: CTL $-$0.0005 nats per lesion (one-sided lower bound $-$0.0133; not detected), DIS 0.45 (upper bound 0.56); calcifications: CTL +0.0202 nats per lesion (one-sided lower bound $-$0.0065; not detected), DIS 0.19 (upper bound 0.46).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_concept_fidelity.pdf}
+\caption{Concept fidelity in development (training partition, patient-grouped out-of-fold, ResNet-18). Out-of-fold AUROC of each of the 23 reportable concepts against the radiologist's lesion-level label; positive lesions in parentheses. Open circles: concepts below 0.60, kept in the HF median but never used in explanations. Dashed line: median per lesion type.}\label{fig:fidelity}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Development (training partition, patient-grouped out-of-fold): pooled within-tie AUC of each secondary key with 95\% patient-bootstrap intervals, on 1232 eligible training queries. Used to select the HI baseline; no gate.}\label{tab:development}
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}p{0.5\columnwidth}rr}
+\toprule
+Secondary key & AUC & 95\% interval\\
+\midrule
+embedding | resnet18 & 0.546 & [0.534, 0.557] \\
+embedding | dinov2\_vits14 & 0.538 & [0.526, 0.551] \\
+embedding | resnet50 & 0.536 & [0.524, 0.548] \\
+pathology classifier | resnet18 & 0.535 & [0.521, 0.551] \\
+soft concepts | resnet18 & 0.533 & [0.522, 0.543] \\
+soft concepts | resnet50 & 0.532 & [0.520, 0.543] \\
+soft concepts | dinov2\_vits14 & 0.526 & [0.514, 0.537] \\
+reader subtlety+density (non-image) & 0.520 & [0.508, 0.534] \\
+hard concepts | resnet18 & 0.509 & [0.501, 0.517] \\
+random & 0.509 & [0.499, 0.518] \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Confirmatory evaluation (official test partition, run once)}
+
+\paragraph{Gates.} Table~\ref{tab:gates} gives the decisions. \emph{H1 (tie resolution)}: the pooled within-tie AUC of ResNet-18 soft concepts on the 338 eligible test queries was 0.520 (95\% CI 0.504--0.537; masses 0.520, calcifications 0.520). Its lower bound exceeds 0.50, so the concepts order ties slightly better than chance, but the estimate is below the pre-specified 0.55; following the protocol (power 0.52 at a true AUC of 0.55), H1 is reported as an estimate and does not count as a passed gate. \emph{HI (incremental utility)}: against the baseline selected in development (the ResNet-18 embedding), the paired difference was $-$0.010 (95\% CI $-$0.030 to +0.008; one-sided lower bound $-$0.027). The lower bound lies below the $-0.02$ margin, so non-inferiority is not shown. \emph{HF} passed in development (0.728). \emph{HL}: concept-to-label leakage was not detected in either lesion type (CTL $-$0.035 nats per lesion for masses, 95\% CI $-$0.084 to +0.015; $-$0.086 for calcifications, $-$0.197 to +0.013): adding the soft concepts to the radiologists' descriptors did not improve out-of-fold pathology prediction, so the directional test was not triggered; for completeness, DIS was 0.39 (masses) and 0.27 (calcifications), above the 0.25 target. \emph{H3}: soft-concept neighbours agreed more on the held-out descriptor field than pathology-ranker neighbours (+0.032, 95\% CI +0.017 to +0.047, 412 queries); the gate's rejection rule is not met, but the 0.05 target is not reached either.
+
+\paragraph{All keys.} Table~\ref{tab:keys} and Fig.~\ref{fig:withintie} compare every secondary key. No image-derived key exceeded 0.530 (best: embedding on resnet18); the non-image key built from the readers' subtlety and density ratings reached 0.532, the pathology classifier 0.523, hard (thresholded) concepts 0.510, log-ratio metric learning 0.508 and a random key 0.509. Development estimates on training queries were similar in size (soft concepts 0.533).
+
+\paragraph{Secondary hypotheses.} Table~\ref{tab:secondary}. Calibration of the test concepts was good (expected calibration error 0.016; calibration slopes 1.19 for one-view and 1.12 for two-view lesions, i.e.\ slightly under-confident), the lexicographic order produced no reversal of the descriptor order (HO), and withholding one view of two-view queries changed within-tie AUC by $-$0.003 (95\% CI $-$0.017 to +0.011; HMV). HMA was not supported: removing benign-without-callback calcifications, whose missing descriptors mark benign outcomes, lowered descriptor-only and soft-concept mean average precision by similar amounts (difference $-$0.004, 95\% CI $-$0.010 to +0.001; target $+0.03$), although top-10 sets under the observed-field and union keys overlapped by 0.89. H2 was not supported either: from a CC view, soft concepts placed the lesion's own MLO view in the top 10 for 0.10 of 292 queries against 0.22 for the descriptors ($-$0.120, 95\% CI $-$0.182 to $-$0.057). The reader study (H7) and external validation (H8) were not run.
+
+\paragraph{Query strata (descriptive).} Computed afterwards from the stored per-query results (Supplementary Table~S11), soft concepts reached 0.511 on one-view and 0.524 on two-view queries and 0.524 on the 310 queries that are not benign-without-callback; on the 28 benign-without-callback queries the estimate was 0.475 (95\% CI 0.412--0.536). The difference from the ResNet-18 embedding was negative in every stratum (from $-$0.005 to $-$0.064), with intervals that include zero.
+
+\paragraph{Decision.} Not every gate passed, so by the frozen criteria the method claim is not made and the work is reported as an application study with negative and inconclusive confirmatory results.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_within_tie.pdf}
+\caption{Tie resolution on the eligible test queries: within-tie AUC of every secondary key (filled points, 95\% patient-bootstrap intervals) and its development estimate on training queries (open diamonds). Red: the proposed ResNet-18 soft concepts. Lines at 0.50 (every descriptor-only key) and 0.55 (H1 threshold).}\label{fig:withintie}
+\end{figure*}
+
+Results of the single confirmatory evaluation are in Table~\ref{tab:gates} (decisions) and Tables~\ref{tab:keys}--\ref{tab:secondary}.
+
+\begin{table*}[t]
+\caption{Within-tie AUC of every secondary key on the eligible test queries (pooled; 95\% patient-bootstrap intervals) and per lesion type.}\label{tab:keys}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.4\textwidth}rrrr}
+\toprule
+Secondary key & Pooled AUC & 95\% interval & Mass & Calcification\\
+\midrule
+reader subtlety+density (non-image) & 0.532 & [0.513, 0.549] & 0.540 & 0.522 \\
+embedding | resnet18 & 0.530 & [0.514, 0.548] & 0.529 & 0.532 \\
+embedding | resnet50 & 0.529 & [0.511, 0.546] & 0.513 & 0.547 \\
+embedding | dinov2\_vits14 & 0.524 & [0.507, 0.541] & 0.509 & 0.540 \\
+pathology classifier | resnet18 & 0.523 & [0.502, 0.543] & 0.520 & 0.527 \\
+soft concepts | resnet18 & 0.520 & [0.504, 0.536] & 0.520 & 0.520 \\
+soft concepts | dinov2\_vits14 & 0.517 & [0.499, 0.534] & 0.506 & 0.530 \\
+soft concepts | resnet50 & 0.513 & [0.494, 0.533] & 0.506 & 0.522 \\
+hard concepts | resnet18 & 0.510 & [0.497, 0.523] & 0.504 & 0.517 \\
+random & 0.509 & [0.492, 0.525] & 0.510 & 0.508 \\
+log-ratio metric learning (5-seed mean) | resnet18 & 0.508 & [0.495, 0.521] & 0.508 & 0.507 \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Same-backbone comparisons (soft concepts on encoder $X$ minus the embedding of $X$) and ResNet-18 soft concepts minus each eligible embedding; differences in within-tie AUC. Descriptive except the gate baseline (HI).}\label{tab:backbones}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrlrl}
+\toprule
+Encoder $X$ & Same backbone & 95\% interval & ResNet-18 soft minus $X$ & HI baseline\\
+\midrule
+resnet18 & -0.010 & [-0.029, 0.010] & -0.010 & yes \\
+resnet50 & -0.015 & [-0.035, 0.006] & -0.008 & no \\
+dinov2\_vits14 & -0.007 & [-0.026, 0.014] & -0.003 & no \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+\begin{table}[t]
+\caption{Secondary hypotheses, Holm-adjusted ($m=7$). H7 and H8 were not run and enter with $p=1$.}\label{tab:secondary}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep\fill}lrrl}
+\toprule
+Hypothesis & Estimate & Holm $p$ & Supported\\
+\midrule
+HC & 0.016 & 0.003 & yes \\
+HO & 0.000 & 0.000 & yes \\
+HMV & -0.003 & 0.003 & yes \\
+HMA & -0.004 & 1.000 & no \\
+H2 & -0.120 & 1.000 & no \\
+H7 & -- & 1.000 & not run \\
+H8 & -- & 1.000 & not run \\
+\botrule
+\end{tabular*}
+\end{table}
+
+%% ===================================================================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What the results show.} Preserving the human-defined order cost nothing that we could measure: the lexicographic key never reversed the descriptor order, the concept layer reached the fidelity gate, its probabilities were well calibrated on unseen lesions, and no concept-to-label leakage was detected. The concepts also carried some morphology beyond malignancy, since their neighbours agreed more on a descriptor field they never used than the neighbours of a pathology ranker did (H3), though by less than the 0.05 that was hoped for. What the concepts did not do is resolve the ties in a clinically meaningful direction: within-tie discrimination of 0.520 is above chance but far from useful, and below what a plain embedding of the same backbone achieved (0.530). The gap is small and its interval includes both zero and the $-0.02$ margin, so the data neither show a loss nor rule one out: the concept bottleneck cannot be said to retain the image information that matters inside ties.
+
+\paragraph{Why ties stay unresolved.} Three observations point to the data rather than to the ranking rule. First, every image-derived key, including two stronger encoders and a pathology classifier trained for exactly this signal, stayed between 0.508 and 0.530 inside ties, and a key built only from the readers' subtlety and density ratings did as well (0.532). Within a descriptor tie the remaining pathology information is therefore small, at least as far as frozen ImageNet-type features of the curated crops can see it. Second, the concepts that matter most clinically within a tie are among the weakest: fine-linear-branching calcifications, the most suspicious morphology, reached an out-of-fold AUROC of only 0.52 and punctate calcifications 0.54, consistent with the loss of small bright structures at 224 pixels that the resolution audit measured (although the bright-spot ratio is a crude, label-free proxy that also counts noise). Third, concept estimates were not consistent across the two views of a lesion: from a CC view they found the lesion's own MLO view less often than the descriptors did (H2), so much of each view's estimate is view-specific. A concept layer can only refine ties as well as the image features estimate the concepts that distinguish tied lesions.
+
+\paragraph{Implications for retrieval with expert vocabularies.} For data science beyond mammography, the study separates three questions that are usually reported together. Whether a refinement respects the expert order is a property of the ranking rule and can be guaranteed. Whether the learned vocabulary is faithful is a measurement problem with its own pitfalls: pooling cross-fitted calibration maps reversed the ranking of weak concepts in our pilot (amendment A5), an artefact that would bias any study that calibrates in cross-validation and pools predictions. Whether the refinement adds information is an empirical question that only an evaluation restricted to the undetermined part of the ranking can answer; under pathology-as-relevance over the whole gallery, a classifier would have looked like the best retrieval method. Informative missingness belongs to the same family: treating ``not recorded'' as a descriptor would have taught the system annotation practice.
+
+\paragraph{Pre-registration and the negative result.} The confirmatory evaluation ran once, against code and thresholds fixed by hash before test images were read; development choices (baseline selection, input resolution, calibration) were made on training data with label-free or pre-specified rules, and the two amendments made after real data were seen are documented with their evidence and timing. This is what makes the negative result interpretable: it is not the outcome of an analysis that could have been tuned until something passed.
+
+\paragraph{Limitations.} The test partition is held out but not untouched: its descriptors informed the design of the evaluation (eligibility and power). With the available test queries the H1 gate had a power of about one half at the smallest effect of interest, so a true within-tie AUC near 0.55 could have been missed; the interval, not the gate, carries the evidence. Pathology is a probe of clinical relevance, not a reference standard for similarity; no radiologist similarity judgements were available (H7), and no external cohort was analysed (H8). All encoders were frozen and trained on natural images (ImageNet ResNets and self-supervised DINOv2); no mammography-specific encoder was eligible, and fine-tuned or domain-specific encoders may change absolute performance. Four reportable concepts, among them fine-linear-branching and punctate calcifications, stayed below an AUROC of 0.60 and cannot be explained; they remain in the HF median as the protocol requires. The input size was fixed at 224 pixels by a label-free bright-spot retention ratio; the ratio counts local intensity maxima, so it reacts to film grain and noise as well as to calcifications, it was not checked against annotated microcalcifications, and values above one at 448 pixels reflect spurious detections rather than recovered detail. The two amendments (A4, A5) were made after real training data had been seen, though before any test image was read. For \CropMaskDiffStudy{} views the CSV places crop and ROI mask in different DICOM studies, so the mask box need not coincide with the crop; the image features use the crops alone, no analysis here depends on the masks beyond the stage-1 integrity check, and these rows are flagged in the supplementary material for any mask-based use. CBIS-DDSM consists of digitised film mammograms from a single historical source, and the lesion crops are those of the curated release, so the findings do not transfer to digital screening practice without further study.
+
+%% ===================================================================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Descriptor-based retrieval of mammographic lesions is degenerate: most of the ranking is fixed by ties that the radiologists' categorical descriptors cannot break. A semantic-order-preserving ranking that refines those ties with calibrated, image-estimated descriptors keeps the expert order intact and its vocabulary faithful, but in a pre-registered, single-shot evaluation it resolved ties only marginally (within-tie AUC 0.520) and did not match a plain image embedding. The contribution is therefore a formulation, an evaluation protocol that separates retrieval from classification and exposes annotation shortcuts, a reproducible storage-bounded pipeline, and a negative result that bounds what frozen generic image features add to expert descriptors. Domain-specific encoders, higher input resolution for calcifications, reader similarity judgements and external cohorts are the natural next tests.
+
+\backmatter
+
+\bmhead{Supplementary information} The frozen protocol, the confirmatory code lock, the executed notebooks, the feature-bank manifests and every result file used to fill the tables of this article are released with the code (see Code availability).
+
+\bmhead{Acknowledgements} The work started as a knowledge-discovery internship of the Association de Recherche Scientifique et Innovation en Informatique (ARSII), Sousse. 
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding.} No specific funding was received for this work. \pending{confirm}
+\item \textbf{Competing interests.} The authors declare no competing interests.
+\item \textbf{Ethics approval and consent to participate.} Not applicable. The study uses only the publicly released, de-identified CBIS-DDSM collection (CC BY 3.0), accessed through the NCI Imaging Data Commons; no new data were collected from human participants.
+\item \textbf{Consent for publication.} Not applicable.
+\item \textbf{Data availability.} CBIS-DDSM is publicly available from The Cancer Imaging Archive and from the NCI Imaging Data Commons (collection \texttt{cbis\_ddsm}, data release v25). The feature banks, lesion tables and result files generated in this study are released with the code.
+\item \textbf{Code availability.} The complete pipeline (IDC streaming, feature bank, notebooks, confirmatory code with its hash lock, and this manuscript's build script) will be released in a public repository with an archived DOI upon acceptance; \pending{repository URL and DOI}.
+\item \textbf{Author contributions.} M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). \pending{contributions of co-authors, if any}.
+\item \textbf{Use of generative AI.} Generative AI (Claude, Anthropic) was used substantively under the author's direction: to reanalyse the descriptor data, write and test the analysis and extraction code, draft the protocol amendments and draft parts of this manuscript. All analyses were executed as recorded code; every number in this article is generated from result files by a build script. The author reviewed, verified and takes responsibility for the content.
+\end{itemize}
+
+\begin{appendices}
+
+\section{Protocol amendments}\label{app:amend}
+\begin{itemize}\item \textbf{A1\_HI\_baselines} (1.1.0, before any real image was read): HI compares against the strongest eligible visual baseline (ResNet-18, ResNet-50, DINOv2 ViT-S/14; Mammo-CLIP B5 if eligible), selected on development data only; margin -0.02 unchanged; same-backbone comparisons reported (see G\_HI\_incremental\_utility)
+\item \textbf{A2\_test\_partition\_wording} (1.1.0, before any real image was read): the test split is described as an existing held-out partition whose descriptors were analysed during design (statistics.test\_partition\_status)
+\item \textbf{A3\_pilot\_cohort} (1.1.0, before any real image was read): the scientific pilot is the 452 mass-training views; the 10 calcification views of extraction stage 1 are engineering integrity samples, excluded from the pilot by construction and by assertion
+\item \textbf{A4\_input\_resolution} (1.1.1): s = 224 if the task's median r\_224 $\ge$ 0.5; else 448 if median r\_448 $\ge$ 0.5; else 672 if median r\_672 $\ge$ 0.5 (672 features then made from the stored manifest); else 448, reported as a limitation. Known before fixing: the 224-pixel audit of the 24 real engineering views of stages 0-1 (stage 0: calcification bright-spot retention 0.34 and 0.17, mass 1.01 and 1.29); no 448 or 672 value, no label-bearing quantity.
+\item \textbf{A5\_calibration\_maps} (1.1.2; 14 Dec 2026, after the real mass pilot (452 training views), before the development analysis and before any test-partition image was read). Defect: the gallery's concept probabilities came from cross-fitted Platt maps (one per fold), while test queries used one map fitted on all training out-of-fold logits. Pooled across folds, a fold's map with a weak slope returns about its training fold's prevalence, which reorders lesions between folds and puts gallery and queries on different scales. Evidence: real mass pilot, reportable concepts: AUROC of the out-of-fold fused logits vs the cross-fitted probabilities, OVAL 0.553 vs 0.469, ILL\_DEFINED 0.541 vs 0.390, MICROLOBULATED 0.550 vs 0.363, ROUND 0.476 vs 0.398; the median over the 10 reportable concepts was 0.605 under both, so the change does not move the pilot's HF-type summary. Change: gallery concepts Q = one Platt map per concept and view count fitted on all training out-of-fold fused logits (the map test queries already used); HF's per-concept AUROC is computed on the out-of-fold fused logits; calibration (HC, ECE) of development predictions is reported from the cross-fitted maps. Unchanged: every threshold, margin, gate, key definition, fusion rule, encoder, data rule and statistical procedure.\end{itemize}
+
+\section{Statistical power of the tie-resolution gate}\label{app:power}
+Semi-synthetic power of the H1 rule on the 338 eligible test queries and the training gallery (real descriptors, simulated concept signal of increasing severity alignment; h1\_power\_pooled\_semisynthetic.csv):
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+Shift & Within-tie AUC & Pass rate & Reps\\
+\midrule
+0.10 & 0.518 & 0.000 & 40 \\
+0.15 & 0.534 & 0.125 & 40 \\
+0.20 & 0.554 & 0.625 & 40 \\
+0.25 & 0.579 & 1.000 & 40 \\
+\botrule
+\end{tabular}
+\end{center}
+
+These are statistical simulations, not results: they show that true effects near the 0.55 threshold pass the rule with low probability.
+
+\end{appendices}
+
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{49}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{M{\"u}ller et~al.}{2004}]{muller2004review}
+\begin{barticle}
+\bauthor{\bsnm{M{\"u}ller}, \binits{H.}},
+\bauthor{\bsnm{Michoux}, \binits{N.}},
+\bauthor{\bsnm{Bandon}, \binits{D.}},
+\bauthor{\bsnm{Geissbuhler}, \binits{A.}}:
+\batitle{A review of content-based image retrieval systems in medical
+  applications---clinical benefits and future directions}.
+\bjtitle{International Journal of Medical Informatics}
+\bvolume{73}(\bissue{1}),
+\bfpage{1}--\blpage{23}
+(\byear{2004})
+\doiurl{10.1016/j.ijmedinf.2003.11.024}
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Li et~al.}{2018}]{li2018largescale}
+\begin{barticle}
+\bauthor{\bsnm{Li}, \binits{Z.}},
+\bauthor{\bsnm{Zhang}, \binits{X.}},
+\bauthor{\bsnm{M{\"u}ller}, \binits{H.}},
+\bauthor{\bsnm{Zhang}, \binits{S.}}:
+\batitle{Large-scale retrieval for medical image analytics: a comprehensive
+  review}.
+\bjtitle{Medical Image Analysis}
+\bvolume{43},
+\bfpage{66}--\blpage{84}
+(\byear{2018})
+\doiurl{10.1016/j.media.2017.09.007}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Kumar et~al.}{2013}]{kumar2013survey}
+\begin{barticle}
+\bauthor{\bsnm{Kumar}, \binits{A.}},
+\bauthor{\bsnm{Kim}, \binits{J.}},
+\bauthor{\bsnm{Cai}, \binits{W.}},
+\bauthor{\bsnm{Fulham}, \binits{M.}},
+\bauthor{\bsnm{Feng}, \binits{D.}}:
+\batitle{Content-based medical image retrieval: a survey of applications to
+  multidimensional and multimodality data}.
+\bjtitle{Journal of Digital Imaging}
+\bvolume{26}(\bissue{6}),
+\bfpage{1025}--\blpage{1039}
+(\byear{2013})
+\doiurl{10.1007/s10278-013-9619-2}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{D'Orsi et~al.}{2013}]{dorsi2013birads}
+\begin{bbook}
+\bauthor{\bsnm{D'Orsi}, \binits{C.J.}},
+\bauthor{\bsnm{Sickles}, \binits{E.A.}},
+\bauthor{\bsnm{Mendelson}, \binits{E.B.}},
+\bauthor{\bsnm{Morris}, \binits{E.A.}}, \betal:
+\bbtitle{{ACR} {BI-RADS} {Atlas}: Breast Imaging Reporting and Data System},
+\bedition{5th} edn.
+\bpublisher{American College of Radiology},
+\blocation{Reston, VA}
+(\byear{2013}).
+\bcomment{no DOI}
+\end{bbook}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Lee et~al.}{2017}]{lee2017cbis}
+\begin{barticle}
+\bauthor{\bsnm{Lee}, \binits{R.S.}},
+\bauthor{\bsnm{Gimenez}, \binits{F.}},
+\bauthor{\bsnm{Hoogi}, \binits{A.}},
+\bauthor{\bsnm{Miyake}, \binits{K.K.}},
+\bauthor{\bsnm{Gorovoy}, \binits{M.}},
+\bauthor{\bsnm{Rubin}, \binits{D.L.}}:
+\batitle{A curated mammography data set for use in computer-aided detection and
+  diagnosis research}.
+\bjtitle{Scientific Data}
+\bvolume{4},
+\bfpage{170177}
+(\byear{2017})
+\doiurl{10.1038/sdata.2017.177}
+\end{barticle}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Berg et~al.}{2000}]{berg2000birads}
+\begin{barticle}
+\bauthor{\bsnm{Berg}, \binits{W.A.}},
+\bauthor{\bsnm{Campassi}, \binits{C.}},
+\bauthor{\bsnm{Langenberg}, \binits{P.}},
+\bauthor{\bsnm{Sexton}, \binits{M.J.}}:
+\batitle{Breast {Imaging} {Reporting} and {Data} {System}: inter- and
+  intraobserver variability in feature analysis and final assessment}.
+\bjtitle{American Journal of Roentgenology}
+\bvolume{174}(\bissue{6}),
+\bfpage{1769}--\blpage{1777}
+(\byear{2000})
+\doiurl{10.2214/ajr.174.6.1741769}
+\end{barticle}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Lazarus et~al.}{2006}]{lazarus2006birads}
+\begin{barticle}
+\bauthor{\bsnm{Lazarus}, \binits{E.}},
+\bauthor{\bsnm{Mainiero}, \binits{M.B.}},
+\bauthor{\bsnm{Schepps}, \binits{B.}},
+\bauthor{\bsnm{Koelliker}, \binits{S.L.}},
+\bauthor{\bsnm{Livingston}, \binits{L.S.}}:
+\batitle{{BI-RADS} lexicon for {US} and mammography: interobserver variability
+  and positive predictive value}.
+\bjtitle{Radiology}
+\bvolume{239}(\bissue{2}),
+\bfpage{385}--\blpage{391}
+(\byear{2006})
+\doiurl{10.1148/radiol.2392042127}
+\end{barticle}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Sperrin et~al.}{2020}]{sperrin2020missing}
+\begin{barticle}
+\bauthor{\bsnm{Sperrin}, \binits{M.}},
+\bauthor{\bsnm{Martin}, \binits{G.P.}},
+\bauthor{\bsnm{Sisk}, \binits{R.}},
+\bauthor{\bsnm{Peek}, \binits{N.}}:
+\batitle{Missing data should be handled differently for prediction than for
+  description or causal explanation}.
+\bjtitle{Journal of Clinical Epidemiology}
+\bvolume{125},
+\bfpage{183}--\blpage{187}
+(\byear{2020})
+\doiurl{10.1016/j.jclinepi.2020.03.028}
+\end{barticle}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Jiang et~al.}{2015}]{jiang2015scalable}
+\begin{barticle}
+\bauthor{\bsnm{Jiang}, \binits{M.}},
+\bauthor{\bsnm{Zhang}, \binits{S.}},
+\bauthor{\bsnm{Li}, \binits{H.}},
+\bauthor{\bsnm{Metaxas}, \binits{D.N.}}:
+\batitle{Computer-aided diagnosis of mammographic masses using scalable image
+  retrieval}.
+\bjtitle{IEEE Transactions on Biomedical Engineering}
+\bvolume{62}(\bissue{2}),
+\bfpage{783}--\blpage{792}
+(\byear{2015})
+\doiurl{10.1109/TBME.2014.2365494}
+\end{barticle}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Tsochatzidis
+  et~al.}{2017}]{tsochatzidis2017cbir}
+\begin{barticle}
+\bauthor{\bsnm{Tsochatzidis}, \binits{L.}},
+\bauthor{\bsnm{Zagoris}, \binits{K.}},
+\bauthor{\bsnm{Arikidis}, \binits{N.}},
+\bauthor{\bsnm{Karahaliou}, \binits{A.}},
+\bauthor{\bsnm{Costaridou}, \binits{L.}},
+\bauthor{\bsnm{Pratikakis}, \binits{I.}}:
+\batitle{Computer-aided diagnosis of mammographic masses based on a supervised
+  content-based image retrieval approach}.
+\bjtitle{Pattern Recognition}
+\bvolume{71},
+\bfpage{106}--\blpage{117}
+(\byear{2017})
+\doiurl{10.1016/j.patcog.2017.05.023}
+\end{barticle}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Koh et~al.}{2020}]{koh2020cbm}
+\begin{botherref}
+\oauthor{\bsnm{Koh}, \binits{P.W.}},
+\oauthor{\bsnm{Nguyen}, \binits{T.}},
+\oauthor{\bsnm{Tang}, \binits{Y.S.}},
+\oauthor{\bsnm{Mussmann}, \binits{S.}},
+\oauthor{\bsnm{Pierson}, \binits{E.}},
+\oauthor{\bsnm{Kim}, \binits{B.}},
+\oauthor{\bsnm{Liang}, \binits{P.}}:
+Concept bottleneck models.
+Proceedings of the 37th International Conference on Machine Learning (ICML);
+  arXiv:2007.04612
+(2020).
+\doiurl{10.48550/arXiv.2007.04612}
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Kim et~al.}{2018}]{kim2018tcav}
+\begin{botherref}
+\oauthor{\bsnm{Kim}, \binits{B.}},
+\oauthor{\bsnm{Wattenberg}, \binits{M.}},
+\oauthor{\bsnm{Gilmer}, \binits{J.}},
+\oauthor{\bsnm{Cai}, \binits{C.}},
+\oauthor{\bsnm{Wexler}, \binits{J.}},
+\oauthor{\bsnm{Viegas}, \binits{F.}},
+\oauthor{\bsnm{Sayres}, \binits{R.}}:
+Interpretability beyond feature attribution: quantitative testing with concept
+  activation vectors ({TCAV}).
+Proceedings of the 35th International Conference on Machine Learning (ICML);
+  arXiv:1711.11279
+(2018).
+\doiurl{10.48550/arXiv.1711.11279}
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Geirhos et~al.}{2020}]{geirhos2020shortcut}
+\begin{barticle}
+\bauthor{\bsnm{Geirhos}, \binits{R.}},
+\bauthor{\bsnm{Jacobsen}, \binits{J.-H.}},
+\bauthor{\bsnm{Michaelis}, \binits{C.}},
+\bauthor{\bsnm{Zemel}, \binits{R.}},
+\bauthor{\bsnm{Brendel}, \binits{W.}},
+\bauthor{\bsnm{Bethge}, \binits{M.}},
+\bauthor{\bsnm{Wichmann}, \binits{F.A.}}:
+\batitle{Shortcut learning in deep neural networks}.
+\bjtitle{Nature Machine Intelligence}
+\bvolume{2},
+\bfpage{665}--\blpage{673}
+(\byear{2020})
+\doiurl{10.1038/s42256-020-00257-z}
+\end{barticle}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{DeGrave et~al.}{2021}]{degrave2021shortcuts}
+\begin{barticle}
+\bauthor{\bsnm{DeGrave}, \binits{A.J.}},
+\bauthor{\bsnm{Janizek}, \binits{J.D.}},
+\bauthor{\bsnm{Lee}, \binits{S.-I.}}:
+\batitle{{AI} for radiographic {COVID-19} detection selects shortcuts over
+  signal}.
+\bjtitle{Nature Machine Intelligence}
+\bvolume{3},
+\bfpage{610}--\blpage{619}
+(\byear{2021})
+\doiurl{10.1038/s42256-021-00338-7}
+\end{barticle}
+\endbibitem
+
+%%% 15
+\bibitem[\protect\citeauthoryear{Oakden-Rayner
+  et~al.}{2020}]{oakdenrayner2020hidden}
+\begin{bchapter}
+\bauthor{\bsnm{Oakden-Rayner}, \binits{L.}},
+\bauthor{\bsnm{Dunnmon}, \binits{J.}},
+\bauthor{\bsnm{Carneiro}, \binits{G.}},
+\bauthor{\bsnm{R{\'e}}, \binits{C.}}:
+\bctitle{Hidden stratification causes clinically meaningful failures in machine
+  learning for medical imaging}.
+In: \bbtitle{Proceedings of the ACM Conference on Health, Inference, and
+  Learning (CHIL)},
+pp. \bfpage{151}--\blpage{159}
+(\byear{2020}).
+\doiurl{10.1145/3368555.3384468}
+\end{bchapter}
+\endbibitem
+
+%%% 16
+\bibitem[\protect\citeauthoryear{Fedorov et~al.}{2021}]{fedorov2021idc}
+\begin{barticle}
+\bauthor{\bsnm{Fedorov}, \binits{A.}},
+\bauthor{\bsnm{Longabaugh}, \binits{W.J.R.}},
+\bauthor{\bsnm{Pot}, \binits{D.}},
+\bauthor{\bsnm{Clunie}, \binits{D.A.}},
+\bauthor{\bsnm{Pieper}, \binits{S.}},
+\bauthor{\bsnm{Aerts}, \binits{H.J.W.L.}}, \betal:
+\batitle{{NCI} imaging data commons}.
+\bjtitle{Cancer Research}
+\bvolume{81}(\bissue{16}),
+\bfpage{4188}--\blpage{4193}
+(\byear{2021})
+\doiurl{10.1158/0008-5472.CAN-21-0950}
+\end{barticle}
+\endbibitem
+
+%%% 17
+\bibitem[\protect\citeauthoryear{Fedorov et~al.}{2023}]{fedorov2023idc}
+\begin{barticle}
+\bauthor{\bsnm{Fedorov}, \binits{A.}},
+\bauthor{\bsnm{Longabaugh}, \binits{W.J.R.}},
+\bauthor{\bsnm{Pot}, \binits{D.}},
+\bauthor{\bsnm{Clunie}, \binits{D.A.}},
+\bauthor{\bsnm{Pieper}, \binits{S.D.}},
+\bauthor{\bsnm{Gibbs}, \binits{D.L.}}, \betal:
+\batitle{National {Cancer} {Institute} {Imaging} {Data} {Commons}: toward
+  transparency, reproducibility, and scalability in imaging artificial
+  intelligence}.
+\bjtitle{RadioGraphics}
+\bvolume{43}(\bissue{12}),
+\bfpage{230180}
+(\byear{2023})
+\doiurl{10.1148/rg.230180}
+\end{barticle}
+\endbibitem
+
+%%% 18
+\bibitem[\protect\citeauthoryear{Smeulders et~al.}{2000}]{smeulders2000cbir}
+\begin{barticle}
+\bauthor{\bsnm{Smeulders}, \binits{A.W.M.}},
+\bauthor{\bsnm{Worring}, \binits{M.}},
+\bauthor{\bsnm{Santini}, \binits{S.}},
+\bauthor{\bsnm{Gupta}, \binits{A.}},
+\bauthor{\bsnm{Jain}, \binits{R.}}:
+\batitle{Content-based image retrieval at the end of the early years}.
+\bjtitle{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+\bvolume{22}(\bissue{12}),
+\bfpage{1349}--\blpage{1380}
+(\byear{2000})
+\doiurl{10.1109/34.895972}
+\end{barticle}
+\endbibitem
+
+%%% 19
+\bibitem[\protect\citeauthoryear{Napel et~al.}{2010}]{napel2010liver}
+\begin{barticle}
+\bauthor{\bsnm{Napel}, \binits{S.A.}},
+\bauthor{\bsnm{Beaulieu}, \binits{C.F.}},
+\bauthor{\bsnm{Rodriguez}, \binits{C.}},
+\bauthor{\bsnm{Cui}, \binits{J.}},
+\bauthor{\bsnm{Xu}, \binits{J.}},
+\bauthor{\bsnm{Gupta}, \binits{A.}}, \betal:
+\batitle{Automated retrieval of {CT} images of liver lesions on the basis of
+  image similarity: method and preliminary results}.
+\bjtitle{Radiology}
+\bvolume{256}(\bissue{1}),
+\bfpage{243}--\blpage{252}
+(\byear{2010})
+\doiurl{10.1148/radiol.10091694}
+\end{barticle}
+\endbibitem
+
+%%% 20
+\bibitem[\protect\citeauthoryear{Kurtz et~al.}{2014}]{kurtz2014semantic}
+\begin{barticle}
+\bauthor{\bsnm{Kurtz}, \binits{C.}},
+\bauthor{\bsnm{Depeursinge}, \binits{A.}},
+\bauthor{\bsnm{Napel}, \binits{S.}},
+\bauthor{\bsnm{Beaulieu}, \binits{C.F.}},
+\bauthor{\bsnm{Rubin}, \binits{D.L.}}:
+\batitle{On combining image-based and ontological semantic dissimilarities for
+  medical image retrieval applications}.
+\bjtitle{Medical Image Analysis}
+\bvolume{18}(\bissue{7}),
+\bfpage{1082}--\blpage{1100}
+(\byear{2014})
+\doiurl{10.1016/j.media.2014.06.009}
+\end{barticle}
+\endbibitem
+
+%%% 21
+\bibitem[\protect\citeauthoryear{Wei et~al.}{2011}]{wei2011birads}
+\begin{barticle}
+\bauthor{\bsnm{Wei}, \binits{C.-H.}},
+\bauthor{\bsnm{Li}, \binits{Y.}},
+\bauthor{\bsnm{Huang}, \binits{P.J.}}:
+\batitle{Mammogram retrieval through machine learning within {BI-RADS}
+  standards}.
+\bjtitle{Journal of Biomedical Informatics}
+\bvolume{44}(\bissue{4}),
+\bfpage{607}--\blpage{614}
+(\byear{2011})
+\doiurl{10.1016/j.jbi.2011.01.012}
+\end{barticle}
+\endbibitem
+
+%%% 22
+\bibitem[\protect\citeauthoryear{Saad et~al.}{2026}]{saad2026hypergraph}
+\begin{barticle}
+\bauthor{\bsnm{Saad}, \binits{M.}},
+\bauthor{\bsnm{Emam}, \binits{M.H.}},
+\bauthor{\bsnm{Sani}, \binits{M.I.}},
+\bauthor{\bsnm{Momen}, \binits{S.}}:
+\batitle{Concept-enhanced hypergraph-guided medical image retrieval using {CUI}
+  semantics}.
+\bjtitle{IEEE Access}
+\bvolume{14},
+\bfpage{159438}--\blpage{159458}
+(\byear{2026})
+\doiurl{10.1109/access.2026.3743341}
+\end{barticle}
+\endbibitem
+
+%%% 23
+\bibitem[\protect\citeauthoryear{Barnett et~al.}{2021}]{barnett2021iaiabl}
+\begin{barticle}
+\bauthor{\bsnm{Barnett}, \binits{A.J.}},
+\bauthor{\bsnm{Schwartz}, \binits{F.R.}},
+\bauthor{\bsnm{Tao}, \binits{C.}},
+\bauthor{\bsnm{Chen}, \binits{C.}},
+\bauthor{\bsnm{Ren}, \binits{Y.}},
+\bauthor{\bsnm{Lo}, \binits{J.Y.}},
+\bauthor{\bsnm{Rudin}, \binits{C.}}:
+\batitle{A case-based interpretable deep learning model for classification of
+  mass lesions in digital mammography}.
+\bjtitle{Nature Machine Intelligence}
+\bvolume{3},
+\bfpage{1061}--\blpage{1070}
+(\byear{2021})
+\doiurl{10.1038/s42256-021-00423-x}
+\end{barticle}
+\endbibitem
+
+%%% 24
+\bibitem[\protect\citeauthoryear{Platt}{1999}]{platt1999}
+\begin{bchapter}
+\bauthor{\bsnm{Platt}, \binits{J.C.}}:
+\bctitle{Probabilistic outputs for support vector machines and comparisons to
+  regularized likelihood methods}.
+In: \beditor{\bsnm{Smola}, \binits{A.J.}},
+\beditor{\bsnm{Bartlett}, \binits{P.}},
+\beditor{\bsnm{Sch{\"o}lkopf}, \binits{B.}},
+\beditor{\bsnm{Schuurmans}, \binits{D.}} (eds.)
+\bbtitle{Advances in Large Margin Classifiers},
+pp. \bfpage{61}--\blpage{74}.
+\bpublisher{MIT Press},
+\blocation{Cambridge, MA}
+(\byear{1999}).
+\bcomment{no DOI}
+\end{bchapter}
+\endbibitem
+
+%%% 25
+\bibitem[\protect\citeauthoryear{Niculescu-Mizil and
+  Caruana}{2005}]{niculescu2005calibration}
+\begin{bchapter}
+\bauthor{\bsnm{Niculescu-Mizil}, \binits{A.}},
+\bauthor{\bsnm{Caruana}, \binits{R.}}:
+\bctitle{Predicting good probabilities with supervised learning}.
+In: \bbtitle{Proceedings of the 22nd International Conference on Machine
+  Learning (ICML)},
+pp. \bfpage{625}--\blpage{632}
+(\byear{2005}).
+\doiurl{10.1145/1102351.1102430}
+\end{bchapter}
+\endbibitem
+
+%%% 26
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2017}]{guo2017calibration}
+\begin{botherref}
+\oauthor{\bsnm{Guo}, \binits{C.}},
+\oauthor{\bsnm{Pleiss}, \binits{G.}},
+\oauthor{\bsnm{Sun}, \binits{Y.}},
+\oauthor{\bsnm{Weinberger}, \binits{K.Q.}}:
+On calibration of modern neural networks.
+Proceedings of the 34th International Conference on Machine Learning (ICML);
+  arXiv:1706.04599
+(2017).
+\doiurl{10.48550/arXiv.1706.04599}
+\end{botherref}
+\endbibitem
+
+%%% 27
+\bibitem[\protect\citeauthoryear{Kim et~al.}{2019}]{kim2019logratio}
+\begin{bchapter}
+\bauthor{\bsnm{Kim}, \binits{S.}},
+\bauthor{\bsnm{Seo}, \binits{M.}},
+\bauthor{\bsnm{Laptev}, \binits{I.}},
+\bauthor{\bsnm{Cho}, \binits{M.}},
+\bauthor{\bsnm{Kwak}, \binits{S.}}:
+\bctitle{Deep metric learning beyond binary supervision}.
+In: \bbtitle{Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR)},
+pp. \bfpage{2283}--\blpage{2292}
+(\byear{2019}).
+\doiurl{10.1109/CVPR.2019.00239}
+\end{bchapter}
+\endbibitem
+
+%%% 28
+\bibitem[\protect\citeauthoryear{Musgrave et~al.}{2020}]{musgrave2020reality}
+\begin{bchapter}
+\bauthor{\bsnm{Musgrave}, \binits{K.}},
+\bauthor{\bsnm{Belongie}, \binits{S.}},
+\bauthor{\bsnm{Lim}, \binits{S.-N.}}:
+\bctitle{A metric learning reality check}.
+In: \bbtitle{Computer Vision -- ECCV 2020}.
+\bsertitle{Lecture Notes in Computer Science},
+vol. \bseriesno{12370},
+pp. \bfpage{681}--\blpage{699}.
+\bpublisher{Springer}, \blocation{???}
+(\byear{2020}).
+\doiurl{10.1007/978-3-030-58595-2_41}
+\end{bchapter}
+\endbibitem
+
+%%% 29
+\bibitem[\protect\citeauthoryear{Kapoor and
+  Narayanan}{2023}]{kapoor2023leakage}
+\begin{barticle}
+\bauthor{\bsnm{Kapoor}, \binits{S.}},
+\bauthor{\bsnm{Narayanan}, \binits{A.}}:
+\batitle{Leakage and the reproducibility crisis in machine-learning-based
+  science}.
+\bjtitle{Patterns}
+\bvolume{4}(\bissue{9}),
+\bfpage{100804}
+(\byear{2023})
+\doiurl{10.1016/j.patter.2023.100804}
+\end{barticle}
+\endbibitem
+
+%%% 30
+\bibitem[\protect\citeauthoryear{Varoquaux and
+  Cheplygina}{2022}]{varoquaux2022failures}
+\begin{barticle}
+\bauthor{\bsnm{Varoquaux}, \binits{G.}},
+\bauthor{\bsnm{Cheplygina}, \binits{V.}}:
+\batitle{Machine learning for medical imaging: methodological failures and
+  recommendations for the future}.
+\bjtitle{npj Digital Medicine}
+\bvolume{5},
+\bfpage{48}
+(\byear{2022})
+\doiurl{10.1038/s41746-022-00592-y}
+\end{barticle}
+\endbibitem
+
+%%% 31
+\bibitem[\protect\citeauthoryear{J{\"a}rvelin and
+  Kek{\"a}l{\"a}inen}{2002}]{jarvelin2002ndcg}
+\begin{barticle}
+\bauthor{\bsnm{J{\"a}rvelin}, \binits{K.}},
+\bauthor{\bsnm{Kek{\"a}l{\"a}inen}, \binits{J.}}:
+\batitle{Cumulated gain-based evaluation of {IR} techniques}.
+\bjtitle{ACM Transactions on Information Systems}
+\bvolume{20}(\bissue{4}),
+\bfpage{422}--\blpage{446}
+(\byear{2002})
+\doiurl{10.1145/582415.582418}
+\end{barticle}
+\endbibitem
+
+%%% 32
+\bibitem[\protect\citeauthoryear{Kendall}{1938}]{kendall1938tau}
+\begin{barticle}
+\bauthor{\bsnm{Kendall}, \binits{M.G.}}:
+\batitle{A new measure of rank correlation}.
+\bjtitle{Biometrika}
+\bvolume{30}(\bissue{1--2}),
+\bfpage{81}--\blpage{93}
+(\byear{1938})
+\doiurl{10.1093/biomet/30.1-2.81}
+\end{barticle}
+\endbibitem
+
+%%% 33
+\bibitem[\protect\citeauthoryear{Jaccard}{1912}]{jaccard1912flora}
+\begin{barticle}
+\bauthor{\bsnm{Jaccard}, \binits{P.}}:
+\batitle{The distribution of the flora in the alpine zone}.
+\bjtitle{New Phytologist}
+\bvolume{11}(\bissue{2}),
+\bfpage{37}--\blpage{50}
+(\byear{1912})
+\doiurl{10.1111/j.1469-8137.1912.tb05611.x}
+\end{barticle}
+\endbibitem
+
+%%% 34
+\bibitem[\protect\citeauthoryear{Hanley and McNeil}{1982}]{hanley1982auc}
+\begin{barticle}
+\bauthor{\bsnm{Hanley}, \binits{J.A.}},
+\bauthor{\bsnm{McNeil}, \binits{B.J.}}:
+\batitle{The meaning and use of the area under a receiver operating
+  characteristic ({ROC}) curve}.
+\bjtitle{Radiology}
+\bvolume{143}(\bissue{1}),
+\bfpage{29}--\blpage{36}
+(\byear{1982})
+\doiurl{10.1148/radiology.143.1.7063747}
+\end{barticle}
+\endbibitem
+
+%%% 35
+\bibitem[\protect\citeauthoryear{He et~al.}{2016}]{he2016resnet}
+\begin{bchapter}
+\bauthor{\bsnm{He}, \binits{K.}},
+\bauthor{\bsnm{Zhang}, \binits{X.}},
+\bauthor{\bsnm{Ren}, \binits{S.}},
+\bauthor{\bsnm{Sun}, \binits{J.}}:
+\bctitle{Deep residual learning for image recognition}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{770}--\blpage{778}
+(\byear{2016}).
+\doiurl{10.1109/CVPR.2016.90}
+\end{bchapter}
+\endbibitem
+
+%%% 36
+\bibitem[\protect\citeauthoryear{Deng et~al.}{2009}]{deng2009imagenet}
+\begin{bchapter}
+\bauthor{\bsnm{Deng}, \binits{J.}},
+\bauthor{\bsnm{Dong}, \binits{W.}},
+\bauthor{\bsnm{Socher}, \binits{R.}},
+\bauthor{\bsnm{Li}, \binits{L.-J.}},
+\bauthor{\bsnm{Li}, \binits{K.}},
+\bauthor{\bsnm{Fei-Fei}, \binits{L.}}:
+\bctitle{{ImageNet}: a large-scale hierarchical image database}.
+In: \bbtitle{Proceedings of the IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)},
+pp. \bfpage{248}--\blpage{255}
+(\byear{2009}).
+\doiurl{10.1109/CVPR.2009.5206848}
+\end{bchapter}
+\endbibitem
+
+%%% 37
+\bibitem[\protect\citeauthoryear{Zadeh}{1965}]{zadeh1965fuzzy}
+\begin{barticle}
+\bauthor{\bsnm{Zadeh}, \binits{L.A.}}:
+\batitle{Fuzzy sets}.
+\bjtitle{Information and Control}
+\bvolume{8}(\bissue{3}),
+\bfpage{338}--\blpage{353}
+(\byear{1965})
+\doiurl{10.1016/S0019-9958(65)90241-X}
+\end{barticle}
+\endbibitem
+
+%%% 38
+\bibitem[\protect\citeauthoryear{Oquab et~al.}{2023}]{oquab2023dinov2}
+\begin{botherref}
+\oauthor{\bsnm{Oquab}, \binits{M.}},
+\oauthor{\bsnm{Darcet}, \binits{T.}},
+\oauthor{\bsnm{Moutakanni}, \binits{T.}},
+\oauthor{\bsnm{Vo}, \binits{H.}},
+\oauthor{\bsnm{Szafraniec}, \binits{M.}},
+\oauthor{\bsnm{Khalidov}, \binits{V.}}, et al.:
+{DINOv2}: learning robust visual features without supervision.
+arXiv:2304.07193
+(2023).
+\doiurl{10.48550/arXiv.2304.07193}
+\end{botherref}
+\endbibitem
+
+%%% 39
+\bibitem[\protect\citeauthoryear{Clark et~al.}{2013}]{clark2013tcia}
+\begin{barticle}
+\bauthor{\bsnm{Clark}, \binits{K.}},
+\bauthor{\bsnm{Vendt}, \binits{B.}},
+\bauthor{\bsnm{Smith}, \binits{K.}},
+\bauthor{\bsnm{Freymann}, \binits{J.}},
+\bauthor{\bsnm{Kirby}, \binits{J.}},
+\bauthor{\bsnm{Koppel}, \binits{P.}}, \betal:
+\batitle{The {Cancer} {Imaging} {Archive} ({TCIA}): maintaining and operating a
+  public information repository}.
+\bjtitle{Journal of Digital Imaging}
+\bvolume{26}(\bissue{6}),
+\bfpage{1045}--\blpage{1057}
+(\byear{2013})
+\doiurl{10.1007/s10278-013-9622-7}
+\end{barticle}
+\endbibitem
+
+%%% 40
+\bibitem[\protect\citeauthoryear{Lakens}{2017}]{lakens2017equivalence}
+\begin{barticle}
+\bauthor{\bsnm{Lakens}, \binits{D.}}:
+\batitle{Equivalence tests: a practical primer for t tests, correlations, and
+  meta-analyses}.
+\bjtitle{Social Psychological and Personality Science}
+\bvolume{8}(\bissue{4}),
+\bfpage{355}--\blpage{362}
+(\byear{2017})
+\doiurl{10.1177/1948550617697177}
+\end{barticle}
+\endbibitem
+
+%%% 41
+\bibitem[\protect\citeauthoryear{Efron and
+  Tibshirani}{1994}]{efron1994bootstrap}
+\begin{bbook}
+\bauthor{\bsnm{Efron}, \binits{B.}},
+\bauthor{\bsnm{Tibshirani}, \binits{R.J.}}:
+\bbtitle{An Introduction to the Bootstrap}.
+\bpublisher{Chapman and Hall/CRC},
+\blocation{New York}
+(\byear{1994}).
+\doiurl{10.1201/9780429246593}
+\end{bbook}
+\endbibitem
+
+%%% 42
+\bibitem[\protect\citeauthoryear{Field and Welsh}{2007}]{field2007clustered}
+\begin{barticle}
+\bauthor{\bsnm{Field}, \binits{C.A.}},
+\bauthor{\bsnm{Welsh}, \binits{A.H.}}:
+\batitle{Bootstrapping clustered data}.
+\bjtitle{Journal of the Royal Statistical Society: Series B (Statistical
+  Methodology)}
+\bvolume{69}(\bissue{3}),
+\bfpage{369}--\blpage{390}
+(\byear{2007})
+\doiurl{10.1111/j.1467-9868.2007.00593.x}
+\end{barticle}
+\endbibitem
+
+%%% 43
+\bibitem[\protect\citeauthoryear{Holm}{1979}]{holm1979}
+\begin{barticle}
+\bauthor{\bsnm{Holm}, \binits{S.}}:
+\batitle{A simple sequentially rejective multiple test procedure}.
+\bjtitle{Scandinavian Journal of Statistics}
+\bvolume{6}(\bissue{2}),
+\bfpage{65}--\blpage{70}
+(\byear{1979}).
+\bcomment{no DOI}
+\end{barticle}
+\endbibitem
+
+%%% 44
+\bibitem[\protect\citeauthoryear{Altman and Bland}{1995}]{altman1995absence}
+\begin{barticle}
+\bauthor{\bsnm{Altman}, \binits{D.G.}},
+\bauthor{\bsnm{Bland}, \binits{J.M.}}:
+\batitle{Statistics notes: absence of evidence is not evidence of absence}.
+\bjtitle{BMJ}
+\bvolume{311}(\bissue{7003}),
+\bfpage{485}
+(\byear{1995})
+\doiurl{10.1136/bmj.311.7003.485}
+\end{barticle}
+\endbibitem
+
+%%% 45
+\bibitem[\protect\citeauthoryear{Peduzzi et~al.}{1996}]{peduzzi1996epv}
+\begin{barticle}
+\bauthor{\bsnm{Peduzzi}, \binits{P.}},
+\bauthor{\bsnm{Concato}, \binits{J.}},
+\bauthor{\bsnm{Kemper}, \binits{E.}},
+\bauthor{\bsnm{Holford}, \binits{T.R.}},
+\bauthor{\bsnm{Feinstein}, \binits{A.R.}}:
+\batitle{A simulation study of the number of events per variable in logistic
+  regression analysis}.
+\bjtitle{Journal of Clinical Epidemiology}
+\bvolume{49}(\bissue{12}),
+\bfpage{1373}--\blpage{1379}
+(\byear{1996})
+\doiurl{10.1016/s0895-4356(96)00236-3}
+\end{barticle}
+\endbibitem
+
+%%% 46
+\bibitem[\protect\citeauthoryear{van Smeden et~al.}{2016}]{vansmeden2016epv}
+\begin{barticle}
+\bauthor{\bsnm{Smeden}, \binits{M.}},
+\bauthor{\bsnm{Groot}, \binits{J.A.H.}},
+\bauthor{\bsnm{Moons}, \binits{K.G.M.}},
+\bauthor{\bsnm{Collins}, \binits{G.S.}},
+\bauthor{\bsnm{Altman}, \binits{D.G.}},
+\bauthor{\bsnm{Eijkemans}, \binits{M.J.C.}},
+\bauthor{\bsnm{Reitsma}, \binits{J.B.}}:
+\batitle{No rationale for 1 variable per 10 events criterion for binary
+  logistic regression analysis}.
+\bjtitle{BMC Medical Research Methodology}
+\bvolume{16},
+\bfpage{163}
+(\byear{2016})
+\doiurl{10.1186/s12874-016-0267-3}
+\end{barticle}
+\endbibitem
+
+%%% 47
+\bibitem[\protect\citeauthoryear{Riley et~al.}{2020}]{riley2020samplesize}
+\begin{barticle}
+\bauthor{\bsnm{Riley}, \binits{R.D.}},
+\bauthor{\bsnm{Ensor}, \binits{J.}},
+\bauthor{\bsnm{Snell}, \binits{K.I.E.}},
+\bauthor{\bsnm{Harrell}, \binits{F.E.}},
+\bauthor{\bsnm{Martin}, \binits{G.P.}},
+\bauthor{\bsnm{Reitsma}, \binits{J.B.}}, \betal:
+\batitle{Calculating the sample size required for developing a clinical
+  prediction model}.
+\bjtitle{BMJ}
+\bvolume{368},
+\bfpage{441}
+(\byear{2020})
+\doiurl{10.1136/bmj.m441}
+\end{barticle}
+\endbibitem
+
+%%% 48
+\bibitem[\protect\citeauthoryear{Tejani et~al.}{2024}]{tejani2024claim}
+\begin{barticle}
+\bauthor{\bsnm{Tejani}, \binits{A.S.}},
+\bauthor{\bsnm{Klontzas}, \binits{M.E.}},
+\bauthor{\bsnm{Gatti}, \binits{A.A.}},
+\bauthor{\bsnm{Mongan}, \binits{J.T.}},
+\bauthor{\bsnm{Moy}, \binits{L.}},
+\bauthor{\bsnm{Park}, \binits{S.H.}},
+\bauthor{\bsnm{Kahn}, \binits{C.E.}}, \betal:
+\batitle{Checklist for {Artificial} {Intelligence} in {Medical} {Imaging}
+  ({CLAIM}): 2024 update}.
+\bjtitle{Radiology: Artificial Intelligence}
+\bvolume{6}(\bissue{4}),
+\bfpage{240300}
+(\byear{2024})
+\doiurl{10.1148/ryai.240300}
+\end{barticle}
+\endbibitem
+
+%%% 49
+\bibitem[\protect\citeauthoryear{Collins et~al.}{2024}]{collins2024tripodai}
+\begin{barticle}
+\bauthor{\bsnm{Collins}, \binits{G.S.}},
+\bauthor{\bsnm{Moons}, \binits{K.G.M.}},
+\bauthor{\bsnm{Dhiman}, \binits{P.}},
+\bauthor{\bsnm{Riley}, \binits{R.D.}},
+\bauthor{\bsnm{Beam}, \binits{A.L.}},
+\bauthor{\bsnm{Van~Calster}, \binits{B.}}, \betal:
+\batitle{{TRIPOD+AI} statement: updated guidance for reporting clinical
+  prediction models that use regression or machine learning methods}.
+\bjtitle{BMJ}
+\bvolume{385},
+\bfpage{078378}
+(\byear{2024})
+\doiurl{10.1136/bmj-2023-078378} .
+\bcomment{Correction: BMJ 2024;385:q902}
+\end{barticle}
+\endbibitem
+
+\end{thebibliography}
+
+
+\end{document}

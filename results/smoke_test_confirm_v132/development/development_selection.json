@@ -1,0 +1,116 @@
+{
+ "protocol_version": "1.1.2",
+ "code_lock_sha256": "28d138c2f130ee5e1b013f5e49243d164abc49a93de7bab62967cb17c2a424fe",
+ "code_file_sha256": {
+  "src/cbisret.py": "6ddd6eb465180183d2e41fd9276dfeba878dacfd24fb8b538e7eb40b26a716af",
+  "src/confirm.py": "a6b29ff5838c0ddeec29620f946cf23e6dc01eda1a546856e43ce37f71318e8e",
+  "config/frozen_protocol.yaml": "3818a46ab3447303a4d21da1c823942f69f222082bf7cd2552c502adff1bd1b7",
+  "notebooks_src/08_development_selection.py": "052788d8b9ad4b7def64aeb942d4da25617a75736283d44842cb23eb4768e45d",
+  "notebooks_src/09_confirmatory_evaluation.py": "07541f8fedcaf1a24c5b3f556132c8622db28058c767e6c52831945962057589",
+  "scripts/run_confirmatory.py": "f4f3d29af1a45b9f1ad12d2598b7e581e09f4137eac6ad90ca32c1717701946e"
+ },
+ "created_utc": "2026-12-14T16:03:33Z",
+ "runtime_s": 923.4,
+ "python": "3.13.18",
+ "synthetic": true,
+ "banner": "SYNTHETIC SOFTWARE VALIDATION - NOT A RESULT",
+ "bank": "/root/claude-science-work/claude-042486f3/.cache/synbank_signal",
+ "bank_manifest_sha256": "b49975dfb8f6177fc410b093a9813c9853a3855455b3dec65e9600710e298bab",
+ "bank_embedding_sha256": {
+  "embeddings__resnet18.npy": "23ae53c206c131eea7bb76a84840606b4b631287bd17dba1edf2777081a82caf",
+  "embeddings__resnet50.npy": "b9eb796baa4e4762f92ffe52986cd9b5a5ba69ef7806cbe7d1a4f5b2c51303a1",
+  "embeddings__dinov2_vits14.npy": "49c8d5a4994c6b25395e3feb66db6ce7fe1ac738a7a9601fa2bb785fe51803b1"
+ },
+ "encoders_eligibility": [
+  {
+   "encoder": "resnet18",
+   "eligible": true,
+   "reason": "",
+   "dim": 512,
+   "source": "SYNTHETIC (software test)"
+  },
+  {
+   "encoder": "resnet50",
+   "eligible": true,
+   "reason": "",
+   "dim": 2048,
+   "source": "SYNTHETIC (software test)"
+  },
+  {
+   "encoder": "dinov2_vits14",
+   "eligible": true,
+   "reason": "",
+   "dim": 384,
+   "source": "SYNTHETIC (software test)"
+  }
+ ],
+ "encoders_used": [
+  "resnet18",
+  "resnet50",
+  "dinov2_vits14"
+ ],
+ "hi_selected_baseline": "resnet50",
+ "hi_selection_rule": "the eligible baseline with the highest pooled within-tie AUC in development (patient-grouped 5-fold CV on the official training partition, mass and calcification pooled, each eligible query weighted equally); ties broken in the order listed; written to development_selection.json and hashed before any test-partition embedding is read. Test results never enter the selection",
+ "hi_candidates_development_auc": {
+  "resnet18": 0.8985999756998878,
+  "resnet50": 0.9262837070391403,
+  "dinov2_vits14": 0.8578890631823786
+ },
+ "HF": {
+  "median_oof_auroc_pooled": 0.9543486871887732,
+  "n_reportable": 23,
+  "per_task_median": {
+   "calc": 0.9599492650346524,
+   "mass": 0.9475002982937598
+  },
+  "threshold": 0.7,
+  "rejected": false,
+  "concepts_below_0.60_excluded_from_explanations": [],
+  "decision_rule": "reject if the point estimate < 0.70 (D1, D3)"
+ },
+ "power": {
+  "h1_power_at_auc_0.55": 0.44770879151229304,
+  "h1_power_at_development_auc": 1.0,
+  "development_within_tie_auc_soft_resnet18": 0.6737848357500699,
+  "development_matched_shift": 0.35,
+  "h1_status": "estimation",
+  "hl_share_not_rejected_at_development_shift": 0.0,
+  "hl_share_ctl_detected": 1.0,
+  "reps": {
+   "h1": 3,
+   "h1_inner_bootstrap": 500,
+   "hl": 3,
+   "hl_inner_bootstrap": 200
+  },
+  "note": "decision rule as in D1/D2 (one-sided lower bound > 0.50 and point >= 0.55); under it power at a true AUC of 0.55 is bounded near 0.5 (D8)"
+ },
+ "missingness": [
+  {
+   "task": "mass",
+   "partition": "train",
+   "views_in_csv": 1318,
+   "views_used": 1318,
+   "views_missing": 0,
+   "lesions_in_csv": 782,
+   "lesions_used": 782,
+   "lesions_missing": 0,
+   "missing_view_share": 0.0
+  },
+  {
+   "task": "calc",
+   "partition": "train",
+   "views_in_csv": 1546,
+   "views_used": 1546,
+   "views_missing": 0,
+   "lesions_in_csv": 856,
+   "lesions_used": 856,
+   "lesions_missing": 0,
+   "missing_view_share": 0.0
+  }
+ ],
+ "dev_arrays_sha256": {
+  "dev_arrays_mass.npz": "5e447166191f813b03a75eb82b453eb3f6324efa6b7654d8d0825b8549d70395",
+  "dev_arrays_calc.npz": "d1ad36fa523c88881599d7898c1f296eb9f14371f154d617bca0a6a4ef50d61e"
+ },
+ "test_partition_access": "descriptors and extraction status only; no test image, crop or embedding was read"
+}

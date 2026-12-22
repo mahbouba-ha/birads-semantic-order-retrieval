@@ -1,0 +1,5 @@
+task,split,rows,lesions,patients,lesions_1_view,lesions_2_views,lesions_3plus_rows,same_view_repeated,pathology_conflict,assessment_conflict,disagree_field1,disagree_field2,malignant,malignant_pct,bwc,missing_field1,missing_field2
+mass,train,1318,782,691,246,536,0,0,2,26,95,88,375,47.95,72,1,23
+mass,test,378,223,201,68,155,0,0,1,10,22,27,87,39.01,25,0,11
+calc,train,1546,856,602,166,690,0,0,0,18,40,13,304,35.51,261,10,205
+calc,test,326,189,151,52,137,0,0,0,1,10,1,77,40.74,36,2,34

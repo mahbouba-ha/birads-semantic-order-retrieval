@@ -1,0 +1,14 @@
+concept,lesion_positives,lesions_recorded,lesions_missing_field,view_positives,views_recorded,reportable
+mass_shape=ARCHITECTURAL_DISTORTION,24,271,0,36,452,True
+mass_shape=ASYMMETRIC_BREAST_TISSUE,6,271,0,10,452,False
+mass_shape=FOCAL_ASYMMETRIC_DENSITY,4,271,0,7,452,False
+mass_shape=IRREGULAR,95,271,0,147,452,True
+mass_shape=LOBULATED,68,271,0,110,452,True
+mass_shape=LYMPH_NODE,4,271,0,4,452,False
+mass_shape=OVAL,80,271,0,120,452,True
+mass_shape=ROUND,34,271,0,46,452,True
+mass_margins=CIRCUMSCRIBED,76,267,4,123,443,True
+mass_margins=ILL_DEFINED,83,267,4,123,443,True
+mass_margins=MICROLOBULATED,29,267,4,40,443,True
+mass_margins=OBSCURED,56,267,4,92,443,True
+mass_margins=SPICULATED,69,267,4,100,443,True

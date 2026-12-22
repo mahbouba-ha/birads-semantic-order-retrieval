@@ -1,0 +1,6 @@
+stage,name,views_cumulative,new_views,new_MB_roi_and_crop,new_MB_full_mammograms,new_MB_total,cumulative_MB,partitions,tasks
+0,connectivity,4,4,85.1,0.0,85.1,85.1,train,calc+mass
+1,image integrity,20,16,295.4,287.7,583.1,668.2,train,calc+mass
+2,technical pilot,100,80,1389.0,0.0,1389.0,2057.2,train,calc+mass
+3,scientific pilot,462,362,6186.2,0.0,6186.2,8243.4,train,calc+mass
+4,full extraction,3568,3106,52925.0,0.0,52925.0,61168.4,test+train,calc+mass

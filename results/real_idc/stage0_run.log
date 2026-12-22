@@ -1,0 +1,67 @@
+stage 0 (connectivity): 4 views, 0 already in the bank, 4 to do | encoders ['resnet18', 'resnet18_448'] | device cpu
+[stage 0     9.8s] 4/4 views | 81.1 MB in | rss 958.8 MB | cache 0.0 MB
+{
+ "cumulative_over_runs": {
+  "runs": 1,
+  "views_processed": 4,
+  "wall_s": 10.1,
+  "MB_downloaded": 81.1,
+  "requests": 12,
+  "retries": 0,
+  "seconds_in_transfer": 6.2,
+  "MB_per_s_transfer": 13.04,
+  "seconds_per_view": 2.525,
+  "MB_downloaded_per_view": 20.281,
+  "peak_rss_mb": 1138.0,
+  "cache_peak_mb": 0.0,
+  "gpu_peak_mb": {
+   "resnet18": 0,
+   "resnet18_448": 0
+  }
+ },
+ "bank": {
+  "views_total": 4,
+  "views_ok": 4,
+  "status_counts": {
+   "ok": 4
+  },
+  "encoders": [
+   "resnet18",
+   "resnet18_448"
+  ],
+  "verified_pairs": 4,
+  "MB_on_disk": 2.02,
+  "MB_shards": 2.0
+ },
+ "integrity": {
+  "views": 4,
+  "views_ok": 4,
+  "status_counts": {
+   "ok": 4
+  },
+  "objects_read": 8,
+  "objects_by_pixel_label": {
+   "mask": 4,
+   "crop": 4
+  },
+  "objects_md5_checked_against_store": 8,
+  "objects_uid_identity_ok": 8,
+  "objects_metadata_contradicts_pixels": 0,
+  "objects_inverted_monochrome1": 0,
+  "photometric_values": {
+   "MONOCHROME2": 8
+  },
+  "sop_instance_uids_unique": true,
+  "views_crop_smaller_than_mask": 4,
+  "crop_over_mask_bbox_rows_median": 1.0745,
+  "crop_over_mask_bbox_cols_median": 1.0695000000000001
+ }
+}
+{
+ "stage": 0,
+ "name": "connectivity",
+ "views": 4,
+ "views_ok": 4,
+ "passed": true,
+ "failed": []
+}

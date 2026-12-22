@@ -1,0 +1,5 @@
+task,split,rows,patients,malignant,nonmalignant,bwc,malignant_pct
+mass,train,1318,691,637,681,104,48.33
+mass,test,378,201,147,231,37,38.89
+calc,train,1546,602,544,1002,474,35.19
+calc,test,326,151,129,197,67,39.57

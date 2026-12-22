@@ -1,0 +1,27 @@
+# Tool settings only: the pipeline is run as scripts and notebooks, not installed as a package.
+
+[tool.ruff]
+target-version = "py311"
+line-length = 160
+extend-exclude = [
+    "results", "notebooks", "colab", "manuscript/submission", "manuscript/generated",
+    # ruff 0.16 rejects `...; match = {}` (a soft keyword after a semicolon) although Python compiles it;
+    # the file is the extraction script that built the feature bank, so it is excluded rather than edited.
+    "scripts/11_extract_features.py",
+]
+
+[tool.ruff.lint]
+# Bugs only: syntax errors, invalid comparisons, misplaced statements, undefined names.
+# Style rules are left out on purpose: they would churn code that produced locked results.
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.ruff.lint.per-file-ignores]
+# notebook sources get their names from _setup.py, which each notebook executes first
+"notebooks_src/*" = ["F821"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not slow'"
+markers = [
+    "slow: reads the 3.5 GB feature bank or rebuilds the manuscript; run with -m slow",
+]

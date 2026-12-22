@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./config/**)",
+      "Edit(./src/cbisret.py)",
+      "Edit(./src/confirm.py)",
+      "Edit(./notebooks_src/08_development_selection.py)",
+      "Edit(./notebooks_src/09_confirmatory_evaluation.py)",
+      "Edit(./scripts/run_confirmatory.py)",
+      "Edit(./results/real/**)",
+      "Edit(./results/real_idc/bank/**)",
+      "Edit(./manuscript/submission/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protocol_guard.py",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/defensibility_gate.py",
+            "timeout": 900
+          }
+        ]
+      }
+    ]
+  }
+}

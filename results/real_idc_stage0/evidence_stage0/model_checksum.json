@@ -1,0 +1,7 @@
+{
+ "resnet18_weights_file": "resnet18-f37072fd.pth",
+ "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+ "torchvision_enum": "ResNet18_Weights.IMAGENET1K_V1",
+ "strict_load": "all 102 tensors matched",
+ "source": "file attached by the investigator"
+}

@@ -1,0 +1,2 @@
+stage,t_s,views_done,views_ok_in_shard,bytes_downloaded,requests,seconds_in_transfer,retries,cache_hits,cache_bytes_served,backend_fallback,rss_mb,peak_rss_mb,cache_mb,cache_peak_mb,list_s,fetch_s,decode_s,preprocess_s,audit_s,embed_s,write_s,gpu_peak_mb__resnet18
+0,10.0,4,4,85062968,12,6.87,0,0,0,,900.4,1092.2,0.0,0.0,1.36,5.66,0.38,0.04,0.75,0.36,0.14,

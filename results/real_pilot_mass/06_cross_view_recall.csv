@@ -1,0 +1,6 @@
+representation,queries,recall@10,mrr,banner
+ImageNet embedding (cosine),181,0.20441988950276244,0.0950685330197219,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+soft concepts (fuzzy min/max),181,0.15469613259668508,0.08440380607857356,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+hard predicted concepts,181,0.08287292817679558,0.04111813265434548,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+pathology classifier,181,0.06077348066298342,0.026925007794156113,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+random,181,0.027624309392265192,0.023086984733315805,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot

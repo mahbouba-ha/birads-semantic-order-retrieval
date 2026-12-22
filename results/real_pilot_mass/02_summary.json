@@ -1,0 +1,19 @@
+{
+ "csv_rows": 452,
+ "views_in_bank": 452,
+ "mapped_ok": 452,
+ "status_counts": {
+  "ok": 452
+ },
+ "objects_by_pixel_label": {
+  "mask": 452,
+  "crop": 452
+ },
+ "objects_md5_checked": 904,
+ "objects_series_study_patient_ok": 904,
+ "objects": 904,
+ "metadata_contradicts_pixels": 0,
+ "sop_instance_uids_unique": true,
+ "encoder": "resnet18",
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot"
+}

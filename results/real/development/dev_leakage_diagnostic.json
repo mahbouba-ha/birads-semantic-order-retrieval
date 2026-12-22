@@ -1,0 +1,47 @@
+{
+ "evidence": "DEVELOPMENT DIAGNOSTIC (training partition, out-of-fold; not a gate)",
+ "tasks": {
+  "mass": {
+   "ctl": {
+    "estimate": -0.0004653088962366312,
+    "lower_one_sided_95": -0.013289456744156077,
+    "upper_one_sided_95": 0.011906080274129746,
+    "ci95_low": -0.015915713162839535,
+    "ci95_high": 0.014830611604858764,
+    "n": 759
+   },
+   "ctl_detected": false,
+   "dis": {
+    "estimate": 0.4497362395011967,
+    "lower_one_sided_95": 0.25156895779380817,
+    "upper_one_sided_95": 0.5628908049721332,
+    "ci95_low": 0.21095654244307718,
+    "ci95_high": 0.5790827920207494,
+    "n": 759
+   },
+   "lesions": 759,
+   "malignant": 371
+  },
+  "calc": {
+   "ctl": {
+    "estimate": 0.020191568387106118,
+    "lower_one_sided_95": -0.006516960598090409,
+    "upper_one_sided_95": 0.045352037432128185,
+    "ci95_low": -0.012460805831424083,
+    "ci95_high": 0.05010498306395869,
+    "n": 641
+   },
+   "ctl_detected": false,
+   "dis": {
+    "estimate": 0.19244244781790176,
+    "lower_one_sided_95": 0.13693297811567437,
+    "upper_one_sided_95": 0.4620042726618128,
+    "ci95_low": 0.1151081813722869,
+    "ci95_high": 0.48953451510716933,
+    "n": 641
+   },
+   "lesions": 641,
+   "malignant": 303
+  }
+ }
+}

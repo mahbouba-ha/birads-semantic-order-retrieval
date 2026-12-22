@@ -1,0 +1,16 @@
+{
+ "ctl_nats": -0.06469009332892284,
+ "ctl_nats_lo": -0.1312468444123559,
+ "ctl_nats_hi": -0.009413764709319561,
+ "soft_over_hard_nats": -0.023635914829194367,
+ "soft_over_hard_nats_lo": -0.067800312983385,
+ "soft_over_hard_nats_hi": 0.021147991587540466,
+ "residual_nats": -0.4112212950219586,
+ "residual_nats_lo": -0.599927577408087,
+ "residual_nats_hi": -0.22166981061949756,
+ "ctl_detected": false,
+ "dis": 0.4864433041398077,
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot",
+ "within_tie_auc_soft": 0.4880930234359192,
+ "within_tie_auc_after_query_intervention": 0.48758031422156417
+}

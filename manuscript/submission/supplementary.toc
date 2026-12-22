@@ -1,0 +1,13 @@
+\contentsline {section}{\numberline {S1}Evidence level and publication route}{1}{section.1}%
+\contentsline {section}{\numberline {S2}Protocol lock and unblinding record}{1}{section.2}%
+\contentsline {section}{\numberline {S3}Protocol amendments and operational definitions}{2}{section.3}%
+\contentsline {section}{\numberline {S4}Investigator decisions before unblinding}{4}{section.4}%
+\contentsline {section}{\numberline {S5}Extraction integrity}{5}{section.5}%
+\contentsline {section}{\numberline {S6}Concept fidelity in development}{7}{section.6}%
+\contentsline {section}{\numberline {S7}Leakage statistics}{8}{section.7}%
+\contentsline {section}{\numberline {S8}Concept heads on the test partition}{8}{section.8}%
+\contentsline {section}{\numberline {S9}Secondary hypotheses}{9}{section.9}%
+\contentsline {section}{\numberline {S10}Query strata and sensitivity analyses}{9}{section.10}%
+\contentsline {section}{\numberline {S11}Other confirmatory outputs}{11}{section.11}%
+\contentsline {section}{\numberline {S12}Software validation (synthetic data; not results)}{11}{section.12}%
+\contentsline {section}{\numberline {S13}Where each result comes from}{11}{section.13}%

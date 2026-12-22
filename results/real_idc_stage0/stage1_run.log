@@ -1,0 +1,76 @@
+stage 1 (image integrity): 20 views, 4 already in the bank, 16 to do | encoders ['resnet18'] | device cpu
+[stage 1    53.4s] 16/16 views | 556.1 MB in | rss 959.8 MB | cache 0.0 MB
+correspondence check for 2 CC views read before stage 1
+{
+ "cumulative_over_runs": {
+  "runs": 2,
+  "views_processed": 20,
+  "wall_s": 69.8,
+  "MB_downloaded": 710.0,
+  "requests": 84,
+  "retries": 0,
+  "seconds_in_transfer": 47.2,
+  "MB_per_s_transfer": 15.05,
+  "seconds_per_view": 3.49,
+  "MB_downloaded_per_view": 35.498,
+  "peak_rss_mb": 1540.4,
+  "cache_peak_mb": 0.0,
+  "gpu_peak_mb": {
+   "resnet18": 0
+  }
+ },
+ "bank": {
+  "views_total": 20,
+  "views_ok": 20,
+  "status_counts": {
+   "ok": 20
+  },
+  "encoders": [
+   "resnet18"
+  ],
+  "verified_pairs": 20,
+  "MB_on_disk": 2.08,
+  "MB_shards": 2.1
+ },
+ "integrity": {
+  "views": 20,
+  "views_ok": 20,
+  "status_counts": {
+   "ok": 20
+  },
+  "objects_read": 40,
+  "objects_by_pixel_label": {
+   "mask": 20,
+   "crop": 20
+  },
+  "objects_md5_checked_against_store": 40,
+  "objects_uid_identity_ok": 38,
+  "objects_metadata_contradicts_pixels": 0,
+  "objects_inverted_monochrome1": 0,
+  "photometric_values": {
+   "MONOCHROME2": 40
+  },
+  "sop_instance_uids_unique": true,
+  "views_crop_smaller_than_mask": 20,
+  "crop_over_mask_bbox_rows_median": 1.1395,
+  "crop_over_mask_bbox_cols_median": 1.121,
+  "correspondence_views_checked": 8,
+  "correspondence_located": 1,
+  "correspondence_corr_min": 0.0,
+  "correspondence_flipped_better": 0
+ }
+}
+{
+ "stage": 1,
+ "name": "image integrity",
+ "views": 20,
+ "views_ok": 20,
+ "passed": false,
+ "failed": [
+  "every_object_uid_and_identity_ok",
+  "lesion_correspondence_every_cc_view",
+  "visual_review_confirmed_by_user"
+ ]
+}
+
+--- stderr ---

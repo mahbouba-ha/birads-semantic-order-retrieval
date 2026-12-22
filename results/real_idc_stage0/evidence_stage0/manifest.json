@@ -1,0 +1,84 @@
+{
+ "schema_version": "1.1",
+ "created_utc": "2026-12-14T13:03:51Z",
+ "views_total": 4,
+ "views_ok": 4,
+ "status_counts": {
+  "ok": 4
+ },
+ "encoders": [
+  "resnet18"
+ ],
+ "views_missing_embedding": {
+  "resnet18": 0
+ },
+ "verified_pairs": 4,
+ "config": {
+  "protocol_version": "1.1.0",
+  "encoders": {
+   "resnet18": {
+    "family": "protocol224",
+    "dim": 512,
+    "source": "torchvision ResNet18_Weights.IMAGENET1K_V1",
+    "licence": "torchvision code BSD-3-Clause; weights trained on ImageNet-1k (research use under ImageNet terms)",
+    "role": "primary controlled backbone; eligible visual baseline (protocol 1.1.0)",
+    "pretrained": true
+   }
+  },
+  "preprocessing": {
+   "photometric": "MONOCHROME1 inverted and modality LUT applied before anything else (all CBIS-DDSM series are MONOCHROME2 in IDC v25; this is a safeguard)",
+   "intensity": "per-image percentile window [0.5, 99.5] -> [0, 1]",
+   "geometry": "pad to square (zeros), resize 224 bilinear",
+   "channels": "grey x3, ImageNet mean/std",
+   "stored_crops": "float16 after windowing and resize, before normalisation"
+  },
+  "identification": "pixel content (cbisret.classify_image); metadata recorded, never decisive",
+  "source": {
+   "archive": "NCI Imaging Data Commons",
+   "collection": "cbis_ddsm",
+   "backend": "gcs",
+   "base_url": "public endpoint"
+  },
+  "torch": "2.15.0+cu132"
+ },
+ "added_encoders": {},
+ "files": {
+  "crops224_f16.npy": {
+   "bytes": 401536,
+   "sha256": "f8bf692cc984c881665e515347736b6c84fb5013d03ca7fd003ef813a103aede"
+  },
+  "embeddings__resnet18.npy": {
+   "bytes": 8320,
+   "sha256": "8691d3aeb587f1d73d0c9499164449af29019ae0da78b9684886dabfb36c4083"
+  },
+  "instances.parquet": {
+   "bytes": 23608,
+   "sha256": "098da75cb072edd6b17a0e9064471218c9ebbabd95db39706ff2871788c046ee"
+  },
+  "labels_calc.npz": {
+   "bytes": 4122,
+   "sha256": "4d9e5dcc73058264a21b69c8c7bf8a80064eae25e6b8d310f030dd54f28c47ca"
+  },
+  "labels_mass.npz": {
+   "bytes": 3190,
+   "sha256": "69066e3fa6ccc033b27344ce22736915b3ed95f780151235ef43e9e60d1b1b9b"
+  },
+  "resource_log.csv": {
+   "bytes": 357,
+   "sha256": "85170883f04adf8e450115cdf530741675e870f7b525c04b28c7e222c76de41d"
+  },
+  "verified_pairs.parquet": {
+   "bytes": 14235,
+   "sha256": "3eef9bcc15fef350d8302dd33ed66263f73f4f6df8caf034868a4d2d8ac38455"
+  },
+  "view_ids.npy": {
+   "bytes": 512,
+   "sha256": "d2f411ba59a3b3a959ef6cd44d2a2f464bdf34ab6a7eced7b89b3479d11b9a65"
+  },
+  "views.parquet": {
+   "bytes": 42464,
+   "sha256": "56ace5ebb234914c21a02124006081c5ef1c62a48ecc60467a098a4c8c396cea"
+  }
+ },
+ "python": "3.13.18"
+}

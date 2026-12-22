@@ -1,0 +1,121 @@
+{
+ "protocol_version": "1.1.2",
+ "code_lock_sha256": "28d138c2f130ee5e1b013f5e49243d164abc49a93de7bab62967cb17c2a424fe",
+ "code_file_sha256": {
+  "src/cbisret.py": "6ddd6eb465180183d2e41fd9276dfeba878dacfd24fb8b538e7eb40b26a716af",
+  "src/confirm.py": "a6b29ff5838c0ddeec29620f946cf23e6dc01eda1a546856e43ce37f71318e8e",
+  "config/frozen_protocol.yaml": "3818a46ab3447303a4d21da1c823942f69f222082bf7cd2552c502adff1bd1b7",
+  "notebooks_src/08_development_selection.py": "052788d8b9ad4b7def64aeb942d4da25617a75736283d44842cb23eb4768e45d",
+  "notebooks_src/09_confirmatory_evaluation.py": "07541f8fedcaf1a24c5b3f556132c8622db28058c767e6c52831945962057589",
+  "scripts/run_confirmatory.py": "f4f3d29af1a45b9f1ad12d2598b7e581e09f4137eac6ad90ca32c1717701946e"
+ },
+ "created_utc": "2026-12-15T09:51:55Z",
+ "runtime_s": 1105.7,
+ "python": "3.13.18",
+ "synthetic": false,
+ "banner": "EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)",
+ "bank": "/home/claude/results/cbis_retrieval_pipeline/results/real_idc/bank",
+ "bank_manifest_sha256": "400e50c7a5772bc4153e195afe6506133ef34ced127e4da27ee501bc17ff9034",
+ "bank_embedding_sha256": {
+  "embeddings__resnet18.npy": "02a5d7ac0c6374e75d8708b87648e794cddda10947dc67c67340f41a218dde73",
+  "embeddings__resnet50.npy": "9ec0e943d12109ff0dd058ed5538786f31b8764b2f69901762b7a7b0f7541d07",
+  "embeddings__dinov2_vits14.npy": "1a611b4fc1f29952627cb08159d2c3abada191a6a2298337fc4d6b42b582554b"
+ },
+ "encoders_eligibility": [
+  {
+   "encoder": "resnet18",
+   "eligible": true,
+   "reason": "",
+   "dim": 512,
+   "source": "torchvision ResNet18_Weights.IMAGENET1K_V1"
+  },
+  {
+   "encoder": "resnet50",
+   "eligible": true,
+   "reason": "",
+   "dim": 2048,
+   "source": "torchvision ResNet50_Weights.IMAGENET1K_V2"
+  },
+  {
+   "encoder": "dinov2_vits14",
+   "eligible": true,
+   "reason": "",
+   "dim": 384,
+   "source": "Hugging Face facebook/dinov2-small (DINOv2 ViT-S/14, LVD-142M), CLS token after final layer norm"
+  }
+ ],
+ "encoders_used": [
+  "resnet18",
+  "resnet50",
+  "dinov2_vits14"
+ ],
+ "hi_selected_baseline": "resnet18",
+ "hi_selection_rule": "the eligible baseline with the highest pooled within-tie AUC in development (patient-grouped 5-fold CV on the official training partition, mass and calcification pooled, each eligible query weighted equally); ties broken in the order listed; written to development_selection.json and hashed before any test-partition embedding is read. Test results never enter the selection",
+ "hi_candidates_development_auc": {
+  "resnet18": 0.5455370146041663,
+  "resnet50": 0.535793493642143,
+  "dinov2_vits14": 0.5384779222973547
+ },
+ "HF": {
+  "median_oof_auroc_pooled": 0.7281219712219489,
+  "n_reportable": 23,
+  "per_task_median": {
+   "calc": 0.7564496912881646,
+   "mass": 0.6604634527009451
+  },
+  "threshold": 0.7,
+  "rejected": false,
+  "concepts_below_0.60_excluded_from_explanations": [
+   "mass_shape=ROUND",
+   "mass_margins=MICROLOBULATED",
+   "calc_type=FINE_LINEAR_BRANCHING",
+   "calc_type=PUNCTATE"
+  ],
+  "decision_rule": "reject if the point estimate < 0.70 (D1, D3)"
+ },
+ "power": {
+  "h1_power_at_auc_0.55": 0.5185532217837878,
+  "h1_power_at_development_auc": 0.1169949705077007,
+  "development_within_tie_auc_soft_resnet18": 0.5325554172542307,
+  "development_matched_shift": 0.14679798820308027,
+  "h1_status": "estimation",
+  "hl_share_not_rejected_at_development_shift": 0.6,
+  "hl_share_ctl_detected": 0.3,
+  "reps": {
+   "h1": 40,
+   "h1_inner_bootstrap": 500,
+   "hl": 20,
+   "hl_inner_bootstrap": 200
+  },
+  "note": "decision rule as in D1/D2 (one-sided lower bound > 0.50 and point >= 0.55); under it power at a true AUC of 0.55 is bounded near 0.5 (D8)"
+ },
+ "missingness": [
+  {
+   "task": "mass",
+   "partition": "train",
+   "views_in_csv": 1318,
+   "views_used": 1318,
+   "views_missing": 0,
+   "lesions_in_csv": 782,
+   "lesions_used": 782,
+   "lesions_missing": 0,
+   "missing_view_share": 0.0
+  },
+  {
+   "task": "calc",
+   "partition": "train",
+   "views_in_csv": 1546,
+   "views_used": 1546,
+   "views_missing": 0,
+   "lesions_in_csv": 856,
+   "lesions_used": 856,
+   "lesions_missing": 0,
+   "missing_view_share": 0.0
+  }
+ ],
+ "dev_arrays_sha256": {
+  "dev_arrays_mass.npz": "3d1719edd6546734f377fb8bee6bc744ea839ed3e4eafa7dabfe7d5f84e5d951",
+  "dev_arrays_calc.npz": "72404c61f74edff2fcd14024488249d049d661fc09d5404e1b12c6841c8350f4"
+ },
+ "test_partition_access": "descriptors and extraction status only; no test image, crop or embedding was read"
+}

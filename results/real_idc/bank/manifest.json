@@ -1,0 +1,179 @@
+{
+ "schema_version": "1.1",
+ "created_utc": "2026-12-15T09:32:35Z",
+ "views_total": 3568,
+ "views_ok": 3568,
+ "status_counts": {
+  "ok": 3568
+ },
+ "encoders": [
+  "dinov2_vits14",
+  "resnet18",
+  "resnet18_448",
+  "resnet50"
+ ],
+ "views_missing_embedding": {
+  "resnet18": 0,
+  "resnet18_448": 0,
+  "dinov2_vits14": 0,
+  "resnet50": 0
+ },
+ "verified_pairs": 3568,
+ "config": {
+  "protocol_version": "1.1.1",
+  "encoders": {
+   "resnet18": {
+    "family": "protocol224",
+    "dim": 512,
+    "source": "torchvision ResNet18_Weights.IMAGENET1K_V1",
+    "licence": "torchvision code BSD-3-Clause; weights trained on ImageNet-1k (research use under ImageNet terms)",
+    "role": "primary controlled backbone; eligible visual baseline (protocol 1.1.0)",
+    "pretrained": true
+   },
+   "resnet18_448": {
+    "family": "protocol448",
+    "dim": 512,
+    "source": "torchvision ResNet18_Weights.IMAGENET1K_V1 (same weights as resnet18), input 448 x 448",
+    "licence": "torchvision code BSD-3-Clause; weights trained on ImageNet-1k (research use under ImageNet terms)",
+    "role": "resolution investigation (protocol 1.1.1, A4): used in place of resnet18 for a task only if the label-free rule selects 448",
+    "pretrained": true
+   }
+  },
+  "preprocessing": {
+   "photometric": "MONOCHROME1 inverted and modality LUT applied before anything else (all CBIS-DDSM series are MONOCHROME2 in IDC v25; this is a safeguard)",
+   "intensity": "per-image percentile window [0.5, 99.5] -> [0, 1]",
+   "geometry": "pad to square (zeros), resize 224 bilinear (448 for encoders of family protocol448)",
+   "channels": "grey x3, ImageNet mean/std",
+   "stored_crops": "float16 after windowing and resize, before normalisation"
+  },
+  "identification": "pixel content (cbisret.classify_image); metadata recorded, never decisive",
+  "source": {
+   "archive": "NCI Imaging Data Commons",
+   "collection": "cbis_ddsm",
+   "backend": "gcs",
+   "base_url": "public endpoint"
+  },
+  "torch": "2.15.0+cu132"
+ },
+ "added_encoders": {
+  "dinov2_vits14": {
+   "family": "protocol224",
+   "dim": 384,
+   "source": "Hugging Face facebook/dinov2-small (DINOv2 ViT-S/14, LVD-142M), CLS token after final layer norm",
+   "licence": "Apache-2.0 (code and weights)",
+   "role": "mandatory self-supervised visual baseline (protocol 1.1.0)",
+   "pretrained": true,
+   "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+   "loading_info": "no missing, unexpected or mismatched keys",
+   "loaded_from": "local copy of facebook/dinov2-small",
+   "source_pixels": "stored crops224_f16 (float16)"
+  },
+  "resnet50": {
+   "family": "protocol224",
+   "dim": 2048,
+   "source": "torchvision ResNet50_Weights.IMAGENET1K_V2",
+   "licence": "torchvision code BSD-3-Clause; weights trained on ImageNet-1k (research use under ImageNet terms)",
+   "role": "mandatory conventional visual baseline (protocol 1.1.0)",
+   "pretrained": true,
+   "checkpoint_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca",
+   "source_pixels": "stored crops224_f16 (float16)"
+  }
+ },
+ "resolution_decision": {
+  "mass": {
+   "size": 224,
+   "rows": 1696
+  },
+  "calc": {
+   "size": 224,
+   "rows": 1872
+  }
+ },
+ "files": {
+  "add_encoder_resnet50.json": {
+   "bytes": 699,
+   "sha256": "bdaa5834dbe5451151f0add056455c773154fd2f90d35cd656cbb56fe51f1b7a"
+  },
+  "correspondence_exceptions.json": {
+   "bytes": 114,
+   "sha256": "f9355640e829defcc17adb53edff6e63ba8a1618e33f883611a52cddce852cd4"
+  },
+  "correspondence_extra.parquet": {
+   "bytes": 5859,
+   "sha256": "d20568cac4f7e7c6cd8efb7b0dc17863326b34b840e9deab8ed2efb48765b152"
+  },
+  "crops224_f16.npy": {
+   "bytes": 358056064,
+   "sha256": "31243b5f575269a38d71254bbcccc0787035f28c798c27eb81368803f3eccf3c"
+  },
+  "crops448_f16.npy": {
+   "bytes": 1432223872,
+   "sha256": "9f9ae3e943b6085541a846bfac4a2a3659d196b292bba6d0e9e444312f88d048"
+  },
+  "embeddings__dinov2_vits14.npy": {
+   "bytes": 5480576,
+   "sha256": "1a611b4fc1f29952627cb08159d2c3abada191a6a2298337fc4d6b42b582554b"
+  },
+  "embeddings__resnet18.npy": {
+   "bytes": 7307392,
+   "sha256": "02a5d7ac0c6374e75d8708b87648e794cddda10947dc67c67340f41a218dde73"
+  },
+  "embeddings__resnet18_224.npy": {
+   "bytes": 7307392,
+   "sha256": "02a5d7ac0c6374e75d8708b87648e794cddda10947dc67c67340f41a218dde73"
+  },
+  "embeddings__resnet18_448.npy": {
+   "bytes": 7307392,
+   "sha256": "56458e8f4c394775063129215da37916201044ceb4ec990ceb9ed42d9c9ea56d"
+  },
+  "embeddings__resnet50.npy": {
+   "bytes": 29229184,
+   "sha256": "9ec0e943d12109ff0dd058ed5538786f31b8764b2f69901762b7a7b0f7541d07"
+  },
+  "extraction_report.json": {
+   "bytes": 3300,
+   "sha256": "393859ca26000c598022711a8381d0d97ecacb2b7bbcf7bbfc2ae955a702d9e0"
+  },
+  "instances.parquet": {
+   "bytes": 1414707,
+   "sha256": "825b2d6345574b5cabb71eb4d0b75db3f2346a593029ef060d774e8fb051ee07"
+  },
+  "labels_calc.npz": {
+   "bytes": 452922,
+   "sha256": "d4658ad9a45b655ff20bf2bb2c6524fcdfb27d499d780888b9071149783da614"
+  },
+  "labels_mass.npz": {
+   "bytes": 341998,
+   "sha256": "e33918ba1b1f1d7b48dfcfef646e7abbe76788e03ab6bce1c825444598490a05"
+  },
+  "preprocessing_audit.csv": {
+   "bytes": 622145,
+   "sha256": "0e86e44c57fc16abe1ee5a128d20eb30a658620f124b5ab05cc80e359bd51e52"
+  },
+  "resolution_decision.json": {
+   "bytes": 1169,
+   "sha256": "a7f46c4d43c8776485586db67700bb5efc5420f5a173df615cec8d766561d515"
+  },
+  "resource_log.csv": {
+   "bytes": 14811,
+   "sha256": "8a52f7267fd0cbcd822b23dd39f03db88fdba9b49ef4846748001c5cdac2b14c"
+  },
+  "stage2_extra_checks.json": {
+   "bytes": 132,
+   "sha256": "0a4143f7b3ffd6b0f46b88ee22a1e8d77fa8a7e1fcccbd800d2ff04237a5531f"
+  },
+  "verified_pairs.parquet": {
+   "bytes": 1195098,
+   "sha256": "1949911ca6e954dc2c951be9d9890cf9adb965df17d10b8fb97d0fe1f64966ef"
+  },
+  "view_ids.npy": {
+   "bytes": 342656,
+   "sha256": "549728ad5a840df12f2a1fedd4ea112baba97e5cc52201f723c41a90083389ee"
+  },
+  "views.parquet": {
+   "bytes": 1963227,
+   "sha256": "6e3975b807e3f062b9d1429989f847015ab19d864dc76c7264323cf02db1678b"
+  }
+ },
+ "python": "3.13.18"
+}

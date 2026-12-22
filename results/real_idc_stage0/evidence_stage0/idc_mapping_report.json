@@ -1,0 +1,91 @@
+{
+ "idc_index_version": "0.13.7",
+ "idc_index_data_version": "25.1.1",
+ "idc_data_release": "v25",
+ "collection": {
+  "series": 6775,
+  "instances": 10239,
+  "MB": 163513.0,
+  "series_by_description": {
+   "full mammogram images": 2857,
+   "cropped images": 2029,
+   "ROI mask images": 1643
+  },
+  "licence": [
+   "CC BY 3.0"
+  ],
+  "source_doi": [
+   "10.7937/k9/tcia.2016.7o02s9cy"
+  ],
+  "transfer_syntaxes": {
+   "Implicit VR Little Endian": 6775
+  }
+ },
+ "csv_rows": 3568,
+ "completeness": {
+  "rows_all_series_in_idc": 3568,
+  "chk_study": 3568,
+  "chk_patient": 3568,
+  "chk_side": 3568,
+  "chk_view": 3568,
+  "chk_abnormality": 3568,
+  "chk_partition": 3411,
+  "chk_same_patient_both_series": 3568,
+  "chk_two_instances": 3568,
+  "chk_series_unique_to_row": 3568,
+  "rows_where_partition_checkable": 3411,
+  "rows_all_checks_pass": 3568
+ },
+ "ambiguities": {
+  "rows_crop_and_mask_in_one_series_(role unreadable from metadata)": 3464,
+  "rows_separate_series_whose_IDC_label_contradicts_the_CSV_role": 1,
+  "rows_whose_IDC_PatientID_lacks_partition_prefix": 157,
+  "of_which_PatientID_ends_in_.dcm": 157,
+  "rows_not_two_instances": 0,
+  "series_shared_between_rows": 0
+ },
+ "transfer_sizes_from_idc_index": {
+  "all_rows": {
+   "views": 3568,
+   "series": 3672,
+   "instances": 7136,
+   "MB": 60880.6
+  },
+  "pilot": {
+   "views": 452,
+   "series": 488,
+   "instances": 904,
+   "MB": 7768.3
+  },
+  "calc_test": {
+   "views": 326,
+   "series": 326,
+   "instances": 652,
+   "MB": 5336.5
+  },
+  "calc_train": {
+   "views": 1546,
+   "series": 1547,
+   "instances": 3092,
+   "MB": 26640.1
+  },
+  "mass_test": {
+   "views": 378,
+   "series": 389,
+   "instances": 756,
+   "MB": 6444.1
+  },
+  "mass_train": {
+   "views": 1318,
+   "series": 1410,
+   "instances": 2636,
+   "MB": 22459.9
+  }
+ },
+ "full_mammograms_for_these_rows": {
+  "series": 3103,
+  "MB": 102632.4,
+  "note": "not part of the primary analysis; needed only for fixed-context sensitivity analyses or radiomics on the full image"
+ },
+ "not_checked_here": "SOPInstanceUID, pixel content and MD5: checked when each object is read (src/idcload.py)"
+}

@@ -1,0 +1,3 @@
+# number<TAB>reason. A decimal typed in manuscript/src/main_template.tex or in a build script is allowed only if it is a
+# pre-registered constant (frozen_protocol.yaml or a literal of the hash-locked code) or listed here with a reason.
+3.0	licence version of the CBIS-DDSM collection (CC BY 3.0), not a result

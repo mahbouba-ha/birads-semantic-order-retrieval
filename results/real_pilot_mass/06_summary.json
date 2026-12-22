@@ -1,0 +1,9 @@
+{
+ "not_run_in_pilot": {
+  "radiomics": "needs the ROI mask at crop resolution and pyradiomics; not in this version",
+  "Mammo-CLIP embedding": "weights and licence not checked; needs its own preprocessing, so pixels must be streamed again"
+ },
+ "boundary_tie_share_top10": 0.948339483394834,
+ "mean_slots_by_secondary_top10": 7.560885608856089,
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot"
+}

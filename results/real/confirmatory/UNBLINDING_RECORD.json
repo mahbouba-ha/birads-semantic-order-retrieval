@@ -1,0 +1,25 @@
+{
+ "first_unblinding": {
+  "utc": "2026-12-15T09:56:09Z",
+  "code_lock_sha256": "28d138c2f130ee5e1b013f5e49243d164abc49a93de7bab62967cb17c2a424fe",
+  "locked_on": "2026-12-14",
+  "development_selection_sha256": "60e663e5ecfe582180f1f182f87d341a97a2cd5f72e259ca1aa7b42fd50f083b",
+  "bank_manifest_sha256": "400e50c7a5772bc4153e195afe6506133ef34ced127e4da27ee501bc17ff9034",
+  "hi_selected_baseline": "resnet18",
+  "h1_status": "estimation",
+  "python": "3.13.18"
+ },
+ "attempts": [
+  {
+   "utc": "2026-12-15T09:56:09Z",
+   "code_lock_sha256": "28d138c2f130ee5e1b013f5e49243d164abc49a93de7bab62967cb17c2a424fe",
+   "locked_on": "2026-12-14",
+   "development_selection_sha256": "60e663e5ecfe582180f1f182f87d341a97a2cd5f72e259ca1aa7b42fd50f083b",
+   "bank_manifest_sha256": "400e50c7a5772bc4153e195afe6506133ef34ced127e4da27ee501bc17ff9034",
+   "hi_selected_baseline": "resnet18",
+   "h1_status": "estimation",
+   "python": "3.13.18"
+  }
+ ],
+ "banner": "EXPERIMENTAL EFFECTIVENESS - CONFIRMATORY (held-out official test partition of a public dataset; NOT independent clinical validation)"
+}

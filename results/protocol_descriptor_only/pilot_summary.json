@@ -1,0 +1,10 @@
+{
+ "pilot_patients": 240,
+ "pilot_lesions": 271,
+ "pilot_views": 452,
+ "pilot_malignant_lesions": 130,
+ "pilot_two_view_lesions": 181,
+ "pilot_bwc_lesions": 14,
+ "concepts": 13,
+ "reportable_concepts": 10
+}

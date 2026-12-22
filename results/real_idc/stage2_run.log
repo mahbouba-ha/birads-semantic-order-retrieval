@@ -1,0 +1,78 @@
+
+=== 2026-12-14T15:05:23Z /root/.claude-science/cc/042486f3ed904967/compute.envs/gen/66953ffe7cecd4bc9e27edc08e80e229b08b6ceba5784eb4941a93e24f960fa4/bin/python scripts/11_extract_features.py --bank results/real_idc/bank --csv-dir /home/claude/kdd/data --encoders resnet18,resnet18_448 --backend gcs --stage 2 --override-reason Stage-1 automated checks all passed on 14 Dec 2026 (identity 40/40, MD5 40/40, crop found in every CC full image, correspondence 7/8 located + 1 source-data exception P_01048 RIGHT, crop and mask in different studies). Gallery reviewed by Claude: no defect seen. Investigator's visual confirmation requested and pending; no result is used before it is given.
+stage 2 (technical pilot): 100 views, 20 already in the bank, 80 to do | encoders ['resnet18', 'resnet18_448'] | device cpu
+[stage 2    31.3s] 16/40 views | 288.0 MB in | rss 967.0 MB | cache 0.0 MB
+[stage 2    61.1s] 32/40 views | 561.9 MB in | rss 967.3 MB | cache 0.0 MB
+[stage 2    74.6s] 40/40 views | 669.6 MB in | rss 974.0 MB | cache 0.0 MB
+[stage 2   103.4s] 16/40 views | 930.8 MB in | rss 972.4 MB | cache 0.0 MB
+[stage 2   131.5s] 32/40 views | 1,193.2 MB in | rss 977.6 MB | cache 0.0 MB
+[stage 2   144.8s] 40/40 views | 1,324.7 MB in | rss 965.3 MB | cache 0.0 MB
+{
+ "cumulative_over_runs": {
+  "runs": 3,
+  "views_processed": 100,
+  "wall_s": 212.7,
+  "MB_downloaded": 2034.6,
+  "requests": 329,
+  "retries": 0,
+  "seconds_in_transfer": 150.4,
+  "MB_per_s_transfer": 13.53,
+  "seconds_per_view": 2.127,
+  "MB_downloaded_per_view": 20.346,
+  "peak_rss_mb": 1574.9,
+  "cache_peak_mb": 0.0,
+  "gpu_peak_mb": {
+   "resnet18": 0,
+   "resnet18_448": 0
+  }
+ },
+ "bank": {
+  "views_total": 100,
+  "views_ok": 100,
+  "status_counts": {
+   "ok": 100
+  },
+  "encoders": [
+   "resnet18",
+   "resnet18_448"
+  ],
+  "verified_pairs": 100,
+  "MB_on_disk": 48.51,
+  "MB_shards": 48.88
+ },
+ "integrity": {
+  "views": 100,
+  "views_ok": 100,
+  "status_counts": {
+   "ok": 100
+  },
+  "objects_read": 200,
+  "objects_by_pixel_label": {
+   "mask": 100,
+   "crop": 100
+  },
+  "objects_md5_checked_against_store": 200,
+  "objects_uid_identity_ok": 200,
+  "objects_metadata_contradicts_pixels": 0,
+  "objects_inverted_monochrome1": 0,
+  "photometric_values": {
+   "MONOCHROME2": 200
+  },
+  "sop_instance_uids_unique": true,
+  "views_crop_smaller_than_mask": 100,
+  "crop_over_mask_bbox_rows_median": 1.1295,
+  "crop_over_mask_bbox_cols_median": 1.1155,
+  "correspondence_views_checked": 8,
+  "correspondence_located": 7,
+  "correspondence_corr_min": 1.0,
+  "correspondence_flipped_better": 0
+ }
+}
+{
+ "stage": 2,
+ "name": "technical pilot",
+ "views": 100,
+ "views_ok": 100,
+ "passed": true,
+ "failed": []
+}

@@ -1,0 +1,11 @@
+{
+ "task": "mass",
+ "cohort": "pilot",
+ "lesions": 271,
+ "views": 452,
+ "patients": 240,
+ "malignant": 130,
+ "two_view_lesions": 181,
+ "bwc": 14,
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot"
+}

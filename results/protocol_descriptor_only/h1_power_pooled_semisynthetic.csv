@@ -1,0 +1,5 @@
+pooled,severity_shift,reps,mean_within_tie_auc,share_passing_H1_rule,eligible_test_queries
+mass+calc,0.1,40,0.5178,0.0,338
+mass+calc,0.15,40,0.5336,0.125,338
+mass+calc,0.2,40,0.5544,0.625,338
+mass+calc,0.25,40,0.5793,1.0,338

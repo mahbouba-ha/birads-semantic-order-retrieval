@@ -1,0 +1,10 @@
+{
+ "patient_overlap": {
+  "mass_train_vs_mass_test": 0,
+  "calc_train_vs_calc_test": 0,
+  "combined_train_vs_combined_test": 31,
+  "mass_train_vs_calc_test": 13,
+  "calc_train_vs_mass_test": 18,
+  "mass_any_vs_calc_any": 79
+ }
+}

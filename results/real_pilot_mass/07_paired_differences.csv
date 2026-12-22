@@ -1,0 +1,12 @@
+comparison,diff,lo,hi,banner
+soft concepts (fuzzy min/max) minus random,-0.002671361581077304,-0.049634336298215995,0.04512614853552206,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+soft concepts (fuzzy min/max) minus ImageNet embedding (cosine),-0.047175081168908686,-0.0879453987391326,-0.0069045980904956965,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+soft concepts (fuzzy min/max) minus pathology classifier,-0.03925375163232819,-0.08631221562843532,0.005783699320233931,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+soft concepts (fuzzy min/max) minus hard predicted concepts,-0.00705548691561785,-0.03967870784873964,0.02656489318577749,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+soft concepts (fuzzy min/max) minus log-ratio metric learning (frozen features),0.007509951955128797,-0.02601710422140563,0.042231610511857566,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+"soft concepts (fuzzy min/max): tie-resolving minus fusion a=0.5, mean_J@10",0.040329028290282905,0.033654931311181316,0.047113209912101044,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+"soft concepts (fuzzy min/max): tie-resolving minus fusion a=0.5, pathology_P@10",0.0029520295202952016,-0.0064527774542913734,0.013434606166249035,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+"soft concepts (fuzzy min/max): tie-resolving minus fusion a=0.5, pathology_AP",0.010827247169673683,0.007022437697105031,0.014894868843003353,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+"ImageNet embedding (cosine): tie-resolving minus fusion a=0.5, mean_J@10",0.00853321033210332,0.006567665619058429,0.010695550628010577,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+"ImageNet embedding (cosine): tie-resolving minus fusion a=0.5, pathology_P@10",0.0018450184501845014,-0.0029965362845315534,0.006691486403418902,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot
+"ImageNet embedding (cosine): tie-resolving minus fusion a=0.5, pathology_AP",0.0030326083399595254,0.001964920867801363,0.004155265759253818,REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot

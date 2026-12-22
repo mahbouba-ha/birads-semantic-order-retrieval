@@ -1,0 +1,131 @@
+{
+ "H1": {
+  "estimate": {
+   "estimate": 0.6579916441551386,
+   "lower_one_sided_95": 0.6378960997607988,
+   "upper_one_sided_95": 0.6776203004760089,
+   "ci95_low": 0.6347116153369083,
+   "ci95_high": 0.6813351882336963,
+   "n": 338
+  },
+  "rejected": false,
+  "status": "estimation",
+  "rule": "lower 95% bound <= 0.50 or point estimate < 0.55",
+  "per_task": {
+   "mass": {
+    "estimate": 0.7259691912456673,
+    "lower_one_sided_95": 0.6999182531788504,
+    "upper_one_sided_95": 0.7504059865696576,
+    "ci95_low": 0.6944221075953345,
+    "ci95_high": 0.7554874579581944,
+    "n": 181
+   },
+   "calc": {
+    "estimate": 0.5796226248979048,
+    "lower_one_sided_95": 0.5543856264631185,
+    "upper_one_sided_95": 0.6062395548731826,
+    "ci95_low": 0.5483708453359948,
+    "ci95_high": 0.611762213114204,
+    "n": 157
+   }
+  }
+ },
+ "HI": {
+  "baseline": "resnet50",
+  "estimate": {
+   "estimate": -0.2564732131247539,
+   "lower_one_sided_95": -0.27570739968040314,
+   "upper_one_sided_95": -0.23774865681226726,
+   "ci95_low": -0.2792869988188817,
+   "ci95_high": -0.2343688484609681,
+   "n": 338
+  },
+  "rejected": true,
+  "superiority": false,
+  "rule": "lower 95% bound < -0.02 (superiority claimed only if lower bound > 0)"
+ },
+ "HF": {
+  "median_oof_auroc_pooled": 0.9543486871887732,
+  "n_reportable": 23,
+  "per_task_median": {
+   "calc": 0.9599492650346524,
+   "mass": 0.9475002982937598
+  },
+  "threshold": 0.7,
+  "rejected": false,
+  "concepts_below_0.60_excluded_from_explanations": [],
+  "decision_rule": "reject if the point estimate < 0.70 (D1, D3)",
+  "computed_in": "development (out-of-fold), as the protocol defines HF"
+ },
+ "HL": {
+  "per_task": {
+   "mass": {
+    "ctl": {
+     "estimate": 0.44984347247865514,
+     "lower_one_sided_95": 0.38201484643149475,
+     "upper_one_sided_95": 0.5199164172005662,
+     "ci95_low": 0.3719252573399919,
+     "ci95_high": 0.5313543428069789,
+     "n": 212
+    },
+    "ctl_detected": true,
+    "dis": {
+     "estimate": 0.13547008675643252,
+     "lower_one_sided_95": 0.049263829328488364,
+     "upper_one_sided_95": 0.2296068982718894,
+     "ci95_low": 0.042492389231526956,
+     "ci95_high": 0.24857420411483694,
+     "n": 212
+    }
+   },
+   "calc": {
+    "ctl": {
+     "estimate": 0.6658232459863758,
+     "lower_one_sided_95": 0.5880807715902833,
+     "upper_one_sided_95": 0.7473882164560208,
+     "ci95_low": 0.5739327651241704,
+     "ci95_high": 0.7620168961291229,
+     "n": 153
+    },
+    "ctl_detected": true,
+    "dis": {
+     "estimate": 0.4471006142119774,
+     "lower_one_sided_95": 0.229971857993325,
+     "upper_one_sided_95": 0.6289677800557696,
+     "ci95_low": 0.2152154661100508,
+     "ci95_high": 0.6611408982453669,
+     "n": 153
+    }
+   }
+  },
+  "rejected": true,
+  "applicable": true,
+  "target_dis_le_0.25_met": {
+   "mass": true,
+   "calc": false
+  }
+ },
+ "H3": {
+  "estimate": {
+   "estimate": 0.03350525889967637,
+   "lower_one_sided_95": 0.017882691708865688,
+   "upper_one_sided_95": 0.04865542157459069,
+   "ci95_low": 0.01561547911547912,
+   "ci95_high": 0.05186380967778132,
+   "n": 412
+  },
+  "rejected": false,
+  "target_0.05_met": false
+ },
+ "method_claim": {
+  "gates_tested": [
+   "HF",
+   "HL",
+   "HI",
+   "H3"
+  ],
+  "all_tested_gates_pass": false,
+  "h1_reported_as": "estimation (pre-registered: power < 0.8 at AUC 0.55)"
+ },
+ "banner": "SYNTHETIC SOFTWARE VALIDATION - NOT A RESULT"
+}

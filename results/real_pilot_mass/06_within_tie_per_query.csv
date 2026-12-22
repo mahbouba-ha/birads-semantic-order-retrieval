@@ -1,0 +1,1422 @@
+query,auc,block,secondary_key,patient
+0,0.40625,18,random,P_00018
+1,0.41666666666666663,14,random,P_00026
+2,0.9833333333333334,32,random,P_00034
+3,0.5,32,random,P_00039
+4,0.0,3,random,P_00045
+5,0.0,2,random,P_00046
+6,0.4666666666666667,32,random,P_00051
+7,0.6388888888888888,25,random,P_00058
+8,0.36666666666666664,32,random,P_00074
+9,0.5763888888888888,25,random,P_00074
+10,0.5,10,random,P_00076
+11,0.5555555555555556,6,random,P_00079
+13,0.5,16,random,P_00081
+14,0.36764705882352944,25,random,P_00090
+15,0.05882352941176472,18,random,P_00092
+16,0.09999999999999998,11,random,P_00092
+17,0.5,11,random,P_00092
+18,0.9,11,random,P_00092
+19,0.9166666666666666,14,random,P_00096
+20,0.36111111111111116,13,random,P_00107
+21,0.55,32,random,P_00110
+23,0.2307692307692308,16,random,P_00119
+26,0.0,3,random,P_00166
+27,0.3833333333333333,32,random,P_00174
+28,0.5266666666666666,31,random,P_00187
+29,0.55,32,random,P_00190
+30,0.39285714285714285,16,random,P_00199
+31,0.9375,18,random,P_00205
+34,0.8,32,random,P_00235
+35,0.5714285714285714,10,random,P_00236
+37,0.35714285714285715,16,random,P_00247
+38,0.19999999999999998,32,random,P_00248
+40,0.3819444444444445,25,random,P_00283
+42,0.37654320987654316,33,random,P_00303
+43,0.5147058823529412,25,random,P_00304
+44,0.6527777777777778,25,random,P_00317
+47,0.5,16,random,P_00330
+48,0.5833333333333333,15,random,P_00332
+49,0.5277777777777779,15,random,P_00332
+50,0.3194444444444444,25,random,P_00335
+51,0.625,25,random,P_00348
+52,0.8125,18,random,P_00351
+54,0.4236111111111111,25,random,P_00370
+58,0.15384615384615388,16,random,P_00412
+59,0.6,32,random,P_00414
+61,0.5925925925925926,24,random,P_00420
+62,0.5407407407407407,24,random,P_00420
+63,0.3333333333333333,32,random,P_00423
+64,0.625,18,random,P_00426
+65,0.5,7,random,P_00427
+67,0.7948717948717949,16,random,P_00431
+68,0.3214285714285714,16,random,P_00431
+69,0.5,5,random,P_00435
+70,0.13333333333333333,32,random,P_00440
+71,0.5416666666666667,10,random,P_00441
+72,0.25,25,random,P_00450
+74,0.5514705882352942,25,random,P_00475
+75,0.6451612903225806,32,random,P_00475
+81,0.4166666666666667,32,random,P_00526
+82,0.06666666666666667,17,random,P_00528
+83,0.13333333333333333,17,random,P_00528
+84,0.6666666666666666,14,random,P_00528
+85,0.36666666666666664,32,random,P_00545
+86,0.5294117647058824,18,random,P_00554
+89,0.5,4,random,P_00566
+93,0.4,7,random,P_00596
+94,0.7083333333333333,14,random,P_00597
+95,0.9166666666666666,7,random,P_00604
+97,0.8571428571428572,16,random,P_00626
+99,0.25,32,random,P_00637
+100,0.5714285714285714,10,random,P_00644
+102,0.31666666666666665,32,random,P_00665
+106,0.5588235294117647,25,random,P_00675
+107,0.6833333333333333,32,random,P_00690
+108,0.125,14,random,P_00694
+109,0.25,4,random,P_00695
+110,1.0,2,random,P_00698
+111,0.6666666666666666,6,random,P_00700
+112,0.375,25,random,P_00703
+113,0.5694444444444444,25,random,P_00717
+114,0.46405228758169936,26,random,P_00719
+115,0.5,5,random,P_00723
+117,0.0,7,random,P_00733
+118,0.5897435897435896,16,random,P_00742
+120,0.6666666666666667,4,random,P_00775
+122,0.0,3,random,P_00816
+123,0.32142857142857145,16,random,P_00826
+124,0.1333333333333333,16,random,P_00851
+125,0.5416666666666667,14,random,P_00859
+127,0.5384615384615385,16,random,P_00869
+128,0.4930555555555556,25,random,P_00881
+129,0.6,32,random,P_00892
+130,0.39583333333333337,25,random,P_00898
+131,0.3756613756613757,30,random,P_00902
+132,0.26666666666666666,32,random,P_00903
+133,0.0,3,random,P_00913
+135,1.0,14,random,P_00935
+136,0.4444444444444444,13,random,P_00941
+137,0.6428571428571428,16,random,P_00949
+139,1.0,3,random,P_00961
+141,0.25,14,random,P_00988
+142,0.8333333333333333,14,random,P_00994
+143,0.625,10,random,P_00996
+145,0.4375,34,random,P_01000
+146,0.65625,18,random,P_01018
+148,0.25,8,random,P_01039
+149,0.3125,8,random,P_01039
+150,0.4375,8,random,P_01039
+151,0.75,8,random,P_01039
+152,0.625,8,random,P_01039
+153,0.4375,8,random,P_01039
+154,0.625,14,random,P_01048
+156,0.875,18,random,P_01082
+157,0.26666666666666666,13,random,P_01083
+159,0.4358974358974359,16,random,P_01131
+160,0.25,6,random,P_01133
+162,0.16666666666666666,7,random,P_01144
+163,0.475,26,random,P_01155
+164,0.47222222222222215,13,random,P_01162
+165,0.125,14,random,P_01164
+166,1.0,5,random,P_01173
+167,0.84375,18,random,P_01175
+168,0.17948717948717952,16,random,P_01175
+169,0.5,16,random,P_01194
+170,0.4588235294117647,22,random,P_01209
+171,0.9375,18,random,P_01215
+174,0.32142857142857145,16,random,P_01226
+175,0.7083333333333333,14,random,P_01233
+177,0.0,2,random,P_01241
+178,0.44897959183673464,14,random,P_01248
+179,0.5,5,random,P_01250
+182,0.24999999999999997,10,random,P_01267
+183,0.6428571428571429,16,random,P_01268
+184,0.375,18,random,P_01270
+185,1.0,15,random,P_01270
+186,0.1428571428571429,15,random,P_01270
+187,1.0,3,random,P_01281
+191,0.4193548387096774,32,random,P_01317
+192,0.6944444444444444,25,random,P_01326
+193,0.42857142857142855,16,random,P_01327
+195,0.375,10,random,P_01340
+196,0.5,32,random,P_01355
+197,0.3333333333333333,7,random,P_01362
+198,0.7083333333333333,14,random,P_01363
+199,0.42647058823529416,25,random,P_01367
+201,0.41666666666666663,7,random,P_01383
+202,0.0,4,random,P_01388
+203,0.46875,18,random,P_01389
+205,0.6666666666666667,4,random,P_01398
+206,0.35,32,random,P_01402
+207,0.41666666666666663,10,random,P_01423
+208,0.5,3,random,P_01426
+209,0.55,32,random,P_01430
+210,0.96875,18,random,P_01431
+211,0.36666666666666664,32,random,P_01433
+212,0.25,7,random,P_01441
+213,0.6666666666666667,16,random,P_01442
+214,0.4833333333333333,32,random,P_01444
+215,0.5897435897435898,16,random,P_01447
+216,1.0,4,random,P_01454
+217,0.6428571428571429,16,random,P_01475
+218,0.6666666666666667,14,random,P_01486
+219,0.5073529411764706,25,random,P_01495
+220,0.8571428571428572,16,random,P_01499
+221,0.2666666666666667,16,random,P_01504
+222,0.33333333333333337,25,random,P_01506
+223,0.5416666666666666,10,random,P_01508
+224,0.5333333333333333,32,random,P_01509
+225,0.7156862745098039,37,random,P_01514
+226,0.5486111111111112,25,random,P_01517
+229,0.8333333333333333,32,random,P_01559
+232,0.5166666666666666,32,random,P_01589
+233,0.4285714285714286,9,random,P_01596
+234,0.4285714285714286,9,random,P_01596
+235,0.9375,18,random,P_01611
+236,0.2857142857142857,16,random,P_01613
+237,0.38333333333333336,32,random,P_01642
+238,0.28125,18,random,P_01644
+239,0.23333333333333334,32,random,P_01644
+241,1.0,7,random,P_01694
+242,0.6571428571428571,32,random,P_01698
+243,0.6875,18,random,P_01712
+245,0.16666666666666669,5,random,P_01715
+246,0.6666666666666667,4,random,P_01725
+247,0.3235294117647059,25,random,P_01733
+248,0.15384615384615385,14,random,P_01735
+250,0.5714285714285714,16,random,P_01739
+251,0.34375,18,random,P_01739
+252,0.0,3,random,P_01761
+253,0.4871794871794872,16,random,P_01785
+254,0.26666666666666666,32,random,P_01788
+255,0.20512820512820512,16,random,P_01798
+256,0.75,4,random,P_01802
+257,0.5555555555555556,25,random,P_01816
+259,1.0,7,random,P_01826
+260,0.5277777777777778,13,random,P_01829
+261,0.5,3,random,P_01841
+262,0.6666666666666667,4,random,P_01844
+265,1.0,4,random,P_01876
+266,0.3214285714285714,16,random,P_01877
+267,0.4,32,random,P_01888
+268,0.28205128205128205,16,random,P_01889
+269,0.6388888888888888,25,random,P_02033
+0,0.515625,18,reader subtlety+density (non-image),P_00018
+1,0.35416666666666663,14,reader subtlety+density (non-image),P_00026
+2,0.016666666666666666,32,reader subtlety+density (non-image),P_00034
+3,0.6,32,reader subtlety+density (non-image),P_00039
+4,0.75,3,reader subtlety+density (non-image),P_00045
+5,0.5,2,reader subtlety+density (non-image),P_00046
+6,0.6,32,reader subtlety+density (non-image),P_00051
+7,0.5625,25,reader subtlety+density (non-image),P_00058
+8,0.23333333333333334,32,reader subtlety+density (non-image),P_00074
+9,0.3680555555555556,25,reader subtlety+density (non-image),P_00074
+10,0.7083333333333334,10,reader subtlety+density (non-image),P_00076
+11,0.0,6,reader subtlety+density (non-image),P_00079
+13,0.09375,16,reader subtlety+density (non-image),P_00081
+14,0.35661764705882354,25,reader subtlety+density (non-image),P_00090
+15,0.05882352941176472,18,reader subtlety+density (non-image),P_00092
+16,0.65,11,reader subtlety+density (non-image),P_00092
+17,0.65,11,reader subtlety+density (non-image),P_00092
+18,0.65,11,reader subtlety+density (non-image),P_00092
+19,0.5,14,reader subtlety+density (non-image),P_00096
+20,0.3333333333333333,13,reader subtlety+density (non-image),P_00107
+21,0.23333333333333334,32,reader subtlety+density (non-image),P_00110
+23,0.6153846153846154,16,reader subtlety+density (non-image),P_00119
+26,0.25,3,reader subtlety+density (non-image),P_00166
+27,0.6166666666666667,32,reader subtlety+density (non-image),P_00174
+28,0.3433333333333334,31,reader subtlety+density (non-image),P_00187
+29,0.2833333333333333,32,reader subtlety+density (non-image),P_00190
+30,0.8214285714285714,16,reader subtlety+density (non-image),P_00199
+31,0.515625,18,reader subtlety+density (non-image),P_00205
+34,0.6,32,reader subtlety+density (non-image),P_00235
+35,0.5714285714285714,10,reader subtlety+density (non-image),P_00236
+37,0.375,16,reader subtlety+density (non-image),P_00247
+38,0.6,32,reader subtlety+density (non-image),P_00248
+40,0.39583333333333337,25,reader subtlety+density (non-image),P_00283
+42,0.28395061728395055,33,reader subtlety+density (non-image),P_00303
+43,0.525735294117647,25,reader subtlety+density (non-image),P_00304
+44,0.4965277777777778,25,reader subtlety+density (non-image),P_00317
+47,0.4107142857142857,16,reader subtlety+density (non-image),P_00330
+48,0.125,15,reader subtlety+density (non-image),P_00332
+49,0.125,15,reader subtlety+density (non-image),P_00332
+50,0.5486111111111112,25,reader subtlety+density (non-image),P_00335
+51,0.6286764705882353,25,reader subtlety+density (non-image),P_00348
+52,0.515625,18,reader subtlety+density (non-image),P_00351
+54,0.5659722222222222,25,reader subtlety+density (non-image),P_00370
+58,0.46153846153846156,16,reader subtlety+density (non-image),P_00412
+59,0.23333333333333334,32,reader subtlety+density (non-image),P_00414
+61,0.4962962962962963,24,reader subtlety+density (non-image),P_00420
+62,0.4962962962962963,24,reader subtlety+density (non-image),P_00420
+63,0.016666666666666666,32,reader subtlety+density (non-image),P_00423
+64,0.625,18,reader subtlety+density (non-image),P_00426
+65,0.25,7,reader subtlety+density (non-image),P_00427
+67,0.7307692307692308,16,reader subtlety+density (non-image),P_00431
+68,0.4107142857142857,16,reader subtlety+density (non-image),P_00431
+69,0.16666666666666669,5,reader subtlety+density (non-image),P_00435
+70,0.23333333333333334,32,reader subtlety+density (non-image),P_00440
+71,0.27083333333333337,10,reader subtlety+density (non-image),P_00441
+72,0.39583333333333337,25,reader subtlety+density (non-image),P_00450
+74,0.6102941176470588,25,reader subtlety+density (non-image),P_00475
+75,0.967741935483871,32,reader subtlety+density (non-image),P_00475
+81,0.6,32,reader subtlety+density (non-image),P_00526
+82,0.6,17,reader subtlety+density (non-image),P_00528
+83,0.6,17,reader subtlety+density (non-image),P_00528
+84,0.3125,14,reader subtlety+density (non-image),P_00528
+85,0.6833333333333333,32,reader subtlety+density (non-image),P_00545
+86,0.35294117647058826,18,reader subtlety+density (non-image),P_00554
+89,0.25,4,reader subtlety+density (non-image),P_00566
+93,0.05,7,reader subtlety+density (non-image),P_00596
+94,0.6875,14,reader subtlety+density (non-image),P_00597
+95,0.7083333333333333,7,reader subtlety+density (non-image),P_00604
+97,0.17857142857142855,16,reader subtlety+density (non-image),P_00626
+99,0.6,32,reader subtlety+density (non-image),P_00637
+100,0.8571428571428571,10,reader subtlety+density (non-image),P_00644
+102,0.3833333333333333,32,reader subtlety+density (non-image),P_00665
+106,0.41911764705882354,25,reader subtlety+density (non-image),P_00675
+107,0.3,32,reader subtlety+density (non-image),P_00690
+108,0.27083333333333337,14,reader subtlety+density (non-image),P_00694
+109,0.25,4,reader subtlety+density (non-image),P_00695
+110,0.5,2,reader subtlety+density (non-image),P_00698
+111,0.6111111111111112,6,reader subtlety+density (non-image),P_00700
+112,0.36397058823529416,25,reader subtlety+density (non-image),P_00703
+113,0.5625,25,reader subtlety+density (non-image),P_00717
+114,0.6176470588235294,26,reader subtlety+density (non-image),P_00719
+115,0.7500000000000001,5,reader subtlety+density (non-image),P_00723
+117,0.625,7,reader subtlety+density (non-image),P_00733
+118,0.6153846153846154,16,reader subtlety+density (non-image),P_00742
+120,0.6666666666666667,4,reader subtlety+density (non-image),P_00775
+122,0.5,3,reader subtlety+density (non-image),P_00816
+123,0.4107142857142857,16,reader subtlety+density (non-image),P_00826
+124,0.26666666666666666,16,reader subtlety+density (non-image),P_00851
+125,0.10416666666666667,14,reader subtlety+density (non-image),P_00859
+127,0.15384615384615385,16,reader subtlety+density (non-image),P_00869
+128,0.5590277777777778,25,reader subtlety+density (non-image),P_00881
+129,0.23333333333333334,32,reader subtlety+density (non-image),P_00892
+130,0.5625,25,reader subtlety+density (non-image),P_00898
+131,0.3227513227513228,30,reader subtlety+density (non-image),P_00902
+132,0.05,32,reader subtlety+density (non-image),P_00903
+133,0.25,3,reader subtlety+density (non-image),P_00913
+135,0.7307692307692307,14,reader subtlety+density (non-image),P_00935
+136,0.2222222222222222,13,reader subtlety+density (non-image),P_00941
+137,0.4107142857142857,16,reader subtlety+density (non-image),P_00949
+139,0.25,3,reader subtlety+density (non-image),P_00961
+141,0.20833333333333331,14,reader subtlety+density (non-image),P_00988
+142,0.39583333333333337,14,reader subtlety+density (non-image),P_00994
+143,0.7083333333333334,10,reader subtlety+density (non-image),P_00996
+145,0.625,34,reader subtlety+density (non-image),P_01000
+146,0.703125,18,reader subtlety+density (non-image),P_01018
+148,0.03125,8,reader subtlety+density (non-image),P_01039
+149,0.03125,8,reader subtlety+density (non-image),P_01039
+150,0.03125,8,reader subtlety+density (non-image),P_01039
+151,0.03125,8,reader subtlety+density (non-image),P_01039
+152,0.03125,8,reader subtlety+density (non-image),P_01039
+153,0.03125,8,reader subtlety+density (non-image),P_01039
+154,0.35416666666666663,14,reader subtlety+density (non-image),P_01048
+156,0.53125,18,reader subtlety+density (non-image),P_01082
+157,0.9500000000000001,13,reader subtlety+density (non-image),P_01083
+159,0.7307692307692308,16,reader subtlety+density (non-image),P_01131
+160,0.8125,6,reader subtlety+density (non-image),P_01133
+162,0.16666666666666666,7,reader subtlety+density (non-image),P_01144
+163,0.43333333333333335,26,reader subtlety+density (non-image),P_01155
+164,0.18055555555555555,13,reader subtlety+density (non-image),P_01162
+165,0.08333333333333333,14,reader subtlety+density (non-image),P_01164
+166,0.6666666666666667,5,reader subtlety+density (non-image),P_01173
+167,0.53125,18,reader subtlety+density (non-image),P_01175
+168,0.15384615384615385,16,reader subtlety+density (non-image),P_01175
+169,0.46428571428571425,16,reader subtlety+density (non-image),P_01194
+170,0.5941176470588236,22,reader subtlety+density (non-image),P_01209
+171,0.390625,18,reader subtlety+density (non-image),P_01215
+174,0.5178571428571429,16,reader subtlety+density (non-image),P_01226
+175,0.3125,14,reader subtlety+density (non-image),P_01233
+177,0.0,2,reader subtlety+density (non-image),P_01241
+178,0.5,14,reader subtlety+density (non-image),P_01248
+179,0.6666666666666667,5,reader subtlety+density (non-image),P_01250
+182,0.27083333333333337,10,reader subtlety+density (non-image),P_01267
+183,0.4107142857142857,16,reader subtlety+density (non-image),P_01268
+184,0.53125,18,reader subtlety+density (non-image),P_01270
+185,0.8214285714285714,15,reader subtlety+density (non-image),P_01270
+186,0.8214285714285714,15,reader subtlety+density (non-image),P_01270
+187,0.0,3,reader subtlety+density (non-image),P_01281
+191,0.967741935483871,32,reader subtlety+density (non-image),P_01317
+192,0.5486111111111112,25,reader subtlety+density (non-image),P_01326
+193,0.625,16,reader subtlety+density (non-image),P_01327
+195,0.6875,10,reader subtlety+density (non-image),P_01340
+196,0.08333333333333333,32,reader subtlety+density (non-image),P_01355
+197,0.16666666666666666,7,reader subtlety+density (non-image),P_01362
+198,0.3125,14,reader subtlety+density (non-image),P_01363
+199,0.6286764705882353,25,reader subtlety+density (non-image),P_01367
+201,0.29166666666666663,7,reader subtlety+density (non-image),P_01383
+202,0.5,4,reader subtlety+density (non-image),P_01388
+203,0.46875,18,reader subtlety+density (non-image),P_01389
+205,0.6666666666666667,4,reader subtlety+density (non-image),P_01398
+206,0.3,32,reader subtlety+density (non-image),P_01402
+207,0.08333333333333333,10,reader subtlety+density (non-image),P_01423
+208,0.0,3,reader subtlety+density (non-image),P_01426
+209,0.3,32,reader subtlety+density (non-image),P_01430
+210,0.46875,18,reader subtlety+density (non-image),P_01431
+211,0.08333333333333333,32,reader subtlety+density (non-image),P_01433
+212,0.7083333333333333,7,reader subtlety+density (non-image),P_01441
+213,0.7307692307692308,16,reader subtlety+density (non-image),P_01442
+214,0.6,32,reader subtlety+density (non-image),P_01444
+215,0.7307692307692308,16,reader subtlety+density (non-image),P_01447
+216,0.5,4,reader subtlety+density (non-image),P_01454
+217,0.625,16,reader subtlety+density (non-image),P_01475
+218,0.375,14,reader subtlety+density (non-image),P_01486
+219,0.34191176470588236,25,reader subtlety+density (non-image),P_01495
+220,0.375,16,reader subtlety+density (non-image),P_01499
+221,0.16666666666666663,16,reader subtlety+density (non-image),P_01504
+222,0.375,25,reader subtlety+density (non-image),P_01506
+223,0.6875,10,reader subtlety+density (non-image),P_01508
+224,0.2833333333333333,32,reader subtlety+density (non-image),P_01509
+225,0.27941176470588236,37,reader subtlety+density (non-image),P_01514
+226,0.2986111111111111,25,reader subtlety+density (non-image),P_01517
+229,0.6166666666666667,32,reader subtlety+density (non-image),P_01559
+232,0.3,32,reader subtlety+density (non-image),P_01589
+233,0.7142857142857142,9,reader subtlety+density (non-image),P_01596
+234,0.7142857142857142,9,reader subtlety+density (non-image),P_01596
+235,0.46875,18,reader subtlety+density (non-image),P_01611
+236,0.375,16,reader subtlety+density (non-image),P_01613
+237,0.3,32,reader subtlety+density (non-image),P_01642
+238,0.515625,18,reader subtlety+density (non-image),P_01644
+239,0.6,32,reader subtlety+density (non-image),P_01644
+241,0.5833333333333333,7,reader subtlety+density (non-image),P_01694
+242,0.39428571428571424,32,reader subtlety+density (non-image),P_01698
+243,0.53125,18,reader subtlety+density (non-image),P_01712
+245,0.4166666666666667,5,reader subtlety+density (non-image),P_01715
+246,1.0,4,reader subtlety+density (non-image),P_01725
+247,0.6102941176470588,25,reader subtlety+density (non-image),P_01733
+248,0.7692307692307693,14,reader subtlety+density (non-image),P_01735
+250,0.5535714285714286,16,reader subtlety+density (non-image),P_01739
+251,0.53125,18,reader subtlety+density (non-image),P_01739
+252,1.0,3,reader subtlety+density (non-image),P_01761
+253,0.8076923076923077,16,reader subtlety+density (non-image),P_01785
+254,0.3,32,reader subtlety+density (non-image),P_01788
+255,0.46153846153846156,16,reader subtlety+density (non-image),P_01798
+256,0.875,4,reader subtlety+density (non-image),P_01802
+257,0.4965277777777778,25,reader subtlety+density (non-image),P_01816
+259,0.6666666666666666,7,reader subtlety+density (non-image),P_01826
+260,0.3194444444444444,13,reader subtlety+density (non-image),P_01829
+261,1.0,3,reader subtlety+density (non-image),P_01841
+262,1.0,4,reader subtlety+density (non-image),P_01844
+265,0.625,4,reader subtlety+density (non-image),P_01876
+266,0.5535714285714286,16,reader subtlety+density (non-image),P_01877
+267,0.6,32,reader subtlety+density (non-image),P_01888
+268,0.15384615384615385,16,reader subtlety+density (non-image),P_01889
+269,0.5625,25,reader subtlety+density (non-image),P_02033
+0,0.34375,18,pathology classifier,P_00018
+1,0.0,14,pathology classifier,P_00026
+2,0.1,32,pathology classifier,P_00034
+3,0.6666666666666666,32,pathology classifier,P_00039
+4,0.0,3,pathology classifier,P_00045
+5,1.0,2,pathology classifier,P_00046
+6,0.06666666666666667,32,pathology classifier,P_00051
+7,0.8055555555555556,25,pathology classifier,P_00058
+8,0.6666666666666666,32,pathology classifier,P_00074
+9,0.22916666666666666,25,pathology classifier,P_00074
+10,0.375,10,pathology classifier,P_00076
+11,0.5555555555555556,6,pathology classifier,P_00079
+13,0.5833333333333333,16,pathology classifier,P_00081
+14,0.09558823529411765,25,pathology classifier,P_00090
+15,0.8235294117647058,18,pathology classifier,P_00092
+16,0.30000000000000004,11,pathology classifier,P_00092
+17,0.9,11,pathology classifier,P_00092
+18,0.8,11,pathology classifier,P_00092
+19,0.3333333333333333,14,pathology classifier,P_00096
+20,0.6666666666666667,13,pathology classifier,P_00107
+21,0.6666666666666666,32,pathology classifier,P_00110
+23,0.6410256410256411,16,pathology classifier,P_00119
+26,1.0,3,pathology classifier,P_00166
+27,0.6666666666666666,32,pathology classifier,P_00174
+28,0.35333333333333333,31,pathology classifier,P_00187
+29,0.6666666666666666,32,pathology classifier,P_00190
+30,0.0357142857142857,16,pathology classifier,P_00199
+31,0.875,18,pathology classifier,P_00205
+34,0.6666666666666666,32,pathology classifier,P_00235
+35,0.5238095238095238,10,pathology classifier,P_00236
+37,0.5357142857142857,16,pathology classifier,P_00247
+38,0.6666666666666666,32,pathology classifier,P_00248
+40,0.8472222222222222,25,pathology classifier,P_00283
+42,0.6419753086419753,33,pathology classifier,P_00303
+43,0.39705882352941174,25,pathology classifier,P_00304
+44,0.7847222222222222,25,pathology classifier,P_00317
+47,0.6071428571428571,16,pathology classifier,P_00330
+48,0.33333333333333337,15,pathology classifier,P_00332
+49,0.8333333333333334,15,pathology classifier,P_00332
+50,0.875,25,pathology classifier,P_00335
+51,0.8676470588235293,25,pathology classifier,P_00348
+52,0.125,18,pathology classifier,P_00351
+54,0.6527777777777778,25,pathology classifier,P_00370
+58,0.6923076923076923,16,pathology classifier,P_00412
+59,0.13333333333333333,32,pathology classifier,P_00414
+61,0.5481481481481483,24,pathology classifier,P_00420
+62,0.7703703703703704,24,pathology classifier,P_00420
+63,0.6666666666666666,32,pathology classifier,P_00423
+64,0.84375,18,pathology classifier,P_00426
+65,0.41666666666666663,7,pathology classifier,P_00427
+67,0.8205128205128205,16,pathology classifier,P_00431
+68,0.7857142857142857,16,pathology classifier,P_00431
+69,0.8333333333333334,5,pathology classifier,P_00435
+70,0.3,32,pathology classifier,P_00440
+71,0.5833333333333333,10,pathology classifier,P_00441
+72,0.7986111111111112,25,pathology classifier,P_00450
+74,0.8676470588235293,25,pathology classifier,P_00475
+75,0.7419354838709677,32,pathology classifier,P_00475
+81,0.13333333333333333,32,pathology classifier,P_00526
+82,0.06666666666666667,17,pathology classifier,P_00528
+83,0.13333333333333333,17,pathology classifier,P_00528
+84,0.3333333333333333,14,pathology classifier,P_00528
+85,0.3,32,pathology classifier,P_00545
+86,0.8823529411764706,18,pathology classifier,P_00554
+89,0.5,4,pathology classifier,P_00566
+93,0.4,7,pathology classifier,P_00596
+94,0.5833333333333334,14,pathology classifier,P_00597
+95,0.25,7,pathology classifier,P_00604
+97,0.6071428571428571,16,pathology classifier,P_00626
+99,0.6666666666666666,32,pathology classifier,P_00637
+100,0.42857142857142855,10,pathology classifier,P_00644
+102,0.23333333333333334,32,pathology classifier,P_00665
+106,0.8676470588235293,25,pathology classifier,P_00675
+107,0.6666666666666666,32,pathology classifier,P_00690
+108,0.5,14,pathology classifier,P_00694
+109,0.75,4,pathology classifier,P_00695
+110,1.0,2,pathology classifier,P_00698
+111,0.33333333333333337,6,pathology classifier,P_00700
+112,0.5588235294117647,25,pathology classifier,P_00703
+113,0.5555555555555556,25,pathology classifier,P_00717
+114,0.16339869281045755,26,pathology classifier,P_00719
+115,0.0,5,pathology classifier,P_00723
+117,0.5,7,pathology classifier,P_00733
+118,0.8205128205128205,16,pathology classifier,P_00742
+120,0.0,4,pathology classifier,P_00775
+122,1.0,3,pathology classifier,P_00816
+123,0.7857142857142857,16,pathology classifier,P_00826
+124,0.0,16,pathology classifier,P_00851
+125,0.3333333333333333,14,pathology classifier,P_00859
+127,0.7435897435897436,16,pathology classifier,P_00869
+128,0.42361111111111105,25,pathology classifier,P_00881
+129,0.6666666666666666,32,pathology classifier,P_00892
+130,0.875,25,pathology classifier,P_00898
+131,0.7513227513227514,30,pathology classifier,P_00902
+132,0.08333333333333333,32,pathology classifier,P_00903
+133,0.5,3,pathology classifier,P_00913
+135,0.9230769230769231,14,pathology classifier,P_00935
+136,0.5555555555555556,13,pathology classifier,P_00941
+137,0.5357142857142857,16,pathology classifier,P_00949
+139,0.0,3,pathology classifier,P_00961
+141,0.5833333333333334,14,pathology classifier,P_00988
+142,0.3333333333333333,14,pathology classifier,P_00994
+143,0.41666666666666663,10,pathology classifier,P_00996
+145,0.6875,34,pathology classifier,P_01000
+146,0.875,18,pathology classifier,P_01018
+148,0.25,8,pathology classifier,P_01039
+149,0.25,8,pathology classifier,P_01039
+150,0.25,8,pathology classifier,P_01039
+151,0.9375,8,pathology classifier,P_01039
+152,0.25,8,pathology classifier,P_01039
+153,0.25,8,pathology classifier,P_01039
+154,0.5833333333333334,14,pathology classifier,P_01048
+156,0.875,18,pathology classifier,P_01082
+157,0.4666666666666666,13,pathology classifier,P_01083
+159,0.8205128205128205,16,pathology classifier,P_01131
+160,0.25,6,pathology classifier,P_01133
+162,0.6666666666666666,7,pathology classifier,P_01144
+163,0.44999999999999996,26,pathology classifier,P_01155
+164,0.6666666666666667,13,pathology classifier,P_01162
+165,0.08333333333333333,14,pathology classifier,P_01164
+166,0.6666666666666667,5,pathology classifier,P_01173
+167,0.625,18,pathology classifier,P_01175
+168,0.6923076923076923,16,pathology classifier,P_01175
+169,0.5357142857142857,16,pathology classifier,P_01194
+170,0.6823529411764706,22,pathology classifier,P_01209
+171,0.875,18,pathology classifier,P_01215
+174,0.5,16,pathology classifier,P_01226
+175,0.5833333333333334,14,pathology classifier,P_01233
+177,1.0,2,pathology classifier,P_01241
+178,0.4285714285714285,14,pathology classifier,P_01248
+179,0.33333333333333337,5,pathology classifier,P_01250
+182,0.2916666666666667,10,pathology classifier,P_01267
+183,0.6071428571428571,16,pathology classifier,P_01268
+184,0.875,18,pathology classifier,P_01270
+185,0.5714285714285714,15,pathology classifier,P_01270
+186,0.5714285714285714,15,pathology classifier,P_01270
+187,0.0,3,pathology classifier,P_01281
+191,0.8387096774193549,32,pathology classifier,P_01317
+192,0.875,25,pathology classifier,P_01326
+193,0.5357142857142857,16,pathology classifier,P_01327
+195,0.5833333333333333,10,pathology classifier,P_01340
+196,0.19999999999999998,32,pathology classifier,P_01355
+197,0.5833333333333333,7,pathology classifier,P_01362
+198,0.0,14,pathology classifier,P_01363
+199,0.5,25,pathology classifier,P_01367
+201,0.41666666666666663,7,pathology classifier,P_01383
+202,0.5,4,pathology classifier,P_01388
+203,0.34375,18,pathology classifier,P_01389
+205,0.6666666666666667,4,pathology classifier,P_01398
+206,0.16666666666666666,32,pathology classifier,P_01402
+207,0.5833333333333333,10,pathology classifier,P_01423
+208,0.5,3,pathology classifier,P_01426
+209,0.3,32,pathology classifier,P_01430
+210,0.875,18,pathology classifier,P_01431
+211,0.6666666666666666,32,pathology classifier,P_01433
+212,0.3333333333333333,7,pathology classifier,P_01441
+213,0.717948717948718,16,pathology classifier,P_01442
+214,0.3,32,pathology classifier,P_01444
+215,0.12820512820512822,16,pathology classifier,P_01447
+216,0.75,4,pathology classifier,P_01454
+217,0.75,16,pathology classifier,P_01475
+218,0.5833333333333334,14,pathology classifier,P_01486
+219,0.8455882352941175,25,pathology classifier,P_01495
+220,0.7857142857142857,16,pathology classifier,P_01499
+221,0.1333333333333333,16,pathology classifier,P_01504
+222,0.3402777777777778,25,pathology classifier,P_01506
+223,0.375,10,pathology classifier,P_01508
+224,0.6666666666666666,32,pathology classifier,P_01509
+225,0.4509803921568628,37,pathology classifier,P_01514
+226,0.8125,25,pathology classifier,P_01517
+229,0.5499999999999999,32,pathology classifier,P_01559
+232,0.08333333333333333,32,pathology classifier,P_01589
+233,0.2857142857142857,9,pathology classifier,P_01596
+234,0.5,9,pathology classifier,P_01596
+235,0.0625,18,pathology classifier,P_01611
+236,0.6785714285714286,16,pathology classifier,P_01613
+237,0.6666666666666666,32,pathology classifier,P_01642
+238,0.875,18,pathology classifier,P_01644
+239,0.6666666666666666,32,pathology classifier,P_01644
+241,0.5833333333333333,7,pathology classifier,P_01694
+242,0.2914285714285715,32,pathology classifier,P_01698
+243,0.15625,18,pathology classifier,P_01712
+245,0.0,5,pathology classifier,P_01715
+246,0.33333333333333337,4,pathology classifier,P_01725
+247,0.8676470588235293,25,pathology classifier,P_01733
+248,0.9230769230769231,14,pathology classifier,P_01735
+250,0.8571428571428572,16,pathology classifier,P_01739
+251,0.875,18,pathology classifier,P_01739
+252,0.0,3,pathology classifier,P_01761
+253,0.6923076923076923,16,pathology classifier,P_01785
+254,0.11666666666666667,32,pathology classifier,P_01788
+255,0.8205128205128205,16,pathology classifier,P_01798
+256,0.5,4,pathology classifier,P_01802
+257,0.8541666666666667,25,pathology classifier,P_01816
+259,0.25,7,pathology classifier,P_01826
+260,0.6666666666666667,13,pathology classifier,P_01829
+261,0.0,3,pathology classifier,P_01841
+262,0.0,4,pathology classifier,P_01844
+265,0.5,4,pathology classifier,P_01876
+266,0.46428571428571425,16,pathology classifier,P_01877
+267,0.6666666666666666,32,pathology classifier,P_01888
+268,0.8205128205128205,16,pathology classifier,P_01889
+269,0.7638888888888888,25,pathology classifier,P_02033
+0,0.28125,18,ImageNet embedding (cosine),P_00018
+1,0.08333333333333333,14,ImageNet embedding (cosine),P_00026
+2,0.6499999999999999,32,ImageNet embedding (cosine),P_00034
+3,0.6333333333333333,32,ImageNet embedding (cosine),P_00039
+4,0.0,3,ImageNet embedding (cosine),P_00045
+5,1.0,2,ImageNet embedding (cosine),P_00046
+6,0.8833333333333333,32,ImageNet embedding (cosine),P_00051
+7,0.6111111111111112,25,ImageNet embedding (cosine),P_00058
+8,0.95,32,ImageNet embedding (cosine),P_00074
+9,0.5694444444444444,25,ImageNet embedding (cosine),P_00074
+10,0.5833333333333334,10,ImageNet embedding (cosine),P_00076
+11,0.4444444444444444,6,ImageNet embedding (cosine),P_00079
+13,0.39583333333333337,16,ImageNet embedding (cosine),P_00081
+14,0.375,25,ImageNet embedding (cosine),P_00090
+15,0.6470588235294117,18,ImageNet embedding (cosine),P_00092
+16,1.0,11,ImageNet embedding (cosine),P_00092
+17,0.6,11,ImageNet embedding (cosine),P_00092
+18,0.6,11,ImageNet embedding (cosine),P_00092
+19,0.6666666666666667,14,ImageNet embedding (cosine),P_00096
+20,0.4722222222222222,13,ImageNet embedding (cosine),P_00107
+21,0.5,32,ImageNet embedding (cosine),P_00110
+23,0.7948717948717949,16,ImageNet embedding (cosine),P_00119
+26,1.0,3,ImageNet embedding (cosine),P_00166
+27,0.23333333333333334,32,ImageNet embedding (cosine),P_00174
+28,0.5133333333333334,31,ImageNet embedding (cosine),P_00187
+29,0.7666666666666667,32,ImageNet embedding (cosine),P_00190
+30,0.14285714285714285,16,ImageNet embedding (cosine),P_00199
+31,0.125,18,ImageNet embedding (cosine),P_00205
+34,0.41666666666666663,32,ImageNet embedding (cosine),P_00235
+35,0.7619047619047619,10,ImageNet embedding (cosine),P_00236
+37,0.5,16,ImageNet embedding (cosine),P_00247
+38,0.6166666666666667,32,ImageNet embedding (cosine),P_00248
+40,0.45833333333333337,25,ImageNet embedding (cosine),P_00283
+42,0.30864197530864196,33,ImageNet embedding (cosine),P_00303
+43,0.5073529411764706,25,ImageNet embedding (cosine),P_00304
+44,0.5902777777777778,25,ImageNet embedding (cosine),P_00317
+47,0.07142857142857142,16,ImageNet embedding (cosine),P_00330
+48,0.7500000000000001,15,ImageNet embedding (cosine),P_00332
+49,0.8333333333333334,15,ImageNet embedding (cosine),P_00332
+50,0.5277777777777778,25,ImageNet embedding (cosine),P_00335
+51,0.4191176470588235,25,ImageNet embedding (cosine),P_00348
+52,0.34375,18,ImageNet embedding (cosine),P_00351
+54,0.4444444444444444,25,ImageNet embedding (cosine),P_00370
+58,0.7435897435897436,16,ImageNet embedding (cosine),P_00412
+59,0.5166666666666667,32,ImageNet embedding (cosine),P_00414
+61,0.5481481481481482,24,ImageNet embedding (cosine),P_00420
+62,0.4666666666666666,24,ImageNet embedding (cosine),P_00420
+63,0.8500000000000001,32,ImageNet embedding (cosine),P_00423
+64,0.40625,18,ImageNet embedding (cosine),P_00426
+65,0.5833333333333333,7,ImageNet embedding (cosine),P_00427
+67,0.717948717948718,16,ImageNet embedding (cosine),P_00431
+68,0.42857142857142855,16,ImageNet embedding (cosine),P_00431
+69,0.16666666666666669,5,ImageNet embedding (cosine),P_00435
+70,0.8166666666666667,32,ImageNet embedding (cosine),P_00440
+71,0.16666666666666666,10,ImageNet embedding (cosine),P_00441
+72,0.5625,25,ImageNet embedding (cosine),P_00450
+74,0.4117647058823529,25,ImageNet embedding (cosine),P_00475
+75,0.7096774193548387,32,ImageNet embedding (cosine),P_00475
+81,0.7833333333333334,32,ImageNet embedding (cosine),P_00526
+82,0.19999999999999998,17,ImageNet embedding (cosine),P_00528
+83,0.4,17,ImageNet embedding (cosine),P_00528
+84,0.5833333333333333,14,ImageNet embedding (cosine),P_00528
+85,0.7,32,ImageNet embedding (cosine),P_00545
+86,1.0,18,ImageNet embedding (cosine),P_00554
+89,0.5,4,ImageNet embedding (cosine),P_00566
+93,0.2,7,ImageNet embedding (cosine),P_00596
+94,0.6666666666666667,14,ImageNet embedding (cosine),P_00597
+95,0.5833333333333334,7,ImageNet embedding (cosine),P_00604
+97,0.35714285714285715,16,ImageNet embedding (cosine),P_00626
+99,0.2,32,ImageNet embedding (cosine),P_00637
+100,0.23809523809523814,10,ImageNet embedding (cosine),P_00644
+102,0.18333333333333332,32,ImageNet embedding (cosine),P_00665
+106,0.5147058823529411,25,ImageNet embedding (cosine),P_00675
+107,0.8166666666666667,32,ImageNet embedding (cosine),P_00690
+108,0.625,14,ImageNet embedding (cosine),P_00694
+109,0.5,4,ImageNet embedding (cosine),P_00695
+110,1.0,2,ImageNet embedding (cosine),P_00698
+111,0.11111111111111112,6,ImageNet embedding (cosine),P_00700
+112,0.47794117647058826,25,ImageNet embedding (cosine),P_00703
+113,0.5486111111111112,25,ImageNet embedding (cosine),P_00717
+114,0.522875816993464,26,ImageNet embedding (cosine),P_00719
+115,0.33333333333333337,5,ImageNet embedding (cosine),P_00723
+117,0.3333333333333333,7,ImageNet embedding (cosine),P_00733
+118,0.7948717948717949,16,ImageNet embedding (cosine),P_00742
+120,1.0,4,ImageNet embedding (cosine),P_00775
+122,1.0,3,ImageNet embedding (cosine),P_00816
+123,0.4642857142857143,16,ImageNet embedding (cosine),P_00826
+124,0.4,16,ImageNet embedding (cosine),P_00851
+125,0.3333333333333333,14,ImageNet embedding (cosine),P_00859
+127,0.8461538461538463,16,ImageNet embedding (cosine),P_00869
+128,0.4375,25,ImageNet embedding (cosine),P_00881
+129,0.4,32,ImageNet embedding (cosine),P_00892
+130,0.625,25,ImageNet embedding (cosine),P_00898
+131,0.46031746031746035,30,ImageNet embedding (cosine),P_00902
+132,0.8500000000000001,32,ImageNet embedding (cosine),P_00903
+133,1.0,3,ImageNet embedding (cosine),P_00913
+135,0.6923076923076923,14,ImageNet embedding (cosine),P_00935
+136,0.4444444444444444,13,ImageNet embedding (cosine),P_00941
+137,0.5714285714285714,16,ImageNet embedding (cosine),P_00949
+139,1.0,3,ImageNet embedding (cosine),P_00961
+141,0.5,14,ImageNet embedding (cosine),P_00988
+142,0.5,14,ImageNet embedding (cosine),P_00994
+143,0.8333333333333334,10,ImageNet embedding (cosine),P_00996
+145,0.765625,34,ImageNet embedding (cosine),P_01000
+146,0.125,18,ImageNet embedding (cosine),P_01018
+148,0.5,8,ImageNet embedding (cosine),P_01039
+149,0.5,8,ImageNet embedding (cosine),P_01039
+150,0.5625,8,ImageNet embedding (cosine),P_01039
+151,0.4375,8,ImageNet embedding (cosine),P_01039
+152,0.3125,8,ImageNet embedding (cosine),P_01039
+153,0.5625,8,ImageNet embedding (cosine),P_01039
+154,0.5416666666666666,14,ImageNet embedding (cosine),P_01048
+156,0.5,18,ImageNet embedding (cosine),P_01082
+157,0.43333333333333335,13,ImageNet embedding (cosine),P_01083
+159,0.6666666666666667,16,ImageNet embedding (cosine),P_01131
+160,0.5,6,ImageNet embedding (cosine),P_01133
+162,0.16666666666666666,7,ImageNet embedding (cosine),P_01144
+163,0.3416666666666667,26,ImageNet embedding (cosine),P_01155
+164,0.19444444444444442,13,ImageNet embedding (cosine),P_01162
+165,0.5,14,ImageNet embedding (cosine),P_01164
+166,0.33333333333333337,5,ImageNet embedding (cosine),P_01173
+167,0.15625,18,ImageNet embedding (cosine),P_01175
+168,0.8205128205128206,16,ImageNet embedding (cosine),P_01175
+169,0.4642857142857143,16,ImageNet embedding (cosine),P_01194
+170,0.8823529411764706,22,ImageNet embedding (cosine),P_01209
+171,0.28125,18,ImageNet embedding (cosine),P_01215
+174,0.35714285714285715,16,ImageNet embedding (cosine),P_01226
+175,0.625,14,ImageNet embedding (cosine),P_01233
+177,1.0,2,ImageNet embedding (cosine),P_01241
+178,0.5510204081632653,14,ImageNet embedding (cosine),P_01248
+179,0.16666666666666669,5,ImageNet embedding (cosine),P_01250
+182,0.75,10,ImageNet embedding (cosine),P_01267
+183,0.5714285714285714,16,ImageNet embedding (cosine),P_01268
+184,0.46875,18,ImageNet embedding (cosine),P_01270
+185,1.0,15,ImageNet embedding (cosine),P_01270
+186,0.8571428571428572,15,ImageNet embedding (cosine),P_01270
+187,1.0,3,ImageNet embedding (cosine),P_01281
+191,0.6774193548387097,32,ImageNet embedding (cosine),P_01317
+192,0.6666666666666667,25,ImageNet embedding (cosine),P_01326
+193,0.3571428571428571,16,ImageNet embedding (cosine),P_01327
+195,0.7083333333333333,10,ImageNet embedding (cosine),P_01340
+196,0.4666666666666667,32,ImageNet embedding (cosine),P_01355
+197,0.3333333333333333,7,ImageNet embedding (cosine),P_01362
+198,0.25,14,ImageNet embedding (cosine),P_01363
+199,0.5,25,ImageNet embedding (cosine),P_01367
+201,0.5,7,ImageNet embedding (cosine),P_01383
+202,0.25,4,ImageNet embedding (cosine),P_01388
+203,0.375,18,ImageNet embedding (cosine),P_01389
+205,1.0,4,ImageNet embedding (cosine),P_01398
+206,0.7,32,ImageNet embedding (cosine),P_01402
+207,0.7083333333333334,10,ImageNet embedding (cosine),P_01423
+208,0.5,3,ImageNet embedding (cosine),P_01426
+209,0.1,32,ImageNet embedding (cosine),P_01430
+210,0.21875,18,ImageNet embedding (cosine),P_01431
+211,0.55,32,ImageNet embedding (cosine),P_01433
+212,0.3333333333333333,7,ImageNet embedding (cosine),P_01441
+213,0.6923076923076923,16,ImageNet embedding (cosine),P_01442
+214,0.7166666666666667,32,ImageNet embedding (cosine),P_01444
+215,0.38461538461538464,16,ImageNet embedding (cosine),P_01447
+216,0.5,4,ImageNet embedding (cosine),P_01454
+217,0.39285714285714285,16,ImageNet embedding (cosine),P_01475
+218,0.375,14,ImageNet embedding (cosine),P_01486
+219,0.38235294117647056,25,ImageNet embedding (cosine),P_01495
+220,0.6428571428571428,16,ImageNet embedding (cosine),P_01499
+221,0.06666666666666665,16,ImageNet embedding (cosine),P_01504
+222,0.6319444444444444,25,ImageNet embedding (cosine),P_01506
+223,0.5,10,ImageNet embedding (cosine),P_01508
+224,0.48333333333333334,32,ImageNet embedding (cosine),P_01509
+225,0.607843137254902,37,ImageNet embedding (cosine),P_01514
+226,0.4583333333333333,25,ImageNet embedding (cosine),P_01517
+229,0.7666666666666666,32,ImageNet embedding (cosine),P_01559
+232,0.35,32,ImageNet embedding (cosine),P_01589
+233,0.7857142857142857,9,ImageNet embedding (cosine),P_01596
+234,0.8571428571428572,9,ImageNet embedding (cosine),P_01596
+235,0.25,18,ImageNet embedding (cosine),P_01611
+236,0.6071428571428572,16,ImageNet embedding (cosine),P_01613
+237,0.35,32,ImageNet embedding (cosine),P_01642
+238,0.125,18,ImageNet embedding (cosine),P_01644
+239,0.8333333333333333,32,ImageNet embedding (cosine),P_01644
+241,0.5833333333333333,7,ImageNet embedding (cosine),P_01694
+242,0.68,32,ImageNet embedding (cosine),P_01698
+243,0.3125,18,ImageNet embedding (cosine),P_01712
+245,0.33333333333333337,5,ImageNet embedding (cosine),P_01715
+246,0.6666666666666667,4,ImageNet embedding (cosine),P_01725
+247,0.6617647058823529,25,ImageNet embedding (cosine),P_01733
+248,0.9230769230769231,14,ImageNet embedding (cosine),P_01735
+250,0.5357142857142857,16,ImageNet embedding (cosine),P_01739
+251,0.375,18,ImageNet embedding (cosine),P_01739
+252,1.0,3,ImageNet embedding (cosine),P_01761
+253,0.8205128205128206,16,ImageNet embedding (cosine),P_01785
+254,0.6333333333333333,32,ImageNet embedding (cosine),P_01788
+255,0.7435897435897436,16,ImageNet embedding (cosine),P_01798
+256,0.25,4,ImageNet embedding (cosine),P_01802
+257,0.5347222222222222,25,ImageNet embedding (cosine),P_01816
+259,0.41666666666666663,7,ImageNet embedding (cosine),P_01826
+260,0.3055555555555556,13,ImageNet embedding (cosine),P_01829
+261,0.0,3,ImageNet embedding (cosine),P_01841
+262,1.0,4,ImageNet embedding (cosine),P_01844
+265,0.25,4,ImageNet embedding (cosine),P_01876
+266,0.42857142857142855,16,ImageNet embedding (cosine),P_01877
+267,0.35,32,ImageNet embedding (cosine),P_01888
+268,0.7435897435897436,16,ImageNet embedding (cosine),P_01889
+269,0.5625,25,ImageNet embedding (cosine),P_02033
+0,0.40625,18,hard predicted concepts,P_00018
+1,0.4583333333333333,14,hard predicted concepts,P_00026
+2,0.3,32,hard predicted concepts,P_00034
+3,0.5833333333333334,32,hard predicted concepts,P_00039
+4,0.5,3,hard predicted concepts,P_00045
+5,0.5,2,hard predicted concepts,P_00046
+6,0.3,32,hard predicted concepts,P_00051
+7,0.4618055555555556,25,hard predicted concepts,P_00058
+8,0.3,32,hard predicted concepts,P_00074
+9,0.4618055555555556,25,hard predicted concepts,P_00074
+10,0.5416666666666666,10,hard predicted concepts,P_00076
+11,0.5,6,hard predicted concepts,P_00079
+13,0.3333333333333333,16,hard predicted concepts,P_00081
+14,0.5257352941176471,25,hard predicted concepts,P_00090
+15,0.1764705882352941,18,hard predicted concepts,P_00092
+16,0.7,11,hard predicted concepts,P_00092
+17,0.7,11,hard predicted concepts,P_00092
+18,0.7,11,hard predicted concepts,P_00092
+19,0.5,14,hard predicted concepts,P_00096
+20,0.2777777777777778,13,hard predicted concepts,P_00107
+21,0.65,32,hard predicted concepts,P_00110
+23,0.7307692307692308,16,hard predicted concepts,P_00119
+26,0.5,3,hard predicted concepts,P_00166
+27,0.65,32,hard predicted concepts,P_00174
+28,0.7166666666666668,31,hard predicted concepts,P_00187
+29,0.65,32,hard predicted concepts,P_00190
+30,0.5,16,hard predicted concepts,P_00199
+31,0.40625,18,hard predicted concepts,P_00205
+34,0.3,32,hard predicted concepts,P_00235
+35,0.5952380952380952,10,hard predicted concepts,P_00236
+37,0.4642857142857143,16,hard predicted concepts,P_00247
+38,0.6166666666666667,32,hard predicted concepts,P_00248
+40,0.4618055555555556,25,hard predicted concepts,P_00283
+42,0.39814814814814814,33,hard predicted concepts,P_00303
+43,0.5257352941176471,25,hard predicted concepts,P_00304
+44,0.4618055555555556,25,hard predicted concepts,P_00317
+47,0.4642857142857143,16,hard predicted concepts,P_00330
+48,0.41666666666666663,15,hard predicted concepts,P_00332
+49,0.75,15,hard predicted concepts,P_00332
+50,0.4444444444444444,25,hard predicted concepts,P_00335
+51,0.5257352941176471,25,hard predicted concepts,P_00348
+52,0.5625,18,hard predicted concepts,P_00351
+54,0.4618055555555556,25,hard predicted concepts,P_00370
+58,0.39743589743589747,16,hard predicted concepts,P_00412
+59,0.5166666666666667,32,hard predicted concepts,P_00414
+61,0.5,24,hard predicted concepts,P_00420
+62,0.48888888888888893,24,hard predicted concepts,P_00420
+63,0.3,32,hard predicted concepts,P_00423
+64,0.40625,18,hard predicted concepts,P_00426
+65,0.625,7,hard predicted concepts,P_00427
+67,0.39743589743589747,16,hard predicted concepts,P_00431
+68,0.4642857142857143,16,hard predicted concepts,P_00431
+69,0.6666666666666667,5,hard predicted concepts,P_00435
+70,0.3,32,hard predicted concepts,P_00440
+71,0.6666666666666666,10,hard predicted concepts,P_00441
+72,0.4618055555555556,25,hard predicted concepts,P_00450
+74,0.5257352941176471,25,hard predicted concepts,P_00475
+75,0.6935483870967742,32,hard predicted concepts,P_00475
+81,0.3,32,hard predicted concepts,P_00526
+82,0.55,17,hard predicted concepts,P_00528
+83,0.55,17,hard predicted concepts,P_00528
+84,0.4583333333333333,14,hard predicted concepts,P_00528
+85,0.3,32,hard predicted concepts,P_00545
+86,0.32352941176470584,18,hard predicted concepts,P_00554
+89,0.0,4,hard predicted concepts,P_00566
+93,0.55,7,hard predicted concepts,P_00596
+94,0.4583333333333333,14,hard predicted concepts,P_00597
+95,0.3333333333333333,7,hard predicted concepts,P_00604
+97,0.4642857142857143,16,hard predicted concepts,P_00626
+99,0.6166666666666667,32,hard predicted concepts,P_00637
+100,0.5,10,hard predicted concepts,P_00644
+102,0.3,32,hard predicted concepts,P_00665
+106,0.5257352941176471,25,hard predicted concepts,P_00675
+107,0.65,32,hard predicted concepts,P_00690
+108,0.4583333333333333,14,hard predicted concepts,P_00694
+109,0.5,4,hard predicted concepts,P_00695
+110,0.5,2,hard predicted concepts,P_00698
+111,0.5,6,hard predicted concepts,P_00700
+112,0.5257352941176471,25,hard predicted concepts,P_00703
+113,0.4618055555555556,25,hard predicted concepts,P_00717
+114,0.5294117647058824,26,hard predicted concepts,P_00719
+115,0.25,5,hard predicted concepts,P_00723
+117,0.625,7,hard predicted concepts,P_00733
+118,0.7307692307692308,16,hard predicted concepts,P_00742
+120,0.8333333333333334,4,hard predicted concepts,P_00775
+122,0.5,3,hard predicted concepts,P_00816
+123,0.4642857142857143,16,hard predicted concepts,P_00826
+124,0.5333333333333333,16,hard predicted concepts,P_00851
+125,0.4583333333333333,14,hard predicted concepts,P_00859
+127,0.7307692307692308,16,hard predicted concepts,P_00869
+128,0.4618055555555556,25,hard predicted concepts,P_00881
+129,0.3,32,hard predicted concepts,P_00892
+130,0.4618055555555556,25,hard predicted concepts,P_00898
+131,0.46031746031746035,30,hard predicted concepts,P_00902
+132,0.5833333333333334,32,hard predicted concepts,P_00903
+133,0.5,3,hard predicted concepts,P_00913
+135,0.5384615384615384,14,hard predicted concepts,P_00935
+136,0.2777777777777778,13,hard predicted concepts,P_00941
+137,0.4642857142857143,16,hard predicted concepts,P_00949
+139,0.5,3,hard predicted concepts,P_00961
+141,0.4583333333333333,14,hard predicted concepts,P_00988
+142,0.4583333333333333,14,hard predicted concepts,P_00994
+143,0.6666666666666666,10,hard predicted concepts,P_00996
+145,0.59375,34,hard predicted concepts,P_01000
+146,0.5625,18,hard predicted concepts,P_01018
+148,0.5,8,hard predicted concepts,P_01039
+149,0.5,8,hard predicted concepts,P_01039
+150,0.5,8,hard predicted concepts,P_01039
+151,0.5,8,hard predicted concepts,P_01039
+152,0.5,8,hard predicted concepts,P_01039
+153,0.5,8,hard predicted concepts,P_01039
+154,0.4583333333333333,14,hard predicted concepts,P_01048
+156,0.5625,18,hard predicted concepts,P_01082
+157,0.7,13,hard predicted concepts,P_01083
+159,0.39743589743589747,16,hard predicted concepts,P_01131
+160,0.375,6,hard predicted concepts,P_01133
+162,0.3333333333333333,7,hard predicted concepts,P_01144
+163,0.4833333333333334,26,hard predicted concepts,P_01155
+164,0.2777777777777778,13,hard predicted concepts,P_01162
+165,0.4583333333333333,14,hard predicted concepts,P_01164
+166,0.6666666666666667,5,hard predicted concepts,P_01173
+167,0.5625,18,hard predicted concepts,P_01175
+168,0.39743589743589747,16,hard predicted concepts,P_01175
+169,0.4642857142857143,16,hard predicted concepts,P_01194
+170,0.5941176470588235,22,hard predicted concepts,P_01209
+171,0.5625,18,hard predicted concepts,P_01215
+174,0.5,16,hard predicted concepts,P_01226
+175,0.4583333333333333,14,hard predicted concepts,P_01233
+177,0.5,2,hard predicted concepts,P_01241
+178,0.21428571428571427,14,hard predicted concepts,P_01248
+179,0.5,5,hard predicted concepts,P_01250
+182,0.25,10,hard predicted concepts,P_01267
+183,0.4642857142857143,16,hard predicted concepts,P_01268
+184,0.5625,18,hard predicted concepts,P_01270
+185,0.75,15,hard predicted concepts,P_01270
+186,0.5,15,hard predicted concepts,P_01270
+187,0.5,3,hard predicted concepts,P_01281
+191,0.6935483870967742,32,hard predicted concepts,P_01317
+192,0.5,25,hard predicted concepts,P_01326
+193,0.4642857142857143,16,hard predicted concepts,P_01327
+195,0.5416666666666666,10,hard predicted concepts,P_01340
+196,0.6166666666666667,32,hard predicted concepts,P_01355
+197,0.625,7,hard predicted concepts,P_01362
+198,0.4583333333333333,14,hard predicted concepts,P_01363
+199,0.5257352941176471,25,hard predicted concepts,P_01367
+201,0.3333333333333333,7,hard predicted concepts,P_01383
+202,1.0,4,hard predicted concepts,P_01388
+203,0.5625,18,hard predicted concepts,P_01389
+205,0.8333333333333334,4,hard predicted concepts,P_01398
+206,0.3,32,hard predicted concepts,P_01402
+207,0.5416666666666666,10,hard predicted concepts,P_01423
+208,0.5,3,hard predicted concepts,P_01426
+209,0.3,32,hard predicted concepts,P_01430
+210,0.5625,18,hard predicted concepts,P_01431
+211,0.3,32,hard predicted concepts,P_01433
+212,0.5,7,hard predicted concepts,P_01441
+213,0.39743589743589747,16,hard predicted concepts,P_01442
+214,0.3,32,hard predicted concepts,P_01444
+215,0.7307692307692308,16,hard predicted concepts,P_01447
+216,0.5,4,hard predicted concepts,P_01454
+217,0.4642857142857143,16,hard predicted concepts,P_01475
+218,0.4583333333333333,14,hard predicted concepts,P_01486
+219,0.47058823529411764,25,hard predicted concepts,P_01495
+220,0.4642857142857143,16,hard predicted concepts,P_01499
+221,0.5333333333333333,16,hard predicted concepts,P_01504
+222,0.4618055555555556,25,hard predicted concepts,P_01506
+223,0.6666666666666666,10,hard predicted concepts,P_01508
+224,0.3,32,hard predicted concepts,P_01509
+225,0.6617647058823529,37,hard predicted concepts,P_01514
+226,0.4618055555555556,25,hard predicted concepts,P_01517
+229,0.3,32,hard predicted concepts,P_01559
+232,0.5166666666666667,32,hard predicted concepts,P_01589
+233,0.6428571428571429,9,hard predicted concepts,P_01596
+234,0.2857142857142857,9,hard predicted concepts,P_01596
+235,0.5625,18,hard predicted concepts,P_01611
+236,0.4642857142857143,16,hard predicted concepts,P_01613
+237,0.3,32,hard predicted concepts,P_01642
+238,0.40625,18,hard predicted concepts,P_01644
+239,0.3,32,hard predicted concepts,P_01644
+241,0.3333333333333333,7,hard predicted concepts,P_01694
+242,0.6485714285714287,32,hard predicted concepts,P_01698
+243,0.40625,18,hard predicted concepts,P_01712
+245,0.41666666666666663,5,hard predicted concepts,P_01715
+246,0.5,4,hard predicted concepts,P_01725
+247,0.5257352941176471,25,hard predicted concepts,P_01733
+248,0.5384615384615384,14,hard predicted concepts,P_01735
+250,0.4642857142857143,16,hard predicted concepts,P_01739
+251,0.40625,18,hard predicted concepts,P_01739
+252,0.75,3,hard predicted concepts,P_01761
+253,0.39743589743589747,16,hard predicted concepts,P_01785
+254,0.3,32,hard predicted concepts,P_01788
+255,0.7307692307692308,16,hard predicted concepts,P_01798
+256,1.0,4,hard predicted concepts,P_01802
+257,0.4618055555555556,25,hard predicted concepts,P_01816
+259,0.625,7,hard predicted concepts,P_01826
+260,0.2777777777777778,13,hard predicted concepts,P_01829
+261,0.0,3,hard predicted concepts,P_01841
+262,0.5,4,hard predicted concepts,P_01844
+265,1.0,4,hard predicted concepts,P_01876
+266,0.4642857142857143,16,hard predicted concepts,P_01877
+267,0.6166666666666667,32,hard predicted concepts,P_01888
+268,0.7307692307692308,16,hard predicted concepts,P_01889
+269,0.4618055555555556,25,hard predicted concepts,P_02033
+0,0.21875,18,soft concepts (fuzzy min/max),P_00018
+1,0.08333333333333333,14,soft concepts (fuzzy min/max),P_00026
+2,0.6333333333333333,32,soft concepts (fuzzy min/max),P_00034
+3,0.43333333333333335,32,soft concepts (fuzzy min/max),P_00039
+4,0.5,3,soft concepts (fuzzy min/max),P_00045
+5,1.0,2,soft concepts (fuzzy min/max),P_00046
+6,0.4,32,soft concepts (fuzzy min/max),P_00051
+7,0.4097222222222222,25,soft concepts (fuzzy min/max),P_00058
+8,0.3333333333333333,32,soft concepts (fuzzy min/max),P_00074
+9,0.4930555555555556,25,soft concepts (fuzzy min/max),P_00074
+10,0.7083333333333334,10,soft concepts (fuzzy min/max),P_00076
+11,0.7777777777777778,6,soft concepts (fuzzy min/max),P_00079
+13,0.5625,16,soft concepts (fuzzy min/max),P_00081
+14,0.3529411764705882,25,soft concepts (fuzzy min/max),P_00090
+15,0.47058823529411764,18,soft concepts (fuzzy min/max),P_00092
+16,0.6,11,soft concepts (fuzzy min/max),P_00092
+17,0.9,11,soft concepts (fuzzy min/max),P_00092
+18,1.0,11,soft concepts (fuzzy min/max),P_00092
+19,0.45833333333333337,14,soft concepts (fuzzy min/max),P_00096
+20,0.6388888888888888,13,soft concepts (fuzzy min/max),P_00107
+21,0.4666666666666667,32,soft concepts (fuzzy min/max),P_00110
+23,0.6923076923076923,16,soft concepts (fuzzy min/max),P_00119
+26,1.0,3,soft concepts (fuzzy min/max),P_00166
+27,0.4,32,soft concepts (fuzzy min/max),P_00174
+28,0.62,31,soft concepts (fuzzy min/max),P_00187
+29,0.23333333333333334,32,soft concepts (fuzzy min/max),P_00190
+30,0.5,16,soft concepts (fuzzy min/max),P_00199
+31,0.1875,18,soft concepts (fuzzy min/max),P_00205
+34,0.5666666666666667,32,soft concepts (fuzzy min/max),P_00235
+35,0.4285714285714286,10,soft concepts (fuzzy min/max),P_00236
+37,0.6071428571428572,16,soft concepts (fuzzy min/max),P_00247
+38,0.18333333333333335,32,soft concepts (fuzzy min/max),P_00248
+40,0.6319444444444444,25,soft concepts (fuzzy min/max),P_00283
+42,0.3827160493827161,33,soft concepts (fuzzy min/max),P_00303
+43,0.5147058823529412,25,soft concepts (fuzzy min/max),P_00304
+44,0.4166666666666667,25,soft concepts (fuzzy min/max),P_00317
+47,0.10714285714285714,16,soft concepts (fuzzy min/max),P_00330
+48,0.5,15,soft concepts (fuzzy min/max),P_00332
+49,0.6666666666666667,15,soft concepts (fuzzy min/max),P_00332
+50,0.4166666666666667,25,soft concepts (fuzzy min/max),P_00335
+51,0.4705882352941177,25,soft concepts (fuzzy min/max),P_00348
+52,0.3125,18,soft concepts (fuzzy min/max),P_00351
+54,0.4444444444444444,25,soft concepts (fuzzy min/max),P_00370
+58,0.38461538461538464,16,soft concepts (fuzzy min/max),P_00412
+59,0.5333333333333333,32,soft concepts (fuzzy min/max),P_00414
+61,0.4592592592592593,24,soft concepts (fuzzy min/max),P_00420
+62,0.437037037037037,24,soft concepts (fuzzy min/max),P_00420
+63,0.11666666666666667,32,soft concepts (fuzzy min/max),P_00423
+64,0.1875,18,soft concepts (fuzzy min/max),P_00426
+65,0.8333333333333333,7,soft concepts (fuzzy min/max),P_00427
+67,0.35897435897435903,16,soft concepts (fuzzy min/max),P_00431
+68,0.6785714285714286,16,soft concepts (fuzzy min/max),P_00431
+69,0.33333333333333337,5,soft concepts (fuzzy min/max),P_00435
+70,0.2833333333333333,32,soft concepts (fuzzy min/max),P_00440
+71,0.6666666666666666,10,soft concepts (fuzzy min/max),P_00441
+72,0.48611111111111116,25,soft concepts (fuzzy min/max),P_00450
+74,0.4926470588235294,25,soft concepts (fuzzy min/max),P_00475
+75,0.6774193548387097,32,soft concepts (fuzzy min/max),P_00475
+81,0.6166666666666667,32,soft concepts (fuzzy min/max),P_00526
+82,0.3,17,soft concepts (fuzzy min/max),P_00528
+83,0.5333333333333333,17,soft concepts (fuzzy min/max),P_00528
+84,0.5416666666666666,14,soft concepts (fuzzy min/max),P_00528
+85,0.45,32,soft concepts (fuzzy min/max),P_00545
+86,0.5882352941176471,18,soft concepts (fuzzy min/max),P_00554
+89,0.5,4,soft concepts (fuzzy min/max),P_00566
+93,0.5,7,soft concepts (fuzzy min/max),P_00596
+94,0.4583333333333333,14,soft concepts (fuzzy min/max),P_00597
+95,0.8333333333333334,7,soft concepts (fuzzy min/max),P_00604
+97,0.4642857142857143,16,soft concepts (fuzzy min/max),P_00626
+99,0.16666666666666666,32,soft concepts (fuzzy min/max),P_00637
+100,0.23809523809523808,10,soft concepts (fuzzy min/max),P_00644
+102,0.35,32,soft concepts (fuzzy min/max),P_00665
+106,0.4191176470588235,25,soft concepts (fuzzy min/max),P_00675
+107,0.26666666666666666,32,soft concepts (fuzzy min/max),P_00690
+108,0.2916666666666667,14,soft concepts (fuzzy min/max),P_00694
+109,1.0,4,soft concepts (fuzzy min/max),P_00695
+110,1.0,2,soft concepts (fuzzy min/max),P_00698
+111,0.4444444444444444,6,soft concepts (fuzzy min/max),P_00700
+112,0.47058823529411764,25,soft concepts (fuzzy min/max),P_00703
+113,0.5486111111111112,25,soft concepts (fuzzy min/max),P_00717
+114,0.5098039215686274,26,soft concepts (fuzzy min/max),P_00719
+115,0.5,5,soft concepts (fuzzy min/max),P_00723
+117,0.08333333333333333,7,soft concepts (fuzzy min/max),P_00733
+118,0.7435897435897436,16,soft concepts (fuzzy min/max),P_00742
+120,0.6666666666666667,4,soft concepts (fuzzy min/max),P_00775
+122,1.0,3,soft concepts (fuzzy min/max),P_00816
+123,0.5357142857142857,16,soft concepts (fuzzy min/max),P_00826
+124,0.4,16,soft concepts (fuzzy min/max),P_00851
+125,0.25,14,soft concepts (fuzzy min/max),P_00859
+127,0.6923076923076923,16,soft concepts (fuzzy min/max),P_00869
+128,0.4444444444444445,25,soft concepts (fuzzy min/max),P_00881
+129,0.41666666666666663,32,soft concepts (fuzzy min/max),P_00892
+130,0.5,25,soft concepts (fuzzy min/max),P_00898
+131,0.6402116402116402,30,soft concepts (fuzzy min/max),P_00902
+132,0.13333333333333333,32,soft concepts (fuzzy min/max),P_00903
+133,0.5,3,soft concepts (fuzzy min/max),P_00913
+135,0.46153846153846156,14,soft concepts (fuzzy min/max),P_00935
+136,0.8333333333333333,13,soft concepts (fuzzy min/max),P_00941
+137,0.6428571428571428,16,soft concepts (fuzzy min/max),P_00949
+139,0.0,3,soft concepts (fuzzy min/max),P_00961
+141,0.041666666666666664,14,soft concepts (fuzzy min/max),P_00988
+142,0.7083333333333333,14,soft concepts (fuzzy min/max),P_00994
+143,0.7083333333333333,10,soft concepts (fuzzy min/max),P_00996
+145,0.375,34,soft concepts (fuzzy min/max),P_01000
+146,0.59375,18,soft concepts (fuzzy min/max),P_01018
+148,0.3125,8,soft concepts (fuzzy min/max),P_01039
+149,0.8125,8,soft concepts (fuzzy min/max),P_01039
+150,0.9375,8,soft concepts (fuzzy min/max),P_01039
+151,0.9375,8,soft concepts (fuzzy min/max),P_01039
+152,0.3125,8,soft concepts (fuzzy min/max),P_01039
+153,0.6875,8,soft concepts (fuzzy min/max),P_01039
+154,0.5416666666666666,14,soft concepts (fuzzy min/max),P_01048
+156,0.4375,18,soft concepts (fuzzy min/max),P_01082
+157,0.7333333333333333,13,soft concepts (fuzzy min/max),P_01083
+159,0.6923076923076923,16,soft concepts (fuzzy min/max),P_01131
+160,0.5,6,soft concepts (fuzzy min/max),P_01133
+162,0.0,7,soft concepts (fuzzy min/max),P_01144
+163,0.20833333333333334,26,soft concepts (fuzzy min/max),P_01155
+164,0.611111111111111,13,soft concepts (fuzzy min/max),P_01162
+165,0.41666666666666663,14,soft concepts (fuzzy min/max),P_01164
+166,1.0,5,soft concepts (fuzzy min/max),P_01173
+167,0.59375,18,soft concepts (fuzzy min/max),P_01175
+168,0.46153846153846156,16,soft concepts (fuzzy min/max),P_01175
+169,0.5357142857142857,16,soft concepts (fuzzy min/max),P_01194
+170,0.5176470588235293,22,soft concepts (fuzzy min/max),P_01209
+171,0.28125,18,soft concepts (fuzzy min/max),P_01215
+174,0.7142857142857143,16,soft concepts (fuzzy min/max),P_01226
+175,0.4166666666666667,14,soft concepts (fuzzy min/max),P_01233
+177,1.0,2,soft concepts (fuzzy min/max),P_01241
+178,0.5714285714285714,14,soft concepts (fuzzy min/max),P_01248
+179,0.8333333333333334,5,soft concepts (fuzzy min/max),P_01250
+182,0.5833333333333334,10,soft concepts (fuzzy min/max),P_01267
+183,0.5,16,soft concepts (fuzzy min/max),P_01268
+184,0.375,18,soft concepts (fuzzy min/max),P_01270
+185,1.0,15,soft concepts (fuzzy min/max),P_01270
+186,0.5714285714285714,15,soft concepts (fuzzy min/max),P_01270
+187,0.0,3,soft concepts (fuzzy min/max),P_01281
+191,0.32258064516129037,32,soft concepts (fuzzy min/max),P_01317
+192,0.6666666666666667,25,soft concepts (fuzzy min/max),P_01326
+193,0.39285714285714285,16,soft concepts (fuzzy min/max),P_01327
+195,0.75,10,soft concepts (fuzzy min/max),P_01340
+196,0.3333333333333333,32,soft concepts (fuzzy min/max),P_01355
+197,0.6666666666666666,7,soft concepts (fuzzy min/max),P_01362
+198,0.16666666666666666,14,soft concepts (fuzzy min/max),P_01363
+199,0.6323529411764706,25,soft concepts (fuzzy min/max),P_01367
+201,0.3333333333333333,7,soft concepts (fuzzy min/max),P_01383
+202,0.75,4,soft concepts (fuzzy min/max),P_01388
+203,0.25,18,soft concepts (fuzzy min/max),P_01389
+205,0.6666666666666667,4,soft concepts (fuzzy min/max),P_01398
+206,0.3333333333333333,32,soft concepts (fuzzy min/max),P_01402
+207,0.5416666666666666,10,soft concepts (fuzzy min/max),P_01423
+208,0.5,3,soft concepts (fuzzy min/max),P_01426
+209,0.5166666666666666,32,soft concepts (fuzzy min/max),P_01430
+210,0.59375,18,soft concepts (fuzzy min/max),P_01431
+211,0.5166666666666666,32,soft concepts (fuzzy min/max),P_01433
+212,0.6666666666666666,7,soft concepts (fuzzy min/max),P_01441
+213,0.4102564102564103,16,soft concepts (fuzzy min/max),P_01442
+214,0.25,32,soft concepts (fuzzy min/max),P_01444
+215,0.6923076923076923,16,soft concepts (fuzzy min/max),P_01447
+216,0.75,4,soft concepts (fuzzy min/max),P_01454
+217,0.25,16,soft concepts (fuzzy min/max),P_01475
+218,0.2916666666666667,14,soft concepts (fuzzy min/max),P_01486
+219,0.5073529411764706,25,soft concepts (fuzzy min/max),P_01495
+220,0.6071428571428571,16,soft concepts (fuzzy min/max),P_01499
+221,0.1333333333333333,16,soft concepts (fuzzy min/max),P_01504
+222,0.4652777777777778,25,soft concepts (fuzzy min/max),P_01506
+223,0.6666666666666667,10,soft concepts (fuzzy min/max),P_01508
+224,0.4666666666666667,32,soft concepts (fuzzy min/max),P_01509
+225,0.48039215686274506,37,soft concepts (fuzzy min/max),P_01514
+226,0.3958333333333333,25,soft concepts (fuzzy min/max),P_01517
+229,0.016666666666666666,32,soft concepts (fuzzy min/max),P_01559
+232,0.5833333333333333,32,soft concepts (fuzzy min/max),P_01589
+233,0.35714285714285715,9,soft concepts (fuzzy min/max),P_01596
+234,0.0,9,soft concepts (fuzzy min/max),P_01596
+235,0.25,18,soft concepts (fuzzy min/max),P_01611
+236,0.6071428571428572,16,soft concepts (fuzzy min/max),P_01613
+237,0.5,32,soft concepts (fuzzy min/max),P_01642
+238,0.1875,18,soft concepts (fuzzy min/max),P_01644
+239,0.43333333333333335,32,soft concepts (fuzzy min/max),P_01644
+241,0.5,7,soft concepts (fuzzy min/max),P_01694
+242,0.6571428571428571,32,soft concepts (fuzzy min/max),P_01698
+243,0.21875,18,soft concepts (fuzzy min/max),P_01712
+245,0.0,5,soft concepts (fuzzy min/max),P_01715
+246,0.0,4,soft concepts (fuzzy min/max),P_01725
+247,0.5588235294117647,25,soft concepts (fuzzy min/max),P_01733
+248,0.5384615384615384,14,soft concepts (fuzzy min/max),P_01735
+250,0.4642857142857143,16,soft concepts (fuzzy min/max),P_01739
+251,0.125,18,soft concepts (fuzzy min/max),P_01739
+252,0.5,3,soft concepts (fuzzy min/max),P_01761
+253,0.4871794871794872,16,soft concepts (fuzzy min/max),P_01785
+254,0.5,32,soft concepts (fuzzy min/max),P_01788
+255,0.7435897435897436,16,soft concepts (fuzzy min/max),P_01798
+256,0.5,4,soft concepts (fuzzy min/max),P_01802
+257,0.5972222222222223,25,soft concepts (fuzzy min/max),P_01816
+259,0.3333333333333333,7,soft concepts (fuzzy min/max),P_01826
+260,0.3055555555555556,13,soft concepts (fuzzy min/max),P_01829
+261,0.5,3,soft concepts (fuzzy min/max),P_01841
+262,0.0,4,soft concepts (fuzzy min/max),P_01844
+265,0.5,4,soft concepts (fuzzy min/max),P_01876
+266,0.5,16,soft concepts (fuzzy min/max),P_01877
+267,0.26666666666666666,32,soft concepts (fuzzy min/max),P_01888
+268,0.717948717948718,16,soft concepts (fuzzy min/max),P_01889
+269,0.5555555555555556,25,soft concepts (fuzzy min/max),P_02033
+0,0.53125,18,log-ratio metric learning (frozen features),P_00018
+1,0.625,14,log-ratio metric learning (frozen features),P_00026
+2,0.31666666666666665,32,log-ratio metric learning (frozen features),P_00034
+3,0.5166666666666667,32,log-ratio metric learning (frozen features),P_00039
+4,0.0,3,log-ratio metric learning (frozen features),P_00045
+5,1.0,2,log-ratio metric learning (frozen features),P_00046
+6,0.5833333333333333,32,log-ratio metric learning (frozen features),P_00051
+7,0.41666666666666674,25,log-ratio metric learning (frozen features),P_00058
+8,0.5333333333333333,32,log-ratio metric learning (frozen features),P_00074
+9,0.26388888888888895,25,log-ratio metric learning (frozen features),P_00074
+10,0.7083333333333333,10,log-ratio metric learning (frozen features),P_00076
+11,0.7777777777777779,6,log-ratio metric learning (frozen features),P_00079
+13,0.6458333333333334,16,log-ratio metric learning (frozen features),P_00081
+14,0.4852941176470589,25,log-ratio metric learning (frozen features),P_00090
+15,0.2941176470588235,18,log-ratio metric learning (frozen features),P_00092
+16,0.6,11,log-ratio metric learning (frozen features),P_00092
+17,0.7,11,log-ratio metric learning (frozen features),P_00092
+18,0.5,11,log-ratio metric learning (frozen features),P_00092
+19,0.7083333333333334,14,log-ratio metric learning (frozen features),P_00096
+20,0.5,13,log-ratio metric learning (frozen features),P_00107
+21,0.5,32,log-ratio metric learning (frozen features),P_00110
+23,0.5128205128205129,16,log-ratio metric learning (frozen features),P_00119
+26,0.5,3,log-ratio metric learning (frozen features),P_00166
+27,0.55,32,log-ratio metric learning (frozen features),P_00174
+28,0.5533333333333333,31,log-ratio metric learning (frozen features),P_00187
+29,0.6333333333333333,32,log-ratio metric learning (frozen features),P_00190
+30,0.4642857142857143,16,log-ratio metric learning (frozen features),P_00199
+31,0.0625,18,log-ratio metric learning (frozen features),P_00205
+34,0.5666666666666667,32,log-ratio metric learning (frozen features),P_00235
+35,0.6190476190476191,10,log-ratio metric learning (frozen features),P_00236
+37,0.75,16,log-ratio metric learning (frozen features),P_00247
+38,0.55,32,log-ratio metric learning (frozen features),P_00248
+40,0.4375,25,log-ratio metric learning (frozen features),P_00283
+42,0.5493827160493827,33,log-ratio metric learning (frozen features),P_00303
+43,0.7205882352941176,25,log-ratio metric learning (frozen features),P_00304
+44,0.3402777777777778,25,log-ratio metric learning (frozen features),P_00317
+47,0.4642857142857143,16,log-ratio metric learning (frozen features),P_00330
+48,0.38888888888888895,15,log-ratio metric learning (frozen features),P_00332
+49,0.5,15,log-ratio metric learning (frozen features),P_00332
+50,0.2569444444444444,25,log-ratio metric learning (frozen features),P_00335
+51,0.5588235294117647,25,log-ratio metric learning (frozen features),P_00348
+52,0.40625,18,log-ratio metric learning (frozen features),P_00351
+54,0.38888888888888895,25,log-ratio metric learning (frozen features),P_00370
+58,0.43589743589743596,16,log-ratio metric learning (frozen features),P_00412
+59,0.6166666666666667,32,log-ratio metric learning (frozen features),P_00414
+61,0.3703703703703704,24,log-ratio metric learning (frozen features),P_00420
+62,0.4,24,log-ratio metric learning (frozen features),P_00420
+63,0.6333333333333333,32,log-ratio metric learning (frozen features),P_00423
+64,0.40625,18,log-ratio metric learning (frozen features),P_00426
+65,0.5,7,log-ratio metric learning (frozen features),P_00427
+67,0.35897435897435903,16,log-ratio metric learning (frozen features),P_00431
+68,0.5714285714285714,16,log-ratio metric learning (frozen features),P_00431
+69,0.5,5,log-ratio metric learning (frozen features),P_00435
+70,0.5,32,log-ratio metric learning (frozen features),P_00440
+71,0.4583333333333333,10,log-ratio metric learning (frozen features),P_00441
+72,0.375,25,log-ratio metric learning (frozen features),P_00450
+74,0.6397058823529411,25,log-ratio metric learning (frozen features),P_00475
+75,0.29032258064516125,32,log-ratio metric learning (frozen features),P_00475
+81,0.5833333333333333,32,log-ratio metric learning (frozen features),P_00526
+82,0.39999999999999997,17,log-ratio metric learning (frozen features),P_00528
+83,0.4333333333333333,17,log-ratio metric learning (frozen features),P_00528
+84,0.3333333333333333,14,log-ratio metric learning (frozen features),P_00528
+85,0.3833333333333333,32,log-ratio metric learning (frozen features),P_00545
+86,0.8235294117647058,18,log-ratio metric learning (frozen features),P_00554
+89,0.0,4,log-ratio metric learning (frozen features),P_00566
+93,0.7,7,log-ratio metric learning (frozen features),P_00596
+94,0.375,14,log-ratio metric learning (frozen features),P_00597
+95,0.8333333333333333,7,log-ratio metric learning (frozen features),P_00604
+97,0.5714285714285714,16,log-ratio metric learning (frozen features),P_00626
+99,0.39999999999999997,32,log-ratio metric learning (frozen features),P_00637
+100,0.3333333333333333,10,log-ratio metric learning (frozen features),P_00644
+102,0.5499999999999999,32,log-ratio metric learning (frozen features),P_00665
+106,0.5661764705882353,25,log-ratio metric learning (frozen features),P_00675
+107,0.4666666666666667,32,log-ratio metric learning (frozen features),P_00690
+108,0.29166666666666663,14,log-ratio metric learning (frozen features),P_00694
+109,0.25,4,log-ratio metric learning (frozen features),P_00695
+110,1.0,2,log-ratio metric learning (frozen features),P_00698
+111,1.0,6,log-ratio metric learning (frozen features),P_00700
+112,0.5220588235294118,25,log-ratio metric learning (frozen features),P_00703
+113,0.3541666666666667,25,log-ratio metric learning (frozen features),P_00717
+114,0.4248366013071896,26,log-ratio metric learning (frozen features),P_00719
+115,0.0,5,log-ratio metric learning (frozen features),P_00723
+117,0.41666666666666663,7,log-ratio metric learning (frozen features),P_00733
+118,0.4871794871794872,16,log-ratio metric learning (frozen features),P_00742
+120,1.0,4,log-ratio metric learning (frozen features),P_00775
+122,1.0,3,log-ratio metric learning (frozen features),P_00816
+123,0.25,16,log-ratio metric learning (frozen features),P_00826
+124,0.2666666666666667,16,log-ratio metric learning (frozen features),P_00851
+125,0.2916666666666667,14,log-ratio metric learning (frozen features),P_00859
+127,0.3846153846153847,16,log-ratio metric learning (frozen features),P_00869
+128,0.36111111111111116,25,log-ratio metric learning (frozen features),P_00881
+129,0.6166666666666667,32,log-ratio metric learning (frozen features),P_00892
+130,0.3402777777777778,25,log-ratio metric learning (frozen features),P_00898
+131,0.3915343915343915,30,log-ratio metric learning (frozen features),P_00902
+132,0.39999999999999997,32,log-ratio metric learning (frozen features),P_00903
+133,0.0,3,log-ratio metric learning (frozen features),P_00913
+135,0.3076923076923077,14,log-ratio metric learning (frozen features),P_00935
+136,0.638888888888889,13,log-ratio metric learning (frozen features),P_00941
+137,0.3214285714285714,16,log-ratio metric learning (frozen features),P_00949
+139,0.0,3,log-ratio metric learning (frozen features),P_00961
+141,0.5416666666666666,14,log-ratio metric learning (frozen features),P_00988
+142,0.5416666666666666,14,log-ratio metric learning (frozen features),P_00994
+143,0.5833333333333334,10,log-ratio metric learning (frozen features),P_00996
+145,0.5625,34,log-ratio metric learning (frozen features),P_01000
+146,0.46875,18,log-ratio metric learning (frozen features),P_01018
+148,0.625,8,log-ratio metric learning (frozen features),P_01039
+149,0.625,8,log-ratio metric learning (frozen features),P_01039
+150,0.5625,8,log-ratio metric learning (frozen features),P_01039
+151,0.5625,8,log-ratio metric learning (frozen features),P_01039
+152,0.625,8,log-ratio metric learning (frozen features),P_01039
+153,0.625,8,log-ratio metric learning (frozen features),P_01039
+154,0.375,14,log-ratio metric learning (frozen features),P_01048
+156,0.4375,18,log-ratio metric learning (frozen features),P_01082
+157,0.1,13,log-ratio metric learning (frozen features),P_01083
+159,0.35897435897435903,16,log-ratio metric learning (frozen features),P_01131
+160,0.375,6,log-ratio metric learning (frozen features),P_01133
+162,0.0,7,log-ratio metric learning (frozen features),P_01144
+163,0.44166666666666665,26,log-ratio metric learning (frozen features),P_01155
+164,0.6111111111111112,13,log-ratio metric learning (frozen features),P_01162
+165,0.7083333333333334,14,log-ratio metric learning (frozen features),P_01164
+166,0.8333333333333334,5,log-ratio metric learning (frozen features),P_01173
+167,0.4375,18,log-ratio metric learning (frozen features),P_01175
+168,0.4102564102564103,16,log-ratio metric learning (frozen features),P_01175
+169,0.5357142857142857,16,log-ratio metric learning (frozen features),P_01194
+170,0.6235294117647059,22,log-ratio metric learning (frozen features),P_01209
+171,0.34375,18,log-ratio metric learning (frozen features),P_01215
+174,0.7857142857142857,16,log-ratio metric learning (frozen features),P_01226
+175,0.20833333333333331,14,log-ratio metric learning (frozen features),P_01233
+177,1.0,2,log-ratio metric learning (frozen features),P_01241
+178,0.2653061224489796,14,log-ratio metric learning (frozen features),P_01248
+179,0.5,5,log-ratio metric learning (frozen features),P_01250
+182,0.5416666666666667,10,log-ratio metric learning (frozen features),P_01267
+183,0.5357142857142857,16,log-ratio metric learning (frozen features),P_01268
+184,0.4375,18,log-ratio metric learning (frozen features),P_01270
+185,1.0,15,log-ratio metric learning (frozen features),P_01270
+186,1.0,15,log-ratio metric learning (frozen features),P_01270
+187,0.0,3,log-ratio metric learning (frozen features),P_01281
+191,0.4193548387096774,32,log-ratio metric learning (frozen features),P_01317
+192,0.3125,25,log-ratio metric learning (frozen features),P_01326
+193,0.4642857142857143,16,log-ratio metric learning (frozen features),P_01327
+195,0.5833333333333334,10,log-ratio metric learning (frozen features),P_01340
+196,0.35,32,log-ratio metric learning (frozen features),P_01355
+197,0.3333333333333333,7,log-ratio metric learning (frozen features),P_01362
+198,0.5833333333333334,14,log-ratio metric learning (frozen features),P_01363
+199,0.5661764705882353,25,log-ratio metric learning (frozen features),P_01367
+201,0.5,7,log-ratio metric learning (frozen features),P_01383
+202,1.0,4,log-ratio metric learning (frozen features),P_01388
+203,0.375,18,log-ratio metric learning (frozen features),P_01389
+205,0.6666666666666667,4,log-ratio metric learning (frozen features),P_01398
+206,0.39999999999999997,32,log-ratio metric learning (frozen features),P_01402
+207,0.5,10,log-ratio metric learning (frozen features),P_01423
+208,0.0,3,log-ratio metric learning (frozen features),P_01426
+209,0.48333333333333334,32,log-ratio metric learning (frozen features),P_01430
+210,0.4375,18,log-ratio metric learning (frozen features),P_01431
+211,0.2833333333333333,32,log-ratio metric learning (frozen features),P_01433
+212,0.8333333333333333,7,log-ratio metric learning (frozen features),P_01441
+213,0.4358974358974359,16,log-ratio metric learning (frozen features),P_01442
+214,0.5333333333333333,32,log-ratio metric learning (frozen features),P_01444
+215,0.4358974358974359,16,log-ratio metric learning (frozen features),P_01447
+216,0.0,4,log-ratio metric learning (frozen features),P_01454
+217,0.4642857142857143,16,log-ratio metric learning (frozen features),P_01475
+218,0.5833333333333334,14,log-ratio metric learning (frozen features),P_01486
+219,0.6323529411764706,25,log-ratio metric learning (frozen features),P_01495
+220,0.21428571428571427,16,log-ratio metric learning (frozen features),P_01499
+221,0.6666666666666667,16,log-ratio metric learning (frozen features),P_01504
+222,0.20833333333333337,25,log-ratio metric learning (frozen features),P_01506
+223,0.5,10,log-ratio metric learning (frozen features),P_01508
+224,0.55,32,log-ratio metric learning (frozen features),P_01509
+225,0.5,37,log-ratio metric learning (frozen features),P_01514
+226,0.375,25,log-ratio metric learning (frozen features),P_01517
+229,0.48333333333333334,32,log-ratio metric learning (frozen features),P_01559
+232,0.31666666666666665,32,log-ratio metric learning (frozen features),P_01589
+233,0.5,9,log-ratio metric learning (frozen features),P_01596
+234,0.2857142857142857,9,log-ratio metric learning (frozen features),P_01596
+235,0.34375,18,log-ratio metric learning (frozen features),P_01611
+236,0.6785714285714286,16,log-ratio metric learning (frozen features),P_01613
+237,0.6,32,log-ratio metric learning (frozen features),P_01642
+238,0.40625,18,log-ratio metric learning (frozen features),P_01644
+239,0.5666666666666667,32,log-ratio metric learning (frozen features),P_01644
+241,0.75,7,log-ratio metric learning (frozen features),P_01694
+242,0.36571428571428566,32,log-ratio metric learning (frozen features),P_01698
+243,0.375,18,log-ratio metric learning (frozen features),P_01712
+245,0.6666666666666667,5,log-ratio metric learning (frozen features),P_01715
+246,0.0,4,log-ratio metric learning (frozen features),P_01725
+247,0.5955882352941176,25,log-ratio metric learning (frozen features),P_01733
+248,1.0,14,log-ratio metric learning (frozen features),P_01735
+250,0.4642857142857143,16,log-ratio metric learning (frozen features),P_01739
+251,0.25,18,log-ratio metric learning (frozen features),P_01739
+252,0.5,3,log-ratio metric learning (frozen features),P_01761
+253,0.3076923076923077,16,log-ratio metric learning (frozen features),P_01785
+254,0.3333333333333333,32,log-ratio metric learning (frozen features),P_01788
+255,0.4102564102564103,16,log-ratio metric learning (frozen features),P_01798
+256,1.0,4,log-ratio metric learning (frozen features),P_01802
+257,0.3680555555555556,25,log-ratio metric learning (frozen features),P_01816
+259,0.25,7,log-ratio metric learning (frozen features),P_01826
+260,0.5277777777777778,13,log-ratio metric learning (frozen features),P_01829
+261,0.0,3,log-ratio metric learning (frozen features),P_01841
+262,0.0,4,log-ratio metric learning (frozen features),P_01844
+265,1.0,4,log-ratio metric learning (frozen features),P_01876
+266,0.39285714285714285,16,log-ratio metric learning (frozen features),P_01877
+267,0.5166666666666666,32,log-ratio metric learning (frozen features),P_01888
+268,0.358974358974359,16,log-ratio metric learning (frozen features),P_01889
+269,0.45833333333333337,25,log-ratio metric learning (frozen features),P_02033

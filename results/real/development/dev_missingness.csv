@@ -1,0 +1,3 @@
+task,partition,views_in_csv,views_used,views_missing,lesions_in_csv,lesions_used,lesions_missing,missing_view_share
+mass,train,1318,1318,0,782,782,0,0.0
+calc,train,1546,1546,0,856,856,0,0.0

@@ -1,0 +1,6 @@
+{
+ "median_concept_auroc": 0.604913413558791,
+ "stop_rule_fired": false,
+ "applies": "protocol pilot stop rule",
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot"
+}

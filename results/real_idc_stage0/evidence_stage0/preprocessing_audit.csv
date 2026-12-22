@@ -1,0 +1,5 @@
+view_id,task,pathology,audit_photometric,audit_bits_stored,audit_rows,audit_cols,audit_aspect_h_over_w,audit_raw_min,audit_raw_max,audit_n_unique,audit_frac_at_max,audit_frac_zero,audit_window_p0_5,audit_window_p99_5,audit_frac_clipped_low,audit_frac_clipped_high,audit_downscale_factor,audit_pad_fraction_224,audit_bright_spots_native,audit_bright_spots_224,audit_bright_spot_retention,audit_has_voi_window,audit_inverted_monochrome1,audit_modality_lut_applied
+P_00779|LEFT|1|mass|CC,mass,MALIGNANT,MONOCHROME2,16,543,469,1.158,41388.0,65535.0,874,0.0,0.0,43717.0,64122.0,0.00485,0.00492,2.424,0.1384,97,98,1.01,False,False,False
+P_00779|LEFT|1|mass|MLO,mass,MALIGNANT,MONOCHROME2,16,589,468,1.259,39722.0,65535.0,907,0.0,0.0,42537.0,63846.0,0.00484,0.00474,2.629,0.2054,85,110,1.294,False,False,False
+P_00360|RIGHT|1|calc|CC,calc,BENIGN,MONOCHROME2,16,745,905,0.823,27179.0,65535.0,1293,0.0,0.0,30868.0,57727.0,0.00489,0.00494,4.04,0.1786,379,130,0.343,False,False,False
+P_00360|RIGHT|1|calc|MLO,calc,BENIGN,MONOCHROME2,16,569,1017,0.559,0.0,65535.0,2381,0.0,0.01788,0.0,62200.0,0.0,0.00488,4.54,0.442,623,105,0.169,False,False,False

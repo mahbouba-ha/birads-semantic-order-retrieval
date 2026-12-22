@@ -1,0 +1,106 @@
+{
+ "macros": {
+  "CohortMassTrainLesions": {
+   "value": "782",
+   "source": "descriptor_reanalysis/results/T1b_lesions.csv"
+  },
+  "TiesMassGallery": {
+   "value": "782",
+   "source": "descriptor_reanalysis/results/K1_ties.csv"
+  },
+  "TiesMassDistinct": {
+   "value": "112",
+   "source": "descriptor_reanalysis/results/K1_ties.csv"
+  },
+  "TiesMassMedian": {
+   "value": "24",
+   "source": "descriptor_reanalysis/results/K1_ties.csv"
+  },
+  "TiesCalcGallery": {
+   "value": "856",
+   "source": "descriptor_reanalysis/results/K1_ties.csv"
+  },
+  "TiesCalcDistinct": {
+   "value": "90",
+   "source": "descriptor_reanalysis/results/K1_ties.csv"
+  },
+  "TiesCalcMedian": {
+   "value": "53",
+   "source": "descriptor_reanalysis/results/K1_ties.csv"
+  },
+  "EligMass": {
+   "value": "181",
+   "source": "results/protocol_descriptor_only/eligible_queries.csv"
+  },
+  "EligCalc": {
+   "value": "157",
+   "source": "results/protocol_descriptor_only/eligible_queries.csv"
+  },
+  "EligPooled": {
+   "value": "338",
+   "source": "results/protocol_descriptor_only/eligible_queries.csv"
+  },
+  "TestQueriesPooled": {
+   "value": "412",
+   "source": "results/protocol_descriptor_only/eligible_queries.csv"
+  },
+  "TopBlockMass": {
+   "value": "41",
+   "source": "results/protocol_descriptor_only/eligible_queries.csv"
+  },
+  "TopBlockCalc": {
+   "value": "55",
+   "source": "results/protocol_descriptor_only/eligible_queries.csv"
+  },
+  "KtwoMassClassifierMAP": {
+   "value": "0.816",
+   "source": "descriptor_reanalysis/results/K2_retrieval.csv"
+  },
+  "KtwoMassJaccardMAP": {
+   "value": "0.635",
+   "source": "descriptor_reanalysis/results/K2_retrieval.csv"
+  },
+  "MissCalcDistTrain": {
+   "value": "205",
+   "source": "CBIS-DDSM:calc_case_description_train_set.csv"
+  },
+  "MissCalcDistTest": {
+   "value": "34",
+   "source": "CBIS-DDSM:calc_case_description_test_set.csv"
+  },
+  "MissCalcDistMalignant": {
+   "value": "none",
+   "source": "CBIS-DDSM:"
+  },
+  "ViewsTotal": {
+   "value": "3{,}568",
+   "source": "results/idc_mapping/idc_row_map.csv"
+  },
+  "CropMaskDiffStudy": {
+   "value": "104",
+   "source": "results/idc_mapping/idc_row_map.csv"
+  },
+  "RoleUnreadable": {
+   "value": "3{,}464",
+   "source": "results/idc_mapping/idc_row_map.csv"
+  },
+  "IdcCropMaskGB": {
+   "value": "60.9",
+   "source": "results/idc_mapping/idc_mapping_report.json"
+  },
+  "IdcFullGB": {
+   "value": "102.6",
+   "source": "results/idc_mapping/idc_mapping_report.json"
+  },
+  "ProtocolVersion": {
+   "value": "1.1.2",
+   "source": "config/frozen_protocol.yaml"
+  }
+ },
+ "pending_marks": 3,
+ "abstract_words_approx": 216,
+ "undefined_refs": [],
+ "inputs_sha256": "4f5ac8e2a9e1680135a0b1600b3e58cbb0d9767d93adadcf38c4e96ca4e2be42",
+ "inputs_n": 83,
+ "pdf": "/home/claude/results/cbis_retrieval_pipeline/manuscript/submission/main.pdf"
+}

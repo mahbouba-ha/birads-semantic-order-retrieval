@@ -1,0 +1,15 @@
+task,pattern,train_mal,train_n,test_mal,test_n
+mass,Spiculated,295,318,65,89
+mass,Irregular,334,404,91,122
+mass,Irregular + spiculated,214,228,54,67
+mass,Ill-defined,235,358,60,114
+mass,Circumscribed,46,352,16,103
+mass,Oval,91,331,13,92
+mass,Obscured,51,243,10,65
+calc,Fine linear branching,87,111,26,28
+calc,Linear distribution,85,120,20,28
+calc,Pleomorphic,398,735,84,173
+calc,Clustered,336,770,86,199
+calc,Pleomorphic + clustered,244,530,63,148
+calc,Lucent center,0,219,0,21
+calc,Vascular,0,98,0,8

@@ -1,0 +1,168 @@
+# Frozen experimental protocol: semantic-order-preserving concept retrieval on CBIS-DDSM
+# Frozen: 2026-12-13. Any change after this date must be logged in CHANGELOG.md with a reason,
+# and no change may be made after test-partition image results are computed.
+protocol_version: "1.1.2"   # 1.1.2 (A5, calibration maps) after the real mass pilot, before development and any test image; see CHANGELOG.md; 1.0.1, 1.0.2 and 1.1.0 were fixed before any real image was loaded; 1.1.1 (A4, input resolution) after 24 real engineering views, before any 448/672 audit value or any label-bearing analysis
+frozen_on: "2026-12-13"
+amended_on: "2026-12-14"    # amendments A1-A3 (section 'amendment_1_1_0') before any real image; A4 (section 'amendment_1_1_1') on the investigator's instruction of 14 Dec 2026
+
+data:
+  descriptor_csvs: [mass_case_description_train_set.csv, mass_case_description_test_set.csv,
+                    calc_case_description_train_set.csv, calc_case_description_test_set.csv]
+  tcia_collection: CBIS-DDSM
+  image_subsets: ["Mass-Training", "Mass-Test", "Calc-Training", "Calc-Test"]   # ROI and cropped images only
+  image_source: "NCI Imaging Data Commons (data release v25), streamed object by object into memory (no DICOM stored); a TCIA download is equivalent: the SeriesInstanceUIDs are identical (3,568 of 3,568 CSV rows)"
+  full_mammograms: false            # only for the fixed-context sensitivity analysis, not the primary analysis
+  lesion_key: [patient_id, side, abnormality_id]   # laterality-aware (P1); 'side' = left_or_right_breast
+  patient_unit: patient_id          # CSV patient id (P_xxxxx), never the DICOM PatientID
+  synonyms: {LUCENT_CENTERED: LUCENT_CENTER}
+  compound_split: "-"               # e.g. IRREGULAR-ARCHITECTURAL_DISTORTION -> two items
+  fields: {mass: [mass_shape, mass_margins], calc: [calc_type, calc_distribution]}
+  flagged_breasts_possible_id_mismatch: "kept; removed in sensitivity analysis S2"
+
+images:
+  crop_vs_mask_identification: "pixel content first (binary mask = at most 2 distinct values, one of them 0), DICOM metadata second, file name never decisive"
+  intensity: "per-image percentile window [0.5, 99.5], scaled to [0, 1]"
+  geometry: "pad to square with zeros (aspect ratio kept), then resize to 224 x 224, bilinear; per task, 448 x 448 if amendment A4's label-free rule selects it"
+  channels: "grey replicated to 3, ImageNet mean/std normalisation"
+  test_time_augmentation: false
+
+encoder:
+  primary: {name: resnet18, weights: torchvision IMAGENET1K_V1, frozen: true, pooling: global_average}
+  # amendment 1.1.0: roles of the frozen encoders (embeddings from scripts/11_extract_features.py / 12_add_encoder.py)
+  roles:
+    resnet18: "primary controlled backbone of the concept model; also an eligible visual baseline"
+    resnet50: "mandatory conventional visual baseline (torchvision IMAGENET1K_V2, 2048-d)"
+    dinov2_vits14: "mandatory self-supervised visual baseline (facebook/dinov2-small, CLS, 384-d)"
+    mammoclip_b5: "domain-specific visual baseline, eligible only if extracted for every view and its checkpoint passed the strict loader"
+  ablations: [{name: resnet18, frozen_except: layer4}, {name: mammo_clip_image_encoder, condition: "licence permits research reuse"}]
+  excluded: ["BiomedCLIP (literature-image exposure cannot be ruled out)"]
+
+concept_model:
+  heads: "one L2-regularised logistic regression per concept on standardised embeddings"
+  loss_mask: "a view contributes to concept c only if the field of c was recorded for that view"
+  class_weight: "balanced, positive weight capped at 10"
+  C_grid: [0.01, 0.1, 1.0]
+  min_positive_lesions_for_reporting: 20
+  pathology_head: false
+  view_consistency_term: false      # ablation only
+
+fusion:
+  primary: "mean of view logits, then per-concept Platt scaling fitted separately for 1-view and 2-view lesions on out-of-fold predictions"
+  ablations: [noisy_or, max, attention_then_platt, view_count_covariate]
+  target: "radiologist lesion-level union label"
+
+retrieval:
+  gallery: "all lesions of the same lesion type from OTHER patients (same patient always excluded)"
+  primary_key: "observed-field Jaccard: mean field-wise Jaccard over fields recorded in both lesions; 0 if none shared"
+  primary_key_sensitivity: [union_of_items]
+  forbidden_primary_key: [not_recorded_as_item]     # encodes the BWC annotation artefact (P4)
+  secondary_key_main: "fuzzy min/max Jaccard on calibrated lesion concepts q"
+  final_tie_break: "SHA-256 of 'seed|lesion_id', seed = 20261213"
+  modes:
+    tie_resolving: "sort by (J desc, S desc, hash asc)  -- primary"
+    unrestricted_fusion: "sort by alpha*J + (1-alpha)*S01, S01 = S min-max scaled over the query's gallery; alpha = 0.5 (primary competitor); 0.25 and 0.75 reported"
+    unrestricted_secondary_only: "sort by S alone"
+    band_exploratory: "sort by (floor(J/w) desc, S desc); w = 0.25; strict mode when the query has all fields recorded and two agreeing views, banded otherwise"
+  top_k: [5, 10]
+  metrics_tie_handling: "tie-averaged over remaining exact ties (McSherry & Najork 2008)"
+  arm_A_logratio: "log-ratio loss (Kim et al. 2019) on frozen lesion embeddings (mean of view embeddings, standardised); MLP 512-256-64, ReLU; target distance 1 - J + 0.05 with J from training-fold lesions only; random pairs, other patients only; Adam lr 1e-3, weight decay 1e-4; 60 epochs; patient-grouped 5-fold out-of-fold projections; similarity = negative Euclidean distance; for cross-fitted concordance, trained on one field's Jaccard only"
+  secondary_keys_compared: [random, reader_subtlety_density, pathology_classifier, radiomics, imagenet_embedding,
+                            mammo_clip_embedding, hard_concepts, logratio_metric_learning, soft_concepts]
+
+endpoints:
+  # The five method-paper gates (intersection-union; each one-sided at alpha 0.05; patient bootstrap B = 2000)
+  G_HF_concept_fidelity:
+    metric: "median out-of-fold per-concept AUROC vs radiologist labels, concepts with >= 20 positive lesions"
+    threshold: 0.70
+    reject_if: "point estimate < 0.70, or any concept used in a reported explanation has AUROC < 0.60"
+    justification: "below this the concept space is mostly noise relative to radiologist labels; published inter-reader kappa for descriptors is about 0.3-0.5, so 0.70 is attainable but non-trivial"
+  G_H1_tie_resolution:
+    metric: "within-tie AUC, tie-resolving mode, eligible queries only (tie group holds both pathologies)"
+    population: "pooled over mass and calcification test queries (338 eligible), each query weighted equally; patient-cluster bootstrap with task-prefixed patient ids"
+    per_task: "mass and calcification estimates reported with intervals as secondary results; they are not gates"
+    threshold: 0.55
+    reject_if: "lower 95% bound <= 0.50 or point estimate < 0.55"
+    justification: "descriptor-only methods are exactly 0.50; 0.55 is the smallest ordering effect worth a method claim"
+    power_note: "semi-synthetic power (results/protocol_descriptor_only/h1_power_*.csv): pooled pass rate 0.625 at true AUC about 0.554 and 1.00 at about 0.579; per task 0.975 (mass) and 0.875 (calc) at about 0.57-0.59. H1 can detect only effects of about 0.57 or more with high probability; a negative H1 does not exclude a smaller true effect"
+  G_HL_leakage:
+    metric: "directional inconsistency (DIS) of within-profile pathology weights on logit q, evaluated only if CTL is detected"
+    threshold: 0.25
+    reject_if: "upper 95% bound > 0.35"
+    justification: "semi-synthetic validation: severity-aligned signal 0.00, generic leak about 0.6, null about 0.45"
+  G_HI_incremental_utility:
+    metric: "within-tie AUC difference, ResNet-18 soft concepts minus the strongest eligible visual-embedding secondary key, same primary key, same eligible queries as H1 (pooled over mass and calcification)"
+    eligible_visual_baselines: [resnet18, resnet50, dinov2_vits14, mammoclip_b5]   # amendment 1.1.0; mammoclip_b5 only under encoder.roles' condition
+    baseline_similarity: "cosine similarity of lesion embeddings (mean of the lesion's view embeddings), tie-resolving mode"
+    baseline_selection: "the eligible baseline with the highest pooled within-tie AUC in development (patient-grouped 5-fold CV on the official training partition, mass and calcification pooled, each eligible query weighted equally); ties broken in the order listed; written to development_selection.json and hashed before any test-partition embedding is read. Test results never enter the selection"
+    reported_comparisons: "(1) gate: ResNet-18 soft concepts minus the selected baseline; (2) same-backbone: soft concepts(X) minus embedding(X) for every encoder X, with concept heads refitted on X; (3) ResNet-18 soft concepts minus every eligible baseline. (2) and (3) are descriptive and carry no gate; (2) separates representation-level gains from backbone capacity"
+    margin: -0.02
+    reject_if: "lower 95% bound < -0.02 (superiority claimed only if lower bound > 0)"
+    justification: "the method must not lose more than 0.02 AUC to an uninterpretable embedding"
+  G_H3_not_classification:
+    metric: "cross-fitted top-10 Jaccard on the held-out descriptor field, soft concepts minus pathology-classifier secondary key"
+    threshold: 0.05
+    reject_if: "lower 95% bound <= 0"
+    justification: "retrieval must carry morphology a pathology ranker does not"
+  secondary: [HC_calibration, HO_order_preservation, HMV_missing_view, HMA_missingness, H2_cross_view, H7_reader, H8_external]
+  multiplicity_secondary: holm
+
+statistics:
+  bootstrap: {unit: patient, B: 2000, interval: percentile}
+  seeds: [11, 22, 33, 44, 55]
+  development: "patient-grouped 5-fold CV on the official training partition; inner grouped 5-fold CV for C and calibration"
+  final_evaluation: "official test lesions as queries against the training gallery, once, frozen configuration"
+  test_partition_status: "existing held-out partition (the official CBIS-DDSM test split). Its descriptors were analysed during protocol design (descriptor-only checks, eligible-query counts, semi-synthetic power); its images had not been loaded when the confirmatory code was locked. It is a held-out evaluation partition, not a previously untouched confirmatory dataset"
+  ece: {bins: 10, binning: equal_mass}
+
+strata:
+  bwc: "report all lesions, BWC only, non-BWC; calcification results always also reported non-BWC"
+  view_count: [1, 2]
+  sensitivity: {S1: "BWC removed", S2: "16 flagged breasts removed", S3: "union-of-items primary key",
+                S4: "single-view lesions only", S5: "gallery reweighted to 20% and 60% malignant",
+                S6: "digitiser strata if recoverable"}
+
+pilot:
+  purpose: "software and signal check on training data only; no gate is evaluated on the pilot"
+  partition: "mass training only"
+  n_patients: 240
+  n_views: 452          # the scientific pilot cohort; stage 3 of the extraction streams 462 views = these 452 + 10 calcification-training views (stage-1 engineering integrity samples) that are never part of the pilot
+  selection: "seeded random sample of patients (seed 20261213), stratified by whether the patient has any malignant mass lesion"
+  cv: "patient-grouped 5-fold inside the pilot"
+  stop_rule: "if median concept AUROC < 0.60 in the pilot, stop and run the failure-mechanism analysis before any full-scale run"
+
+# ------------------------------------------------------------------------------------------------------------
+# Amendment 1.1.0 (2026-12-14), made before any real image of either partition was loaded. Thresholds, margins,
+# patient exclusions, missingness rules and statistical procedures above are unchanged.
+amendment_1_1_0:
+  A1_HI_baselines: "HI compares against the strongest eligible visual baseline (ResNet-18, ResNet-50, DINOv2 ViT-S/14; Mammo-CLIP B5 if eligible), selected on development data only; margin -0.02 unchanged; same-backbone comparisons reported (see G_HI_incremental_utility)"
+  A2_test_partition_wording: "the test split is described as an existing held-out partition whose descriptors were analysed during design (statistics.test_partition_status)"
+  A3_pilot_cohort: "the scientific pilot is the 452 mass-training views; the 10 calcification views of extraction stage 1 are engineering integrity samples, excluded from the pilot by construction and by assertion"
+  operational_definitions:   # how the confirmatory code reads rules that were not fully specified; to be confirmed by the investigator before unblinding
+    D1_decision_rule: "each gate and secondary hypothesis is decided by its reject_if column; target values that are not part of reject_if are reported as 'target met' or 'target not met'"
+    D2_one_sided_bounds: "one-sided alpha 0.05: a 'lower (upper) 95% bound' is the 5th (95th) percentile of the patient bootstrap (B = 2000); two-sided 95% percentile intervals are also reported"
+    D3_HF: "computed in development (out-of-fold on the training partition), over the reportable concepts of both tasks together; per-task medians and test-partition AUROC reported as secondary; concepts with AUROC < 0.60 are excluded from every reported explanation and listed"
+    D4_HL: "CTL and DIS per task (the concept spaces differ), on test lesions with both descriptor fields recorded; HL rejects if, in any task where CTL is detected (one-sided lower bound > 0), the DIS upper bound exceeds 0.35; not applicable where CTL is not detected"
+    D5_H3: "pooled over mass and calcification test queries like H1, mean of the two field directions per query"
+    D6_secondary_family: "Holm over HC, HO, HMV, HMA, H2, H7, H8 (m = 7); bootstrap one-sided p-values; HO is a deterministic correctness check (p = 0 if no reversal, else 1); H7 and H8 are not run here and enter with p = 1; HMA's two parts are combined by intersection-union (p = max)"
+    D7_seeds: "concept heads, calibration, embeddings and descriptor keys are deterministic; the five seeds apply to stochastic components (Arm A log-ratio metric learning): per-query metrics averaged over seeds, between-seed SD reported"
+    D8_H1_power: "power is computed before unblinding with the section-6 semi-synthetic procedure on the actual test queries and training gallery, at the protocol's rule (lower bound > 0.50 and point >= 0.55). Under that rule power at a true AUC of exactly 0.55 cannot exceed about 0.5, so H1 will be treated as estimation unless the investigator amends the power criterion before unblinding"
+    D9_gallery_representations: "in the confirmatory evaluation, training (gallery) lesions keep their development out-of-fold calibrated concepts and pathology scores; test queries use heads refitted on all training views and the Platt maps fitted on the development out-of-fold logits; embeddings are frozen; Arm A projects gallery and queries with one model per seed"
+    D10_missing_images: "a lesion none of whose views has a usable image is left out of queries and gallery and counted; a two-view lesion with one usable view counts as one-view; development and evaluation refuse to run if more than 1% of a partition's views lack a usable image"
+
+amendment_1_1_1:
+  A4_input_resolution:
+    instructed_by: "investigator, 14 Dec 2026 (JDSA execution sprint): investigate 224 and 448 pixels, 672 only if both preserve spatial detail inadequately; training images only"
+    known_before_fixing: "the 224-pixel audit of the 24 real engineering views of stages 0-1 (stage 0: calcification bright-spot retention 0.34 and 0.17, mass 1.01 and 1.29); no 448 or 672 value, no label-bearing quantity"
+    statistic: "per view, bright-spot retention r_s = n_s / n_native: spots found by a white top-hat (7 px at native scale, scaled with the resize) and a mean + 4 SD threshold, on the windowed native crop and on the preprocessed s x s input; views with n_native < 3 are left out of the median"
+    data: "training-partition views of the task only; no label, descriptor, pathology or feature is used. Mass: the 452 pilot views (decided after extraction stage 3, before the pilot analysis). Calcification: all calcification training views (decided after stage 4, before development)"
+    rule: "s = 224 if the task's median r_224 >= 0.5; else 448 if median r_448 >= 0.5; else 672 if median r_672 >= 0.5 (672 features then made from the stored manifest); else 448, reported as a limitation"
+    use: "the chosen size is the input of every ResNet-18-based arm of that task (concept heads, raw-embedding baseline, pathology classifier, log-ratio arm); other baselines use the same size where their stored inputs allow. Implemented by scripts/14_resolution_decision.py: rows of that task in embeddings__resnet18.npy are taken from resnet18_448 and the 224 version is kept as embeddings__resnet18_224.npy; the decision and its numbers are written to resolution_decision.json and the bank manifest"
+    not_used_for_the_decision: "concept AUROC or any retrieval metric at either size; these may be reported descriptively from development out-of-fold values after the decision"
+
+amendment_1_1_2:
+  A5_calibration_maps:
+    made: "14 Dec 2026, after the real mass pilot (452 training views), before the development analysis and before any test-partition image was read"
+    defect: "the gallery's concept probabilities came from cross-fitted Platt maps (one per fold), while test queries used one map fitted on all training out-of-fold logits. Pooled across folds, a fold's map with a weak slope returns about its training fold's prevalence, which reorders lesions between folds and puts gallery and queries on different scales"
+    evidence: "real mass pilot, reportable concepts: AUROC of the out-of-fold fused logits vs the cross-fitted probabilities, OVAL 0.553 vs 0.469, ILL_DEFINED 0.541 vs 0.390, MICROLOBULATED 0.550 vs 0.363, ROUND 0.476 vs 0.398; the median over the 10 reportable concepts was 0.605 under both, so the change does not move the pilot's HF-type summary"
+    change: "gallery concepts Q = one Platt map per concept and view count fitted on all training out-of-fold fused logits (the map test queries already used); HF's per-concept AUROC is computed on the out-of-fold fused logits; calibration (HC, ECE) of development predictions is reported from the cross-fitted maps"
+    unchanged: "every threshold, margin, gate, key definition, fusion rule, encoder, data rule and statistical procedure"

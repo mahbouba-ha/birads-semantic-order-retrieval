@@ -1,0 +1,9 @@
+severity_shift,reps,mean_within_tie_auc,power,eligible_test_queries,banner
+0.0,40,0.5021702594453119,0.0,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.05,40,0.5071870992125318,0.0,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.1,40,0.5178400324071528,0.0,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.15,40,0.5335622732684697,0.125,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.2,40,0.5544460137915761,0.625,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.25,40,0.5793206840052276,1.0,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.3,40,0.6084062153486649,1.0,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"
+0.35,40,0.6401167166481501,1.0,338,"EXPERIMENTAL EFFECTIVENESS - DEVELOPMENT (official training partition, cross-validated; no gate except HF)"

@@ -1,0 +1,21 @@
+{
+ "encoder": "resnet50",
+ "family": "protocol224",
+ "views_embedded": 3568,
+ "manifest_mismatches": [],
+ "seconds": 385.0,
+ "gpu_peak_mb": null,
+ "provenance": {
+  "family": "protocol224",
+  "dim": 2048,
+  "source": "torchvision ResNet50_Weights.IMAGENET1K_V2",
+  "licence": "torchvision code BSD-3-Clause; weights trained on ImageNet-1k (research use under ImageNet terms)",
+  "role": "mandatory conventional visual baseline (protocol 1.1.0)",
+  "pretrained": true,
+  "checkpoint_sha256": "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca"
+ },
+ "MB_downloaded": 0.0,
+ "MB_a_full_pass_would_download": 0.0,
+ "network_saving_vs_full_pass": null,
+ "views_missing_embedding_after": 0
+}

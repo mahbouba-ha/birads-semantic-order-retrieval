@@ -1,0 +1,21 @@
+{
+ "encoder": "resnet18",
+ "weights": "resnet18",
+ "embedding_dim": 512,
+ "C_chosen": [
+  0.01,
+  1.0,
+  0.01,
+  0.01,
+  0.01,
+  1.0,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.01
+ ],
+ "banner": "REAL IMAGES - TECHNICAL/PILOT VALIDATION (training data; no gate) | task mass | cohort pilot"
+}

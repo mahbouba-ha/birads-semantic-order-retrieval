@@ -1,0 +1,23 @@
+{
+ "encoder": "dinov2_vits14",
+ "family": "protocol224",
+ "views_embedded": 3568,
+ "manifest_mismatches": [],
+ "seconds": 280.9,
+ "gpu_peak_mb": null,
+ "provenance": {
+  "family": "protocol224",
+  "dim": 384,
+  "source": "Hugging Face facebook/dinov2-small (DINOv2 ViT-S/14, LVD-142M), CLS token after final layer norm",
+  "licence": "Apache-2.0 (code and weights)",
+  "role": "mandatory self-supervised visual baseline (protocol 1.1.0)",
+  "pretrained": true,
+  "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+  "loading_info": "no missing, unexpected or mismatched keys",
+  "loaded_from": "local copy of facebook/dinov2-small"
+ },
+ "MB_downloaded": 0.0,
+ "MB_a_full_pass_would_download": 0.0,
+ "network_saving_vs_full_pass": null,
+ "views_missing_embedding_after": 0
+}

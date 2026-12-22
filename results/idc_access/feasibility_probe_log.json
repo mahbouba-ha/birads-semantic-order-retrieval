@@ -1,0 +1,65 @@
+[
+ {
+  "test": "IDC REST API v2 (collections)",
+  "url": "https://api.imaging.datacommons.cancer.gov/v2/collections",
+  "status": null,
+  "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "s": 0.65
+ },
+ {
+  "test": "TCIA NBIA REST API v1 (collections)",
+  "url": "https://services.cancerimagingarchive.net/nbia-api/services/v1/getCollectionValues",
+  "status": null,
+  "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "s": 0.03
+ },
+ {
+  "test": "IDC AWS S3 bucket listing (virtual-host HTTPS)",
+  "url": "https://idc-open-data.s3.amazonaws.com/?list-type=2&prefix=29de4779-fedf-417b-a1dc-8166495a478b/",
+  "status": 403,
+  "error": "request blocked: no rule allows host \"idc-open-data.s3.amazonaws.com\"",
+  "s": 0.09
+ },
+ {
+  "test": "IDC AWS S3 bucket listing (regional endpoint)",
+  "url": "https://idc-open-data.s3.us-east-1.amazonaws.com/?list-type=2&prefix=29de4779-fedf-417b-a1dc-8166495a478b/",
+  "status": 403,
+  "error": "request blocked: no rule allows host \"idc-open-data.s3.us-east-1.amazonaws.com\"",
+  "s": 0.66
+ },
+ {
+  "test": "IDC GCS JSON API listing (public-datasets-idc)",
+  "url": "https://storage.googleapis.com/storage/v1/b/public-datasets-idc/o?prefix=29de4779-fedf-417b-a1dc-8166495a478b/",
+  "status": 403,
+  "error": "request blocked: no rule allows host \"storage.googleapis.com\"",
+  "s": 0.96
+ },
+ {
+  "test": "IDC GCS XML listing (public-datasets-idc)",
+  "url": "https://storage.googleapis.com/public-datasets-idc?prefix=29de4779-fedf-417b-a1dc-8166495a478b/",
+  "status": 403,
+  "error": "request blocked: no rule allows host \"storage.googleapis.com\"",
+  "s": 0.71
+ },
+ {
+  "test": "IDC DICOMweb proxy (public, Google Healthcare)",
+  "url": "https://proxy.imaging.datacommons.cancer.gov/current/viewer-only-no-downloads-see-tinyurl-dot-com-slash-3j3d9jyp/dicomWeb/studies?limit=1",
+  "status": null,
+  "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "s": 0.59
+ },
+ {
+  "test": "IDC portal",
+  "url": "https://portal.imaging.datacommons.cancer.gov/collections/cbis_ddsm/",
+  "status": null,
+  "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "s": 0.03
+ },
+ {
+  "test": "GitHub release asset host (control: should be reachable)",
+  "url": "https://github.com/ImagingDataCommons/idc-index-data/releases",
+  "status": 403,
+  "error": "{\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to the repository you need, then retry. If add_repo answers that read access is already available and y",
+  "s": 0.11
+ }
+]

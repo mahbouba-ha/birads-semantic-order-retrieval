@@ -1,0 +1,16 @@
+# The same checks as the Claude Code Stop hook, on every push and pull request, so nothing reaches the repository
+# with a broken lock, a second evaluation, a stale manuscript or an untraceable number.
+name: defensibility
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-ci.txt
+      - name: Code lock, single evaluation, ruff, tests, manuscript provenance
+        run: |
+          echo '{"stop_hook_active": false}' | CBIS_PYTHON=python CLAUDE_PROJECT_DIR=$PWD python .claude/hooks/defensibility_gate.py

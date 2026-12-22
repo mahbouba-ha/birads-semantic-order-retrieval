@@ -1,0 +1,9 @@
+# What the checks need (tests, provenance, hooks): no images, no torch, no network.
+# Versions are those the released results were produced and tested with.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pyyaml==6.0.3
+pytest==9.1.1
+ruff==0.16.9

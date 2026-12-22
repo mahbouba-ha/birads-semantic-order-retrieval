@@ -1,0 +1,28 @@
+{
+ "mass": {
+  "top_gallery_profiles": {
+   "IRREGULAR | SPICULATED": 94,
+   "IRREGULAR | ILL_DEFINED": 68,
+   "LOBULATED | CIRCUMSCRIBED": 53,
+   "OVAL | CIRCUMSCRIBED": 48,
+   "OVAL | OBSCURED": 41,
+   "LOBULATED | OBSCURED": 36,
+   "OVAL | ILL_DEFINED": 28,
+   "ROUND | CIRCUMSCRIBED": 24
+  },
+  "test_prevalence": 0.3901345291479821
+ },
+ "calc": {
+  "top_gallery_profiles": {
+   "PLEOMORPHIC | CLUSTERED": 252,
+   "LUCENT_CENTER | NA": 58,
+   "PLEOMORPHIC | SEGMENTAL": 55,
+   "AMORPHOUS | CLUSTERED": 53,
+   "VASCULAR | NA": 40,
+   "PUNCTATE | CLUSTERED": 26,
+   "LUCENT_CENTER+ROUND_AND_REGULAR | NA": 25,
+   "PLEOMORPHIC | LINEAR": 24
+  },
+  "test_prevalence": 0.4074074074074074
+ }
+}

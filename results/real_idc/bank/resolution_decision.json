@@ -1,0 +1,69 @@
+{
+ "rule": "protocol 1.1.1 A4",
+ "threshold": 0.5,
+ "min_native_spots": 3,
+ "tasks": {
+  "mass": {
+   "chosen_size": 224,
+   "reason": "median retention at 224 >= 0.5",
+   "cohort": "pilot",
+   "views": 452,
+   "views_with_enough_native_spots": 451,
+   "median_retention": {
+    "224": 0.944,
+    "448": 1.243,
+    "672": 1.477
+   },
+   "iqr_retention": {
+    "224": [
+     0.714,
+     1.231
+    ],
+    "448": [
+     1.0,
+     1.5945
+    ],
+    "672": [
+     1.2205,
+     2.0215
+    ]
+   },
+   "median_downscale_factor": {
+    "224": 1.688,
+    "448": 0.844
+   },
+   "decided_utc": "2026-12-14T15:18:35Z"
+  },
+  "calc": {
+   "chosen_size": 224,
+   "reason": "median retention at 224 >= 0.5",
+   "cohort": "train",
+   "views": 1546,
+   "views_with_enough_native_spots": 1518,
+   "median_retention": {
+    "224": 0.884,
+    "448": 1.1269999999999998,
+    "672": 1.2854999999999999
+   },
+   "iqr_retention": {
+    "224": [
+     0.543,
+     1.211
+    ],
+    "448": [
+     0.83675,
+     1.529
+    ],
+    "672": [
+     0.97325,
+     1.778
+    ]
+   },
+   "median_downscale_factor": {
+    "224": 1.6005,
+    "448": 0.8005
+   },
+   "decided_utc": "2026-12-14T16:53:45Z"
+  }
+ }
+}
