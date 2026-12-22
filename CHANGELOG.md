@@ -21,6 +21,9 @@ one attempt) or any gate decision. New results are written only to `results/real
   1.1e-6). This deviates from the 1e-12 rule of the post hoc procedure; the tolerances used (1e-3 per query, 1e-4
   pooled) and the differences are recorded in `reproduction.json` and stated in the manuscript.
 - **Tests**: `tests/test_post_hoc.py` checks both reproduction steps and the invariance of S5.
+- **Authors and declarations** (from M.H., 22 December, replacing the provisional sole-author statement of 1.4.2):
+  Mahbouba Hattab (ISITCOM, Université de Sousse; corresponding), Tasnim Kheder (ESPRIT, Tunis), Ahmed Maalel (ISSAT
+  Sousse, Université de Sousse); no funding; CRediT statement in `CONTRIB_TEXT`. Co-author emails are not printed.
 - **Manuscript** (generated text only): positioned as a methodological study with a negative result; within-tie AUC
   described as the pathology information added at equal descriptor similarity; H3 does not use the primary key;
   pre-registration chronology (internal lock, test descriptors used for design, superseded ResNet-18-only development

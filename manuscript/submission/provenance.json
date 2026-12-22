@@ -121,10 +121,10 @@
    "source": "results/real/confirmatory/UNBLINDING_RECORD.json"
   }
  },
- "pending_marks": 2,
+ "pending_marks": 0,
  "abstract_words_approx": 235,
  "undefined_refs": [],
- "inputs_sha256": "3a9567775b53ffcf25e7c535dc4e3b5c72fff585529ed92b1e1a2054c6323f1e",
+ "inputs_sha256": "40cae782e193d57aa6400e936500c567667acff2f3afc2b1b49e692a4260be48",
  "inputs_n": 83,
  "pdf": "/home/user/birads-semantic-order-retrieval/manuscript/submission/main.pdf"
 }

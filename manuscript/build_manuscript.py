@@ -580,8 +580,9 @@ COAUTHORS_TEX = "\n".join([
 COAFFILS_TEX = "\n".join([r"\affil[2]{\orgname{ESPRIT}, \orgaddress{\city{Tunis}, \country{Tunisia}}}", r"\affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}"])
 CODE_REPOSITORY = "https://github.com/mahbouba-ha/birads-semantic-order-retrieval"
 FUNDING_TEXT = "No funding was received for this work."
-CONTRIB_TEXT = (r"M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). "
-                r"T.K.: \pending{contribution of Tasnim Kheder}. A.M.: \pending{contribution of Ahmed Maalel}. "
+CONTRIB_TEXT = ("T.K.: conceptualisation, software. "
+                "M.H.: methodology, formal analysis, writing (original draft, review and editing); contributed to all parts of the work. "
+                "A.M.: validation. "
                 "All authors read and approved the final manuscript.")
 
 

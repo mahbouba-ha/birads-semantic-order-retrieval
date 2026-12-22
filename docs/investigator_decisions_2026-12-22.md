@@ -2,7 +2,7 @@
 
 Recorded before the analyses below were run. The confirmatory record of 15 December (attempt 0) is unchanged.
 
-1. **Target journal**: Pattern Analysis and Applications (Springer). Provisional declarations: sole author, no specific funding.
+1. **Target journal**: Pattern Analysis and Applications (Springer). Declarations (settled later on 22 Dec): authors Mahbouba Hattab, Tasnim Kheder, Ahmed Maalel; no funding; not submitted elsewhere. Contributions as stated by M.H.: T.K. conception and code; M.H. methodology, writing and all parts; A.M. verification and approval.
 2. **Exploratory sensitivity analyses (type (b) post hoc).** Following a pre-submission review, the investigator chose
    on 22 Dec 2026 ("Oui, en exploratoire") to run the protocol's sensitivity analyses S1-S5 now, together with a
    complete-annotation analysis, as exploratory analyses that rank the test queries again. Their status:
