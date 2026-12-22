@@ -7,7 +7,7 @@ All dates are 2026. Entries for package 1.3.0 and earlier were made before any C
 No change to the protocol, the locked code, any result file or any number in the text.
 
 - Language polish of the introduction, related work, research gap and method; AI-use statement covers language editing.
-- Author contributions (author's answer, 22 December): T.K. conceptualisation and the original internship code; M.H.
+- Author contributions (author's answer, 22 December): T.K. conceptualisation and software; M.H.
   methodology, formal analysis, the current pipeline, writing.
 - Removable Related-work paragraph on domain-specific foundation models (Mammo-CLIP, BiomedCLIP, a MICCAI 2025 bias
   study), with the protocol's Mammo-CLIP condition and BiomedCLIP exclusion. Limitations now state that two protocol
