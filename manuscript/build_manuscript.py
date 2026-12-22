@@ -571,16 +571,16 @@ These are statistical simulations, not results: they show that true effects near
             + f"{json.load(open(DEV / 'development_selection.json'))['power']['h1_power_at_auc_0.55']:.2f}" + r""" at a true within-tie AUC of 0.55 (\texttt{development\_selection.json}); this is the value quoted in the text.""")
 
 
-# Author-supplied declarations (22 Dec 2026: authors Mahbouba Hattab, Tasnim Kheder, Ahmed, in that order; no funding).
+# Author-supplied declarations (22 Dec 2026: authors Mahbouba Hattab, Tasnim Kheder, Ahmed Maalel, in that order; no funding).
 # Details still missing are red \pending marks; the submission check refuses a manuscript that still has one.
 COAUTHORS_TEX = "\n".join([
     r"\author[2]{\fnm{Tasnim} \sur{Kheder}}\email{\pending{email of Tasnim Kheder}}",
-    r"\author[3]{\fnm{Ahmed} \sur{\pending{surname of Ahmed}}}\email{\pending{email of Ahmed}}"])
-COAFFILS_TEX = "\n".join([r"\affil[2]{\pending{affiliation of Tasnim Kheder}}", r"\affil[3]{\pending{affiliation of Ahmed}}"])
+    r"\author[3]{\fnm{Ahmed} \sur{Maalel}}\email{\pending{email of Ahmed Maalel}}"])
+COAFFILS_TEX = "\n".join([r"\affil[2]{\pending{affiliation of Tasnim Kheder}}", r"\affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}"])
 CODE_REPOSITORY = "https://github.com/mahbouba-ha/birads-semantic-order-retrieval"
 FUNDING_TEXT = "No specific funding was received for this work."
 CONTRIB_TEXT = (r"M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). "
-                r"T.K.: \pending{contribution of Tasnim Kheder}. A.: \pending{contribution of Ahmed}. "
+                r"T.K.: \pending{contribution of Tasnim Kheder}. A.M.: \pending{contribution of Ahmed Maalel}. "
                 "All authors read and approved the final manuscript.")
 
 

@@ -69,11 +69,11 @@
 
 \author*[1]{\fnm{Mahbouba} \sur{Hattab}}\email{hattab.mahbouba@gmail.com}
 \author[2]{\fnm{Tasnim} \sur{Kheder}}\email{\pending{email of Tasnim Kheder}}
-\author[3]{\fnm{Ahmed} \sur{\pending{surname of Ahmed}}}\email{\pending{email of Ahmed}}
+\author[3]{\fnm{Ahmed} \sur{Maalel}}\email{\pending{email of Ahmed Maalel}}
 
 \affil*[1]{\orgdiv{Institut Sup\'erieur d'Informatique et des Techniques de Communication (ISITCOM)}, \orgname{Universit\'e de Sousse}, \orgaddress{\city{Hammam Sousse}, \country{Tunisia}}}
 \affil[2]{\pending{affiliation of Tasnim Kheder}}
-\affil[3]{\pending{affiliation of Ahmed}}
+\affil[3]{\orgname{ISSAT Sousse, Universit\'e de Sousse}, \orgaddress{\country{Tunisia}}}
 
 \abstract{Case retrieval with expert vocabularies is explainable, but categorical descriptors are often too coarse to order a collection. We study this pattern-retrieval problem with the radiologists' Breast Imaging Reporting and Data System (BI-RADS) descriptors of mammographic lesions in the public Curated Breast Imaging Subset of the Digital Database for Screening Mammography (CBIS-DDSM), where descriptor similarity ties the median test mass with \TopBlockMass{} training lesions at its best similarity level and missing descriptors almost perfectly mark benign outcomes. We formalise this descriptor degeneracy and test semantic-order-preserving retrieval: a lexicographic ranking that keeps descriptor similarity as the primary key and uses calibrated, image-estimated descriptor probabilities only to order cases within ties. Five gates were fixed in an internal, hash-locked protocol, and the method was evaluated once on the official test partition. Concept fidelity passed in development (median area under the receiver operating characteristic curve 0.728), pooled calibration error was 0.016, the leakage diagnostic was not triggered, and soft-concept neighbours shared slightly more held-out morphology than a pathology ranker's (+0.032; target 0.05). Inside ties, however, the concepts added little pathology information (within-tie area under the curve 0.520, 95\% confidence interval 0.504--0.537, below the 0.55 target), and non-inferiority to a plain ResNet-18 embedding was not established (difference $-$0.010, margin $-$0.02). Exploratory sensitivity analyses agreed, and the method claim fails. The study shows how to evaluate retrieval inside descriptor ties, and that the frozen generic image representations tested add little there.}
 
@@ -559,7 +559,7 @@ Descriptor-based retrieval of mammographic lesions is degenerate: most of the ra
 \item \textbf{Consent for publication.} Not applicable.
 \item \textbf{Data availability.} CBIS-DDSM is publicly available from The Cancer Imaging Archive and from the NCI Imaging Data Commons (collection \texttt{cbis\_ddsm}, data release v25). The feature banks, lesion tables and result files generated in this study are released with the code.
 \item \textbf{Code availability.} The complete pipeline (IDC streaming, feature bank, notebooks, confirmatory code with its hash lock, and this manuscript's build script) is publicly available at \url{https://github.com/mahbouba-ha/birads-semantic-order-retrieval}; an archived release with a DOI will be deposited upon acceptance.
-\item \textbf{Author contributions.} M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). T.K.: \pending{contribution of Tasnim Kheder}. A.: \pending{contribution of Ahmed}. All authors read and approved the final manuscript.
+\item \textbf{Author contributions.} M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). T.K.: \pending{contribution of Tasnim Kheder}. A.M.: \pending{contribution of Ahmed Maalel}. All authors read and approved the final manuscript.
 \item \textbf{Use of generative AI.} Generative AI (Claude, Anthropic) was used substantively under the authors' direction: to reanalyse the descriptor data, write and test the analysis and extraction code, draft the protocol amendments and draft parts of this manuscript. All analyses were executed as recorded code; every number in this article is generated from result files by a build script. The authors reviewed, verified and take responsibility for the content.
 \end{itemize}
 
