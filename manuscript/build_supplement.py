@@ -288,7 +288,7 @@ S.append(r"\section{Where each result comes from}" + longtable("@{}p{0.3\\textwi
 
 doc = r"""\documentclass[10pt]{article}
 \usepackage[a4paper,margin=2cm]{geometry}
-\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{booktabs,longtable,tabularx,array,xcolor}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
 \usepackage[font=small,labelfont=bf,justification=raggedright,singlelinecheck=false]{caption}
@@ -299,7 +299,7 @@ doc = r"""\documentclass[10pt]{article}
 \renewcommand{\thesection}{S\arabic{section}}
 \setlength{\LTcapwidth}{\textwidth}
 \title{Online Resource 1\\[4pt]\large Beyond Discrete BI-RADS: Semantic-Order-Preserving Concept-Based Retrieval of Mammographic Lesions\\[4pt]\normalsize\emph{Pattern Analysis and Applications}}
-\author{Mahbouba Hattab\\ \small Institut Sup\'erieur d'Informatique et des Techniques de Communication (ISITCOM)\\ \small Universit\'e de Sousse, Hammam Sousse, Tunisia\\ \small Corresponding author: \texttt{hattab.mahbouba@gmail.com}}
+\author{Mahbouba Hattab, Tasnim Kheder, Ahmed \textcolor{red}{[pending: surname]}\\ \small Mahbouba Hattab: Institut Sup\'erieur d'Informatique et des Techniques de Communication (ISITCOM)\\ \small Universit\'e de Sousse, Hammam Sousse, Tunisia\\ \small Corresponding author: \texttt{hattab.mahbouba@gmail.com}}
 \date{}
 \begin{document}
 \maketitle\sloppy

@@ -571,11 +571,17 @@ These are statistical simulations, not results: they show that true effects near
             + f"{json.load(open(DEV / 'development_selection.json'))['power']['h1_power_at_auc_0.55']:.2f}" + r""" at a true within-tie AUC of 0.55 (\texttt{development\_selection.json}); this is the value quoted in the text.""")
 
 
-# Author-supplied declarations (provisional, 22 Dec 2026: sole author, no specific funding). Change here, then rebuild.
+# Author-supplied declarations (22 Dec 2026: authors Mahbouba Hattab, Tasnim Kheder, Ahmed, in that order; no funding).
+# Details still missing are red \pending marks; the submission check refuses a manuscript that still has one.
+COAUTHORS_TEX = "\n".join([
+    r"\author[2]{\fnm{Tasnim} \sur{Kheder}}\email{\pending{email of Tasnim Kheder}}",
+    r"\author[3]{\fnm{Ahmed} \sur{\pending{surname of Ahmed}}}\email{\pending{email of Ahmed}}"])
+COAFFILS_TEX = "\n".join([r"\affil[2]{\pending{affiliation of Tasnim Kheder}}", r"\affil[3]{\pending{affiliation of Ahmed}}"])
 CODE_REPOSITORY = "https://github.com/mahbouba-ha/birads-semantic-order-retrieval"
 FUNDING_TEXT = "No specific funding was received for this work."
-CONTRIB_TEXT = ("M.H. is the sole author: conceptualisation, methodology, software, formal analysis, writing (original draft, "
-                "review and editing).")
+CONTRIB_TEXT = (r"M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). "
+                r"T.K.: \pending{contribution of Tasnim Kheder}. A.: \pending{contribution of Ahmed}. "
+                "All authors read and approved the final manuscript.")
 
 
 def code_text():
@@ -588,10 +594,10 @@ def contrib_text():
 
 
 def ai_text():
-    return ("Generative AI (Claude, Anthropic) was used substantively under the author's direction: to reanalyse the descriptor data, "
+    return ("Generative AI (Claude, Anthropic) was used substantively under the authors' direction: to reanalyse the descriptor data, "
             "write and test the analysis and extraction code, draft the protocol amendments and draft parts of this manuscript. "
             "All analyses were executed as recorded code; every number in this article is generated from result files by a build script. "
-            "The author reviewed, verified and takes responsibility for the content.")
+            "The authors reviewed, verified and take responsibility for the content.")
 
 
 # ----------------------------------------------------------------------------------------------------------- build
@@ -620,7 +626,7 @@ def main():
     t = (SRC / "main_template.tex").read_text()
     dev = development_text() if (DEV / "development_selection.json").exists() else None
     rep = {
-        "NUMBERS": numbers(), "COAUTHORS": "% co-authors: to be confirmed by the corresponding author", "ABSTRACT": abstract_text() or abstract(), "FINDINGS": findings_text(),
+        "NUMBERS": numbers(), "COAUTHORS": COAUTHORS_TEX, "COAFFILS": COAFFILS_TEX, "ABSTRACT": abstract_text() or abstract(), "FINDINGS": findings_text(),
         "FIGURE_OVERVIEW": figure_overview(), "TABLE_COHORT": table_cohort(), "TABLE_TIES": table_ties(), "TABLE_EXTRACTION": table_extraction(),
         "TABLE_RESOLUTION": table_resolution(), "TABLE_GATES": table_gates(), "RESULTS": results().replace("%%DEVELOPMENT%%", dev or ""),
         "DISCUSSION": discussion_written() if conf_dir() else discussion(), "CONCLUSION": conclusion_written() if conf_dir() else conclusion(), "ACK": "", "FUNDING": FUNDING_TEXT,
