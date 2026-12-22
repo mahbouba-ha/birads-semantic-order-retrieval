@@ -1,6 +1,6 @@
 \contentsline {section}{\numberline {S1}Evidence level and publication route}{1}{section.1}%
-\contentsline {section}{\numberline {S2}Protocol lock and unblinding record}{1}{section.2}%
-\contentsline {section}{\numberline {S3}Protocol amendments and operational definitions}{2}{section.3}%
+\contentsline {section}{\numberline {S2}Protocol lock and unblinding record}{2}{section.2}%
+\contentsline {section}{\numberline {S3}Protocol amendments and operational definitions}{3}{section.3}%
 \contentsline {section}{\numberline {S4}Investigator decisions before unblinding}{4}{section.4}%
 \contentsline {section}{\numberline {S5}Extraction integrity}{5}{section.5}%
 \contentsline {section}{\numberline {S6}Concept fidelity in development}{7}{section.6}%
