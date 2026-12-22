@@ -254,7 +254,7 @@ doc = r"""\documentclass[10pt]{article}
 \renewcommand{\thesection}{S\arabic{section}}
 \setlength{\LTcapwidth}{\textwidth}
 \title{Online Resource 1\\[4pt]\large Beyond Discrete BI-RADS: Semantic-Order-Preserving Concept-Based Retrieval of Mammographic Lesions\\[4pt]\normalsize\emph{Pattern Analysis and Applications}}
-\author{Mahbouba Hattab\\ \small Institut Sup\'erieur d\'Informatique et des Techniques de Communication (ISITCOM), Universit\'e de Sousse, Hammam Sousse, Tunisia\\ \small Corresponding author: \texttt{hattab.mahbouba@gmail.com}}
+\author{Mahbouba Hattab\\ \small Institut Sup\'erieur d'Informatique et des Techniques de Communication (ISITCOM)\\ \small Universit\'e de Sousse, Hammam Sousse, Tunisia\\ \small Corresponding author: \texttt{hattab.mahbouba@gmail.com}}
 \date{}
 \begin{document}
 \maketitle\sloppy
