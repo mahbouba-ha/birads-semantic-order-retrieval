@@ -1,4 +1,4 @@
-# CBIS-DDSM semantic-order-preserving retrieval (JDSA submission, protocol 1.1.2)
+# CBIS-DDSM semantic-order-preserving retrieval (Pattern Analysis and Applications submission, protocol 1.1.2)
 
 The test partition was evaluated once on 15 Dec 2026. The protocol, the locked code and every result under
 `results/real/` are frozen; hooks in `.claude/` block changes to them and stop a turn that leaves the work

@@ -2,6 +2,23 @@
 
 All dates are 2026. Entries for package 1.3.0 and earlier were made before any CBIS-DDSM image was read; 1.3.1 says what had been read.
 
+## Package 1.4.2 (22 December): manuscript retargeted to Pattern Analysis and Applications
+
+No change to the protocol, the locked code (lock `28d138c2…`), any result file or any number in the manuscript.
+
+- Target journal changed from JDSA to *Pattern Analysis and Applications* (Springer). Manuscript text: "data-science
+  problem" becomes "pattern-retrieval problem"; the declarations heading is "Statements and Declarations"; a short
+  "Use of generative AI" subsection in the protocol section, as the journal asks for LLM use to be documented in the
+  methods; the supplement is cited as "Online Resource 1".
+- Declarations (provisional, from the author on 22 December): sole author, no specific funding. They are set in
+  `CODE_REPOSITORY`, `FUNDING_TEXT` and `CONTRIB_TEXT` at the top of `build_manuscript.py`.
+- Code availability now gives the public repository https://github.com/mahbouba-ha/birads-semantic-order-retrieval.
+- Supplement: titled "Online Resource 1" with journal, affiliation and corresponding author, as the journal requires;
+  S1 says "reported as an application study (the protocol's Application Paper route)"; the list of synthetic test
+  folders no longer comes out empty when rebuilt from the release.
+- Rebuilt with the four CBIS-DDSM CSVs matching the recorded SHA-256 hashes; tests, provenance check and the Stop
+  gate pass.
+
 ## Package 1.4.1 (21 December): automations that keep the work defensible
 
 No change to the protocol, the locked code (lock `28d138c2…`), any result or the manuscript text (main.tex and

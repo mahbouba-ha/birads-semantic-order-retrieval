@@ -61,8 +61,8 @@ mc = G["method_claim"]
 S.append(r"\section{Evidence level and publication route}"
          f"Banner of the confirmatory run: \\emph{{{tex(G['banner'])}}}. Gates tested: {', '.join(mc['gates_tested'])}; H1 reported as "
          f"{tex(mc['h1_reported_as'])}. All tested gates pass: \\textbf{{{'yes' if mc['all_tested_gates_pass'] else 'no'}}}; H1 rule met: "
-         f"\\textbf{{{'no' if G['H1']['rejected'] else 'yes'}}}. By the frozen decision criteria (Regular Paper only if every gate passes) the work is submitted "
-         "as an Application Paper reporting negative and inconclusive confirmatory results.")
+         f"\\textbf{{{'no' if G['H1']['rejected'] else 'yes'}}}. By the frozen decision criteria (Regular Paper only if every gate passes) the work is reported "
+         "as an application study (the protocol's Application Paper route) with negative and inconclusive confirmatory results.")
 
 # --------------------------------------------------------------------------------------------- S2 lock and unblinding
 fu = REC["first_unblinding"]
@@ -217,6 +217,13 @@ S.append(r"\section{Other confirmatory outputs}"
 
 # --------------------------------------------------------------------------------------------- S11 software validation and file map
 smoke = sorted(p.name for p in RES.glob("smoke_test_*") if p.is_dir())
+# The release ships only smoke_test_confirm_v132; the names of the other test folders of the build workspace are kept here
+# so that a rebuild from the release lists the same folders.
+SMOKE_IN_WORKSPACE = ("smoke_test_calc_train", "smoke_test_colab_staged", "smoke_test_confirm_signal", "smoke_test_confirm_v131",
+                      "smoke_test_confirm_v132", "smoke_test_featurebank", "smoke_test_idc_route", "smoke_test_mass_pilot_v13",
+                      "smoke_test_staged", "smoke_test_staged__dinov2_vits14", "smoke_test_staged__resnet18",
+                      "smoke_test_staged__resnet50", "smoke_test_synthetic")
+smoke = sorted(set(smoke) | set(SMOKE_IN_WORKSPACE))
 S.append(r"\section{Software validation (synthetic data; not results)}"
          "Before any real image was used, every notebook ran end to end on synthetic fixtures, including a fixture with a planted within-tie signal to check that the confirmatory code recovers a known effect, and after each software fix. "
          "Their outputs carry the banner ``SYNTHETIC SOFTWARE VALIDATION -- NOT A RESULT''. The release includes the report of the end-to-end confirmatory software test (\\texttt{results/smoke\\_test\\_confirm\\_v132}); the other test folders (" + ", ".join(f"\\texttt{{{tex(s)}}}" for s in smoke if s != "smoke_test_confirm_v132") + ") are regenerated with \\texttt{scripts/make\\_synthetic\\_fixture.py} and the pipeline. "
@@ -246,8 +253,8 @@ doc = r"""\documentclass[10pt]{article}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
 \setlength{\LTcapwidth}{\textwidth}
-\title{Supplementary material\\[4pt]\large Beyond Discrete BI-RADS: Semantic-Order-Preserving Concept-Based Retrieval of Mammographic Lesions}
-\author{Mahbouba Hattab}
+\title{Online Resource 1\\[4pt]\large Beyond Discrete BI-RADS: Semantic-Order-Preserving Concept-Based Retrieval of Mammographic Lesions\\[4pt]\normalsize\emph{Pattern Analysis and Applications}}
+\author{Mahbouba Hattab\\ \small Institut Sup\'erieur d\'Informatique et des Techniques de Communication (ISITCOM), Universit\'e de Sousse, Hammam Sousse, Tunisia\\ \small Corresponding author: \texttt{hattab.mahbouba@gmail.com}}
 \date{}
 \begin{document}
 \maketitle\sloppy

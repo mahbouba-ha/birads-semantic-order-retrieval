@@ -1,4 +1,4 @@
-"""Assemble the JDSA manuscript from src/main_template.tex and the project's result files, then compile it.
+"""Assemble the Pattern Analysis and Applications (PAA) manuscript from src/main_template.tex and the project's result files, then compile it.
 
   python manuscript/build_manuscript.py            # writes manuscript/submission/main.tex (single file) and main.pdf
 
@@ -481,7 +481,7 @@ Secondary key & AUC & 95\% interval\\
 def abstract():
     res = pend(CONF / "attempt_N/gates.json") if conf_dir() is None else r"\\pending{results sentence: written by the author from Table~\\ref{tab:gates}}"
     return ("Case retrieval with expert vocabularies is attractive because the returned cases can be explained in the experts' terms, "
-            "but categorical descriptors are often too coarse to order a large collection. We study this general data-science problem "
+            "but categorical descriptors are often too coarse to order a large collection. We study this general pattern-retrieval problem "
             "in mammographic lesion retrieval with BI-RADS descriptors. On the public CBIS-DDSM collection, descriptor similarity leaves the "
             "median test mass tied with \\TopBlockMass{} training lesions at its best similarity level, and missing descriptors are almost perfectly "
             "associated with benign outcomes. We formalise this descriptor degeneracy and propose semantic-order-preserving retrieval: a "
@@ -540,14 +540,20 @@ Shift & Within-tie AUC & Pass rate & Reps\\
 These are statistical simulations, not results: they show that true effects near the 0.55 threshold pass the rule with low probability.""")
 
 
+# Author-supplied declarations (provisional, 22 Dec 2026: sole author, no specific funding). Change here, then rebuild.
+CODE_REPOSITORY = "https://github.com/mahbouba-ha/birads-semantic-order-retrieval"
+FUNDING_TEXT = "No specific funding was received for this work."
+CONTRIB_TEXT = ("M.H. is the sole author: conceptualisation, methodology, software, formal analysis, writing (original draft, "
+                "review and editing).")
+
+
 def code_text():
     return ("The complete pipeline (IDC streaming, feature bank, notebooks, confirmatory code with its hash lock, and this manuscript's build "
-            "script) will be released in a public repository with an archived DOI upon acceptance; \\pending{repository URL and DOI}.")
+            "script) is publicly available at \\url{" + CODE_REPOSITORY + "}; an archived release with a DOI will be deposited upon acceptance.")
 
 
 def contrib_text():
-    return ("M.H.: conceptualisation, methodology, software, formal analysis, writing (original draft, review and editing). "
-            "\\pending{contributions of co-authors, if any}.")
+    return CONTRIB_TEXT
 
 
 def ai_text():
@@ -586,7 +592,7 @@ def main():
         "NUMBERS": numbers(), "COAUTHORS": "% co-authors: to be confirmed by the corresponding author", "ABSTRACT": abstract_text() or abstract(), "FINDINGS": findings_text(),
         "FIGURE_OVERVIEW": figure_overview(), "TABLE_COHORT": table_cohort(), "TABLE_TIES": table_ties(), "TABLE_EXTRACTION": table_extraction(),
         "TABLE_RESOLUTION": table_resolution(), "TABLE_GATES": table_gates(), "RESULTS": results().replace("%%DEVELOPMENT%%", dev or ""),
-        "DISCUSSION": discussion_written() if conf_dir() else discussion(), "CONCLUSION": conclusion_written() if conf_dir() else conclusion(), "ACK": "", "FUNDING": "No specific funding was received for this work. \\pending{confirm}",
+        "DISCUSSION": discussion_written() if conf_dir() else discussion(), "CONCLUSION": conclusion_written() if conf_dir() else conclusion(), "ACK": "", "FUNDING": FUNDING_TEXT,
         "CODE": code_text(), "CONTRIB": contrib_text(), "AIDISCLOSURE": ai_text(), "AMENDMENTS": amendments(), "POWER": power(),
         "BIBLIOGRAPHY": r"\bibliography{refs}"}
     for k, v in rep.items():
@@ -675,7 +681,7 @@ def strata_sentence(cd):
     f = lambda r: f"{r.within_tie_auc:.3f}"
     d = lambda r: f"{r.within_tie_auc:+.3f}".replace("-", "$-$")
     return (r"\paragraph{Query strata (descriptive).} "
-            f"Computed afterwards from the stored per-query results (Supplementary Table~S11), soft concepts reached {f(g('one-view queries', sk))} on one-view and {f(g('two-view queries', sk))} on two-view queries "
+            f"Computed afterwards from the stored per-query results (Online Resource 1, Table~S11), soft concepts reached {f(g('one-view queries', sk))} on one-view and {f(g('two-view queries', sk))} on two-view queries "
             f"and {f(g('non-BWC queries', sk))} on the {int(g('non-BWC queries', sk).queries)} queries that are not benign-without-callback; on the {int(g('BWC queries', sk).queries)} benign-without-callback queries the estimate was "
             f"{f(g('BWC queries', sk))} (95\\% CI {g('BWC queries', sk).ci95_low:.3f}--{g('BWC queries', sk).ci95_high:.3f}). The difference from the ResNet-18 embedding was negative in every stratum "
             f"(from {d(g('non-BWC queries', dk))} to {d(g('BWC queries', dk))}), with intervals that include zero.")
@@ -726,7 +732,7 @@ def abstract_text():
     if x is None:
         return None
     return ("Case retrieval with expert vocabularies is explainable, but categorical descriptors are often too coarse to order a collection. "
-            "We study this data-science problem in mammographic lesion retrieval with BI-RADS descriptors on CBIS-DDSM, where descriptor similarity ties the median "
+            "We study this pattern-retrieval problem in mammographic lesion retrieval with BI-RADS descriptors on CBIS-DDSM, where descriptor similarity ties the median "
             "test mass with \\TopBlockMass{} training lesions at its best similarity level and missing descriptors almost perfectly mark benign outcomes. "
             "We propose semantic-order-preserving retrieval: a lexicographic ranking that keeps radiologists' descriptor similarity as the primary key and uses calibrated, "
             "image-estimated descriptor probabilities only to order cases within ties. Five gates were pre-registered, the analysis code was hash-locked, and the method "
@@ -745,7 +751,7 @@ def discussion_written():
 
 \paragraph{Why ties stay unresolved.} Three observations point to the data rather than to the ranking rule. First, every image-derived key, including two stronger encoders and a pathology classifier trained for exactly this signal, stayed between """ + x["min_img_auc"] + " and " + x["best_img_auc"] + r""" inside ties, and a key built only from the readers' subtlety and density ratings did as well (""" + x["reader"] + r"""). Within a descriptor tie the remaining pathology information is therefore small, at least as far as frozen ImageNet-type features of the curated crops can see it. Second, the concepts that matter most clinically within a tie are among the weakest: fine-linear-branching calcifications, the most suspicious morphology, reached an out-of-fold AUROC of only """ + x["fineline"] + r""" and punctate calcifications """ + x["punctate"] + r""", consistent with the loss of small bright structures at 224 pixels that the resolution audit measured (although the bright-spot ratio is a crude, label-free proxy that also counts noise). Third, concept estimates were not consistent across the two views of a lesion: from a CC view they found the lesion's own MLO view less often than the descriptors did (H2), so much of each view's estimate is view-specific. A concept layer can only refine ties as well as the image features estimate the concepts that distinguish tied lesions.
 
-\paragraph{Implications for retrieval with expert vocabularies.} For data science beyond mammography, the study separates three questions that are usually reported together. Whether a refinement respects the expert order is a property of the ranking rule and can be guaranteed. Whether the learned vocabulary is faithful is a measurement problem with its own pitfalls: pooling cross-fitted calibration maps reversed the ranking of weak concepts in our pilot (amendment A5), an artefact that would bias any study that calibrates in cross-validation and pools predictions. Whether the refinement adds information is an empirical question that only an evaluation restricted to the undetermined part of the ranking can answer; under pathology-as-relevance over the whole gallery, a classifier would have looked like the best retrieval method. Informative missingness belongs to the same family: treating ``not recorded'' as a descriptor would have taught the system annotation practice.
+\paragraph{Implications for retrieval with expert vocabularies.} For pattern analysis beyond mammography, the study separates three questions that are usually reported together. Whether a refinement respects the expert order is a property of the ranking rule and can be guaranteed. Whether the learned vocabulary is faithful is a measurement problem with its own pitfalls: pooling cross-fitted calibration maps reversed the ranking of weak concepts in our pilot (amendment A5), an artefact that would bias any study that calibrates in cross-validation and pools predictions. Whether the refinement adds information is an empirical question that only an evaluation restricted to the undetermined part of the ranking can answer; under pathology-as-relevance over the whole gallery, a classifier would have looked like the best retrieval method. Informative missingness belongs to the same family: treating ``not recorded'' as a descriptor would have taught the system annotation practice.
 
 \paragraph{Pre-registration and the negative result.} The confirmatory evaluation ran once, against code and thresholds fixed by hash before test images were read; development choices (baseline selection, input resolution, calibration) were made on training data with label-free or pre-specified rules, and the two amendments made after real data were seen are documented with their evidence and timing. This is what makes the negative result interpretable: it is not the outcome of an analysis that could have been tuned until something passed.""")
 
