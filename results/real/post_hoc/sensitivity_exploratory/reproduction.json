@@ -1,0 +1,55 @@
+{
+ "note": "post hoc, exploratory, computed after unblinding (investigator decision of 22 Dec 2026); test queries ranked again; no gate",
+ "post_hoc_rule_tolerance": 1e-12,
+ "tolerance_used_per_query": 0.001,
+ "tolerance_used_pooled": 0.0001,
+ "deviation": "the post hoc procedure asks for reproduction to 1e-12; the refitted calcification concept heads differ from the single run at floating-point level, so the tolerances above were used; every exploratory estimate uses the rebuilt (refitted) concepts",
+ "per_key": [
+  {
+   "task": "mass",
+   "key": "soft concepts | resnet18",
+   "queries": 181,
+   "queries_differing_gt_1e-9": 0,
+   "max_abs_diff": 1.1102230246251565e-16,
+   "mean_diff": 1.1102230246251565e-16,
+   "test_concept_auroc_max_abs_diff": 1.1102230246251565e-16,
+   "test_concept_ece_max_abs_diff": 4.746089497381645e-07,
+   "min_within_block_gap_soft_scores": 8.115518239648623e-07
+  },
+  {
+   "task": "mass",
+   "key": "embedding | resnet18",
+   "queries": 181,
+   "queries_differing_gt_1e-9": 0,
+   "max_abs_diff": 8.326672684688674e-17,
+   "mean_diff": 1.1102230246251565e-16,
+   "test_concept_auroc_max_abs_diff": 1.1102230246251565e-16,
+   "test_concept_ece_max_abs_diff": 4.746089497381645e-07,
+   "min_within_block_gap_soft_scores": 8.115518239648623e-07
+  },
+  {
+   "task": "calc",
+   "key": "soft concepts | resnet18",
+   "queries": 157,
+   "queries_differing_gt_1e-9": 11,
+   "max_abs_diff": 0.0001255492780917189,
+   "mean_diff": 2.3990307916887943e-06,
+   "test_concept_auroc_max_abs_diff": 2.7755575615628914e-17,
+   "test_concept_ece_max_abs_diff": 1.9005628177359846e-06,
+   "min_within_block_gap_soft_scores": 3.8202990992886043e-08
+  },
+  {
+   "task": "calc",
+   "key": "embedding | resnet18",
+   "queries": 157,
+   "queries_differing_gt_1e-9": 0,
+   "max_abs_diff": 5.551115123125783e-17,
+   "mean_diff": 0.0,
+   "test_concept_auroc_max_abs_diff": 2.7755575615628914e-17,
+   "test_concept_ece_max_abs_diff": 1.9005628177359846e-06,
+   "min_within_block_gap_soft_scores": 3.8202990992886043e-08
+  }
+ ],
+ "pooled_soft_minus_gate_H1": 1.1143427049997712e-06,
+ "pooled_difference_minus_gate_HI": 1.1143427049546684e-06
+}

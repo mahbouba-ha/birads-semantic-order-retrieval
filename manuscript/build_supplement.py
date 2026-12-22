@@ -62,7 +62,7 @@ S.append(r"\section{Evidence level and publication route}"
          f"Banner of the confirmatory run: \\emph{{{tex(G['banner'])}}}. Gates tested: {', '.join(mc['gates_tested'])}; H1 reported as "
          f"{tex(mc['h1_reported_as'])}. All tested gates pass: \\textbf{{{'yes' if mc['all_tested_gates_pass'] else 'no'}}}; H1 rule met: "
          f"\\textbf{{{'no' if G['H1']['rejected'] else 'yes'}}}. By the frozen decision criteria (Regular Paper only if every gate passes) the work is reported "
-         "as an application study (the protocol's Application Paper route) with negative and inconclusive confirmatory results.")
+         "as a methodological study with negative and inconclusive confirmatory results (the protocol's Application Paper route).")
 
 # --------------------------------------------------------------------------------------------- S2 lock and unblinding
 fu = REC["first_unblinding"]
@@ -202,10 +202,54 @@ sens = CFG["strata"]["sensitivity"]
 S.append(r"\section{Query strata and sensitivity analyses}"
          "The protocol lists query strata (benign-without-callback status, view count) and sensitivity analyses " + "; ".join(f"{k}: {tex(v)}" for k, v in sens.items()) + ". "
          "The locked confirmatory code did not implement them. Query strata are attributes of the queries, so they were computed after unblinding, descriptively, from the stored per-query within-tie AUCs of the single run "
-         r"(\texttt{scripts/21\_strata\_from\_stored\_outputs.py}; the all-query mean reproduces the H1 estimate exactly). S1--S5 change the gallery or the primary key and would have required ranking the test queries again, a second evaluation, so they were not run; "
-         "the list of 16 flagged breasts for S2 is not materialised in the locked code, and digitiser strata (S6) are not recoverable from the public metadata. These are protocol deviations.\n"
+         r"(\texttt{scripts/21\_strata\_from\_stored\_outputs.py}; the all-query mean reproduces the H1 estimate exactly). S1--S5 change the gallery or the primary key and require ranking the test queries again; they were not part of the single locked run. "
+         "On 22 Dec 2026, after a pre-submission review, the investigator decided to run S1, S3, S4, S5 and a complete-annotation analysis as exploratory post hoc analyses (Section~\\ref{sec:s-posthoc}). "
+         "The list of 16 flagged breasts for S2 is not materialised in the package, and digitiser strata (S6) are not recoverable from the public metadata. These are protocol deviations.\n"
          + longtable("@{}llp{0.26\\textwidth}rrl@{}", "Stratum & Task & Key & Queries & Within-tie AUC & 95\\% CI", srows,
                      r"Descriptive query strata of the single confirmatory run: ResNet-18 soft concepts, the HI baseline (ResNet-18 embedding) and their paired difference, with 95\% patient-bootstrap intervals (\texttt{strata\_descriptive.csv}). No gate.", "tab:s-strata"))
+
+# --------------------------------------------------------------------------------------------- S10 post hoc analyses (exploratory)
+PH = RES / "real" / "post_hoc"; CK = json.load(open(PH / "reviewer_checks" / "checks.json"))
+SM = pd.read_csv(PH / "sensitivity_exploratory" / "summary.csv"); RP = json.load(open(PH / "sensitivity_exploratory" / "reproduction.json"))
+AN = pd.read_csv(PH / "reviewer_checks" / "strata_annotation.csv"); DCA = pd.read_csv(PH / "reviewer_checks" / "dev_calibrated_auroc.csv")
+TCR = pd.read_csv(cd / "test_concept_report.csv"); TCR = TCR[TCR.encoder == "resnet18"]
+bu = CK["bootstrap_unit"]
+def ci_(a, b, sign=False):
+    return f"[{f3(a, sign)}, {f3(b, sign)}]"
+srow = []
+for r in SM.itertuples():
+    if r.queries == 0:
+        srow.append(f"{tex(r.analysis)} & -- & \\multicolumn{{3}}{{p{{0.5\\textwidth}}}}{{{tex(r.status)}}}")
+    else:
+        srow.append(f"{tex(r.analysis)} & {int(r.queries)} & {f3(r.soft)} {ci_(r.soft_ci95_low, r.soft_ci95_high)} & {f3(r.embedding)} & {f3(r.difference, True)} {ci_(r.diff_ci95_low, r.diff_ci95_high, True)}")
+bur = [f"{k.replace('_', ' ')} & {f3(bu[k]['estimate'], k.startswith('HI'))} & {ci_(bu[k]['ci95_low'], bu[k]['ci95_high'], k.startswith('HI'))} & {f3(bu[k]['lower_one_sided_95'], k.startswith('HI'))}"
+       for k in ("H1_locked", "H1_person_clusters", "HI_locked", "HI_person_clusters")]
+anr = [f"{tex(r.stratum)} & {tex(r.key)} & {r.n} & {f3(r.estimate, r.key.startswith('difference'))} & {ci_(r.ci95_low, r.ci95_high, r.key.startswith('difference'))}" for r in AN.itertuples()]
+dcr = [f"{tex(pretty(r.concept)[1])} & {tex(pretty(r.concept)[0])} & {r.positives} & {r.n_1view}/{r.n_2view} & {f3(r.auroc_fused_logits)} & {f3(r.auroc_calibrated_A5)}" for r in DCA.itertuples()]
+tcr = [f"{tex(pretty(r.concept)[1])} & {tex(pretty(r.concept)[0])} & {r.positives} & {f3(r.auroc) if pd.notna(r.auroc) else '--'} & {f3(r.ece_1view)} ({r.n_1view}) & {f3(r.ece_2view)} ({r.n_2view})" for r in TCR.itertuples()]
+diff = [d for d in RP["per_key"] if d["queries_differing_gt_1e-9"] > 0]
+tb = CK["tie_blocks"]; cal = CK["calibration_dev"]
+S.append(r"\section{Post hoc analyses (exploratory, after unblinding)}\label{sec:s-posthoc}"
+         "Everything in this section was computed after the single confirmatory run, is exploratory and decides no gate. The investigator's decisions of 22 Dec 2026 are recorded in \\texttt{docs/investigator\\_decisions\\_2026-12-22.md}. "
+         "Two scripts produced the results. \\texttt{scripts/22\\_reviewer\\_checks\\_from\\_stored\\_outputs.py} works only from stored outputs (no test query is ranked again): it reproduces H1 and HI from the stored per-query values, "
+         "recomputes the intervals with one bootstrap cluster per person, describes the tie blocks, stratifies queries by annotation completeness and reports the development AUROC of the calibrated probabilities. "
+         "\\texttt{scripts/23\\_sensitivity\\_exploratory.py} ranks the test queries again with the frozen configuration for S1, S3, S4, S5 and the complete-annotation analysis (queries and gallery restricted to lesions with both fields recorded). "
+         "It first rebuilds the locked keys: the embedding key and the mass concepts reproduce the stored per-query values exactly"
+         + ("" if not diff else f"; the refitted calcification concept heads differ at floating-point level (test concept AUROC by at most {max(d['test_concept_auroc_max_abs_diff'] for d in diff):.1e}, ECE by at most {max(d['test_concept_ece_max_abs_diff'] for d in diff):.1e}; smallest within-block score gap {min(d['min_within_block_gap_soft_scores'] for d in diff):.1e}), which reorders near-tied scores in "
+            + ", ".join(f"{d['queries_differing_gt_1e-9']} of {d['queries']}" for d in diff) + f" calcification queries (largest change {max(d['max_abs_diff'] for d in diff):.1e}; pooled estimates within {max(abs(RP['pooled_soft_minus_gate_H1']), abs(RP['pooled_difference_minus_gate_HI'])):.1e} of the gates). This deviates from the {RP['post_hoc_rule_tolerance']:.0e} reproduction rule of the post hoc procedure; tolerances used: {RP['tolerance_used_per_query']:.0e} per query, {RP['tolerance_used_pooled']:.0e} pooled. Every exploratory estimate uses the rebuilt concepts")
+         + ". Bootstrap seeds of the post hoc analyses differ from those of the locked run, so the locked row of Table~\\ref{tab:s-sens} has slightly different intervals from the gates table of the article.\n"
+         + f"Tie blocks: of {tb['eligible_queries']} eligible queries, {tb['queries_top_J_1']} have a top block at $J=1$; {tb['queries_with_any_one_field_member']} blocks contain lesions compared with the query on one field only (mean share {tb['mean_share_one_field_members']:.3f}). "
+         + f"Bootstrap unit: {bu['task_prefixed_clusters']} task-prefixed clusters, {bu['person_clusters']} persons, {bu['persons_with_mass_and_calc_queries']} persons with both lesion types.\n"
+         + longtable("@{}p{0.27\\textwidth}rp{0.2\\textwidth}rp{0.22\\textwidth}@{}", "Analysis & Queries & Soft concepts [95\\% CI] & Embedding & Difference [95\\% CI]", srow,
+                     r"Exploratory sensitivity analyses (\texttt{results/real/post\_hoc/sensitivity\_exploratory/summary.csv}): within-tie AUC of ResNet-18 soft concepts and of the ResNet-18 embedding, and their paired difference, with patient-bootstrap intervals. S5 is invariant by construction: a weight that depends only on the gallery lesion's pathology scales every pair of a query equally.", "tab:s-sens")
+         + longtable("@{}lrrr@{}", "Estimate & Value & 95\\% CI & One-sided bound", bur,
+                     r"H1 and HI with task-prefixed clusters (as locked) and with one cluster per person (\texttt{checks.json}).", "tab:s-boot")
+         + longtable("@{}llrrl@{}", "Stratum (queries) & Key & Queries & Within-tie AUC & 95\\% CI", anr,
+                     r"Queries stratified by annotation completeness, gallery unchanged, from the stored per-query values (\texttt{strata\_annotation.csv}).", "tab:s-annot")
+         + longtable("@{}llrrrr@{}", "Field & Concept & Pos. & Views 1/2 & AUROC (logits) & AUROC (cal.)", dcr,
+                     f"Development (out-of-fold) AUROC of every concept (reportable: at least 20 positive lesions) on fused logits (as HF) and on the A5-calibrated probabilities that enter the ranking; medians {cal['HF_median_fused_logits']:.3f} and {cal['HF_median_calibrated_A5']:.3f} over the {cal['reportable_concepts']} reportable concepts. For non-reportable concepts whose logits rank against the label, the Platt maps take negative slopes; the calibrated AUROC is then an in-sample figure. These concepts are not explained but enter $S$ (\\texttt{{dev\\_calibrated\\_auroc.csv}}).", "tab:s-calauroc")
+         + longtable("@{}llrrrr@{}", "Field & Concept & Pos. & AUROC & ECE 1v (n) & ECE 2v (n)", tcr,
+                     r"Test concepts (ResNet-18; refitted heads with the development Platt maps): AUROC and expected calibration error by view count, with the number of lesions in each stratum (\texttt{test\_concept\_report.csv}).", "tab:s-testcal"))
 
 # --------------------------------------------------------------------------------------------- S10 other outputs
 AS = pd.read_csv(cd / "arm_A_seed_variation.csv"); TM = pd.read_csv(cd / "test_missingness.csv")
@@ -237,7 +281,8 @@ fm = [("Table 1 (cohort)", "descriptor reanalysis: T1b_lesions.csv (scripts 01--
       ("Table 5 (gates)", "results/real/confirmatory/attempt_0/gates.json"),
       ("Table 8, Fig. 4 (all keys)", "results/real/confirmatory/attempt_0/comparison_all_keys.csv"),
       ("Table 9 (backbones)", "results/real/confirmatory/attempt_0/comparison_backbones.csv"),
-      ("Table 10 (secondary)", "results/real/confirmatory/attempt_0/secondary_holm.csv")]
+      ("Table 10 (secondary)", "results/real/confirmatory/attempt_0/secondary_holm.csv"),
+      ("Post hoc analyses (article, Results; Section S11)", "results/real/post_hoc/{reviewer_checks/, sensitivity_exploratory/}")]
 S.append(r"\section{Where each result comes from}" + longtable("@{}p{0.3\\textwidth}p{0.64\\textwidth}@{}", "Article item & Source file in the package", [f"{tex(a)} & \\texttt{{{brk(tex(b))}}}" for a, b in fm],
                                                                "Source files of the article's tables and figures; the build script fills every number from them.", "tab:s-files"))
 

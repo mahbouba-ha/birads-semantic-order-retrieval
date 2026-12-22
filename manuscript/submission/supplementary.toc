@@ -8,6 +8,7 @@
 \contentsline {section}{\numberline {S8}Concept heads on the test partition}{8}{section.8}%
 \contentsline {section}{\numberline {S9}Secondary hypotheses}{9}{section.9}%
 \contentsline {section}{\numberline {S10}Query strata and sensitivity analyses}{9}{section.10}%
-\contentsline {section}{\numberline {S11}Other confirmatory outputs}{11}{section.11}%
-\contentsline {section}{\numberline {S12}Software validation (synthetic data; not results)}{11}{section.12}%
-\contentsline {section}{\numberline {S13}Where each result comes from}{11}{section.13}%
+\contentsline {section}{\numberline {S11}Post hoc analyses (exploratory, after unblinding)}{11}{section.11}%
+\contentsline {section}{\numberline {S12}Other confirmatory outputs}{13}{section.12}%
+\contentsline {section}{\numberline {S13}Software validation (synthetic data; not results)}{13}{section.13}%
+\contentsline {section}{\numberline {S14}Where each result comes from}{13}{section.14}%

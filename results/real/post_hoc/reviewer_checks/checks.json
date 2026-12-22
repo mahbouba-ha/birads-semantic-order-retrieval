@@ -1,0 +1,74 @@
+{
+ "note": "post hoc, descriptive, computed after unblinding from stored outputs; no gate",
+ "wiring": "H1 and HI estimates and intervals reproduced to 1e-12 from test_within_tie_per_query.csv (seeds 11 and 13)",
+ "bootstrap_unit": {
+  "queries": 338,
+  "task_prefixed_clusters": 301,
+  "person_clusters": 298,
+  "persons_with_mass_and_calc_queries": 3,
+  "H1_person_clusters": {
+   "estimate": 0.52021438004556,
+   "ci95_low": 0.503354760923916,
+   "ci95_high": 0.5378051011980023,
+   "lower_one_sided_95": 0.5058419560862248,
+   "n": 338
+  },
+  "HI_person_clusters": {
+   "estimate": -0.010147219177442011,
+   "ci95_low": -0.03010333531109656,
+   "ci95_high": 0.009651351839274314,
+   "lower_one_sided_95": -0.02652685814461652,
+   "n": 338
+  },
+  "H1_locked": {
+   "estimate": 0.52021438004556,
+   "ci95_low": 0.5035756553276903,
+   "ci95_high": 0.536729228040427,
+   "lower_one_sided_95": 0.5060610553418238,
+   "n": 338
+  },
+  "HI_locked": {
+   "estimate": -0.01014721917744201,
+   "ci95_low": -0.029663751745877754,
+   "ci95_high": 0.007579514713297859,
+   "lower_one_sided_95": -0.02679804562249998,
+   "n": 338
+  }
+ },
+ "bootstrap_seeds": {
+  "H1_gate_seed11": [
+   0.5035756553276903,
+   0.536729228040427
+  ],
+  "soft_concepts_in_key_table_seed31": [
+   0.5039284910190278,
+   0.5362034891655091
+  ],
+  "HI_gate_seed13": [
+   -0.029663751745877754,
+   0.007579514713297859
+  ],
+  "HI_in_backbone_table_seed33": [
+   -0.029425514347567246,
+   0.00888187259277153
+  ],
+  "explanation": "same estimate, independent bootstrap draws (B = 2000); the intervals differ by Monte Carlo error only"
+ },
+ "tie_blocks": {
+  "eligible_queries": 338,
+  "queries_with_any_one_field_member": 170,
+  "mean_share_one_field_members": 0.10512853096079235,
+  "queries_top_J_1": 322
+ },
+ "calibration_dev": {
+  "reportable_concepts": 23,
+  "HF_median_fused_logits": 0.7281219712219489,
+  "HF_median_calibrated_A5": 0.7301498546186536,
+  "max_abs_auroc_change": 0.040070453544694073,
+  "concepts_below_0.60_calibrated": [
+   "mass_shape=ROUND",
+   "calc_type=FINE_LINEAR_BRANCHING",
+   "calc_type=PUNCTATE"
+  ]
+ }
+}

@@ -72,6 +72,14 @@
    "value": "none",
    "source": "CBIS-DDSM:"
   },
+  "MassTrainNoLaterality": {
+   "value": "748",
+   "source": "CBIS-DDSM:mass_case_description_train_set.csv"
+  },
+  "MassTrainLateralityExtra": {
+   "value": "34",
+   "source": "CBIS-DDSM:mass_case_description_train_set.csv"
+  },
   "ViewsTotal": {
    "value": "3{,}568",
    "source": "results/idc_mapping/idc_row_map.csv"
@@ -95,12 +103,28 @@
   "ProtocolVersion": {
    "value": "1.1.2",
    "source": "config/frozen_protocol.yaml"
+  },
+  "ProtocolFrozenOn": {
+   "value": "13 December 2026",
+   "source": "config/frozen_protocol.yaml"
+  },
+  "CodeLockedOn": {
+   "value": "14 December 2026",
+   "source": "config/confirmatory_lock.json"
+  },
+  "UnblindedOn": {
+   "value": "15 December 2026",
+   "source": "results/real/confirmatory/UNBLINDING_RECORD.json"
+  },
+  "EvaluationAttempts": {
+   "value": "1",
+   "source": "results/real/confirmatory/UNBLINDING_RECORD.json"
   }
  },
  "pending_marks": 0,
- "abstract_words_approx": 216,
+ "abstract_words_approx": 235,
  "undefined_refs": [],
- "inputs_sha256": "5f29a381b8636e836639b2027cbd7c8a9eef189b733a53d157fc94530ec15c90",
+ "inputs_sha256": "c1fb3f27535f9c5b187aa321fa715b085d1de0b02244cfe9388a4d03933e2a94",
  "inputs_n": 83,
  "pdf": "/home/user/birads-semantic-order-retrieval/manuscript/submission/main.pdf"
 }

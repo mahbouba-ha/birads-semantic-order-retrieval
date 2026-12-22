@@ -2,6 +2,33 @@
 
 All dates are 2026. Entries for package 1.3.0 and earlier were made before any CBIS-DDSM image was read; 1.3.1 says what had been read.
 
+## Package 1.4.3 (22 December): revision after a pre-submission review; post hoc analyses
+
+No change to the protocol, the locked code (lock `28d138c2…`), the confirmatory record (`results/real/confirmatory/`,
+one attempt) or any gate decision. New results are written only to `results/real/post_hoc/` and are labelled post hoc.
+
+- **Type (a), stored outputs only** (`scripts/22_reviewer_checks_from_stored_outputs.py`; inputs: the per-query file,
+  `gates.json`, the development arrays and the CSVs): reproduces H1 and HI to 1e-12; intervals with one bootstrap
+  cluster per person (3 persons have both lesion types); why the key and backbone tables print slightly different
+  intervals (independent bootstrap seeds); tie-block composition; queries by annotation completeness; development
+  AUROC of the calibrated probabilities. Outputs: `results/real/post_hoc/reviewer_checks/`.
+- **Type (b), test queries ranked again** (`scripts/23_sensitivity_exploratory.py`; inputs: the feature bank, the
+  CSVs, the development arrays and the frozen configuration). Decided by the investigator on 22 December ("Oui, en
+  exploratoire"; `docs/investigator_decisions_2026-12-22.md`): S1, S3, S4, S5 and a complete-annotation analysis,
+  exploratory, no gate. S2 (list of flagged breasts not in the package) and S6 (digitiser not public) not run. The
+  script rebuilds the locked keys first. The embedding key and the mass concepts reproduce exactly; the refitted
+  calcification heads differ at floating-point level (11 of 157 calcification queries change, at most 1.3e-4; pooled
+  1.1e-6). This deviates from the 1e-12 rule of the post hoc procedure; the tolerances used (1e-3 per query, 1e-4
+  pooled) and the differences are recorded in `reproduction.json` and stated in the manuscript.
+- **Tests**: `tests/test_post_hoc.py` checks both reproduction steps and the invariance of S5.
+- **Manuscript** (generated text only): positioned as a methodological study with a negative result; within-tie AUC
+  described as the pathology information added at equal descriptor similarity; H3 does not use the primary key;
+  pre-registration chronology (internal lock, test descriptors used for design, superseded ResNet-18-only development
+  run); gallery (out-of-fold) versus query (refitted) heads; calibration pooled and per concept; HO by construction;
+  null hypotheses of the secondary family; "non-inferiority not established"; leakage non-detection is not proof;
+  H1 interval below 0.55; the 748 mass training lesions of Lee et al. reproduced without breast side; extraction
+  exceptions; post hoc subsection and Online Resource 1 Section S11; bibliography fix (ECCV address).
+
 ## Package 1.4.2 (22 December): manuscript retargeted to Pattern Analysis and Applications
 
 No change to the protocol, the locked code (lock `28d138c2…`), any result file or any number in the manuscript.

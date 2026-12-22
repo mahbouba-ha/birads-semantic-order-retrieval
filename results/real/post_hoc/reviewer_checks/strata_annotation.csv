@@ -1,0 +1,7 @@
+stratum,key,estimate,ci95_low,ci95_high,lower_one_sided_95,n,note
+both fields recorded,soft concepts | resnet18,0.5205929017394776,0.5026224790077504,0.5373288657298939,0.5054914337652511,317,"post hoc, descriptive, computed after unblinding from stored outputs; no gate"
+both fields recorded,embedding | resnet18,0.5283981967030231,0.5106099532132555,0.5460124705892808,0.5133956171011759,317,"post hoc, descriptive, computed after unblinding from stored outputs; no gate"
+both fields recorded,difference (soft minus embedding),-0.007805294963545455,-0.027751459031077723,0.012757534952394543,-0.025249846077636993,317,"post hoc, descriptive, computed after unblinding from stored outputs; no gate"
+a field not recorded,soft concepts | resnet18,0.5145005049516597,0.4611992773492613,0.5777552337868045,0.46824034837584616,21,"post hoc, descriptive, computed after unblinding from stored outputs; no gate"
+a field not recorded,embedding | resnet18,0.5599996277388735,0.45932376761111954,0.6523265165177697,0.4796313543937687,21,"post hoc, descriptive, computed after unblinding from stored outputs; no gate"
+a field not recorded,difference (soft minus embedding),-0.045499122787213894,-0.10848183995622684,0.022193625730078544,-0.10038200174371223,21,"post hoc, descriptive, computed after unblinding from stored outputs; no gate"
