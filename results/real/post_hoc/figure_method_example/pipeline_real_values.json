@@ -1,0 +1,38 @@
+{
+ "note": "post hoc, computed after unblinding; illustrative, from development (training partition, out-of-fold) data stored before unblinding; no test data; no gate",
+ "query": "P_00314|RIGHT|1|mass",
+ "gallery_lesion": "P_01565|RIGHT|1|mass",
+ "gallery_view": "P_01565|RIGHT|1|mass|CC",
+ "J": 1.0,
+ "S": 0.7449819952386675,
+ "query_concepts": {
+  "mass_shape=ARCHITECTURAL_DISTORTION": 0.09481006685444521,
+  "mass_shape=ASYMMETRIC_BREAST_TISSUE": 0.04002030151885311,
+  "mass_shape=FOCAL_ASYMMETRIC_DENSITY": 0.019334099022346604,
+  "mass_shape=IRREGULAR": 0.18574373673528896,
+  "mass_shape=LOBULATED": 0.3729025476145476,
+  "mass_shape=LYMPH_NODE": 0.0001974612472600133,
+  "mass_shape=OVAL": 0.2216516705601324,
+  "mass_shape=ROUND": 0.20660882564297642,
+  "mass_margins=CIRCUMSCRIBED": 0.10437107256132906,
+  "mass_margins=ILL_DEFINED": 0.26486574232022897,
+  "mass_margins=MICROLOBULATED": 0.1455954121937934,
+  "mass_margins=OBSCURED": 0.156934726735768,
+  "mass_margins=SPICULATED": 0.2917899893337827
+ },
+ "gallery_concepts": {
+  "mass_shape=ARCHITECTURAL_DISTORTION": 0.2572002761938754,
+  "mass_shape=ASYMMETRIC_BREAST_TISSUE": 0.00892740852088918,
+  "mass_shape=FOCAL_ASYMMETRIC_DENSITY": 0.017358913823286515,
+  "mass_shape=IRREGULAR": 0.1794684944189359,
+  "mass_shape=LOBULATED": 0.4191048500210307,
+  "mass_shape=LYMPH_NODE": 0.0007679181829540836,
+  "mass_shape=OVAL": 0.18711350063101598,
+  "mass_shape=ROUND": 0.10912151771809159,
+  "mass_margins=CIRCUMSCRIBED": 0.2009435124433798,
+  "mass_margins=ILL_DEFINED": 0.26096165419009315,
+  "mass_margins=MICROLOBULATED": 0.1795666986060958,
+  "mass_margins=OBSCURED": 0.16804714999633716,
+  "mass_margins=SPICULATED": 0.19164836427260745
+ }
+}

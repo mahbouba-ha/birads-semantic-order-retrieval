@@ -1,0 +1,32 @@
+{
+ "note": "post hoc, computed after unblinding; illustrative, from development (training partition, out-of-fold) data stored before unblinding; no test data; no gate",
+ "selection_rule": "among eligible mass development queries whose top tie block holds 10 to 30 gallery lesions (small enough for this script's chart to draw every lesion of the block, large enough for a non-trivial tie), the query whose soft-concept within-tie AUC is closest to the median AUC of all eligible mass development queries; ties broken by lesion id. The example is therefore typical in within-tie AUC; it is not chosen for how its images look.",
+ "query": "P_00314|RIGHT|1|mass",
+ "descriptors": {
+  "shape": "lobulated",
+  "margins": "microlobulated"
+ },
+ "query_pathology": "malignant",
+ "gallery_size": 781,
+ "J_levels": {
+  "0": 541,
+  "0.166667": 2,
+  "0.25": 44,
+  "0.416667": 3,
+  "0.5": 162,
+  "0.75": 8,
+  "1": 21
+ },
+ "top_block_size": 21,
+ "arbitrary_order_auc": 0.6442307692307693,
+ "top_block_same_pathology": 13,
+ "gallery_excludes": "the query patient's own lesions",
+ "within_tie_auc": 0.5192307692307693,
+ "median_eligible_auc": 0.520792160737813,
+ "eligible_queries": 612,
+ "block_size_window": [
+  10,
+  30
+ ],
+ "candidates_10_30": 162
+}

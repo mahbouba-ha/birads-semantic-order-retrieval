@@ -1,0 +1,118 @@
+{
+ "note": "post hoc, computed after unblinding; illustrative, from development (training partition, out-of-fold) data stored before unblinding; no test data; no gate",
+ "query_view": "P_00314|RIGHT|1|mass|CC",
+ "shown": [
+  {
+   "row": 0,
+   "rank": 1,
+   "lesion_id": "P_01725|RIGHT|1|mass",
+   "view_id": "P_01725|RIGHT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.4084416739837757
+  },
+  {
+   "row": 0,
+   "rank": 2,
+   "lesion_id": "P_01239|RIGHT|1|mass",
+   "view_id": "P_01239|RIGHT|1|mass|CC",
+   "same_pathology": false,
+   "S": 0.5844217867212067
+  },
+  {
+   "row": 0,
+   "rank": 3,
+   "lesion_id": "P_01876|LEFT|1|mass",
+   "view_id": "P_01876|LEFT|1|mass|CC",
+   "same_pathology": false,
+   "S": 0.6962903358618795
+  },
+  {
+   "row": 0,
+   "rank": 4,
+   "lesion_id": "P_01775|LEFT|1|mass",
+   "view_id": "P_01775|LEFT|1|mass|MLO",
+   "same_pathology": true,
+   "S": 0.4962695447275522
+  },
+  {
+   "row": 0,
+   "rank": 5,
+   "lesion_id": "P_00146|RIGHT|1|mass",
+   "view_id": "P_00146|RIGHT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.7111167963993407
+  },
+  {
+   "row": 0,
+   "rank": 6,
+   "lesion_id": "P_01434|LEFT|1|mass",
+   "view_id": "P_01434|LEFT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.5218945566184019
+  },
+  {
+   "row": 0,
+   "rank": 7,
+   "lesion_id": "P_00265|RIGHT|1|mass",
+   "view_id": "P_00265|RIGHT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.7073863894654894
+  },
+  {
+   "row": 1,
+   "rank": 1,
+   "lesion_id": "P_01565|RIGHT|1|mass",
+   "view_id": "P_01565|RIGHT|1|mass|CC",
+   "same_pathology": false,
+   "S": 0.7449819952386675
+  },
+  {
+   "row": 1,
+   "rank": 2,
+   "lesion_id": "P_01844|RIGHT|1|mass",
+   "view_id": "P_01844|RIGHT|1|mass|MLO",
+   "same_pathology": true,
+   "S": 0.726433799134108
+  },
+  {
+   "row": 1,
+   "rank": 3,
+   "lesion_id": "P_00146|RIGHT|1|mass",
+   "view_id": "P_00146|RIGHT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.7111167963993407
+  },
+  {
+   "row": 1,
+   "rank": 4,
+   "lesion_id": "P_00265|RIGHT|1|mass",
+   "view_id": "P_00265|RIGHT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.7073863894654894
+  },
+  {
+   "row": 1,
+   "rank": 5,
+   "lesion_id": "P_01876|LEFT|1|mass",
+   "view_id": "P_01876|LEFT|1|mass|CC",
+   "same_pathology": false,
+   "S": 0.6962903358618795
+  },
+  {
+   "row": 1,
+   "rank": 6,
+   "lesion_id": "P_00849|LEFT|1|mass",
+   "view_id": "P_00849|LEFT|1|mass|CC",
+   "same_pathology": true,
+   "S": 0.6126914151838943
+  },
+  {
+   "row": 1,
+   "rank": 7,
+   "lesion_id": "P_00900|LEFT|1|mass",
+   "view_id": "P_00900|LEFT|1|mass|MLO",
+   "same_pathology": true,
+   "S": 0.6071168352518534
+  }
+ ]
+}
