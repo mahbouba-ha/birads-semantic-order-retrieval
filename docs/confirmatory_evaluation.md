@@ -62,9 +62,10 @@ that the protocol did not fully specify. Read them before setting `CONFIRM_UNBLI
 
 - **D8, H1 power.** Under H1's rule (lower bound above 0.50 **and** point estimate at least 0.55), power at a true
   AUC of exactly 0.55 cannot exceed about one half, so the pre-registered power check classifies H1 as an estimate.
-  `docs/statistical_limitations.md` recommends keeping the rule and thresholds and fixing now how H1's interval is
-  read (R1). It also documents that HL for calcifications on the test partition rejects even without leakage, and
-  recommends an amendment for the investigator's decision before stage 4 (R2).
+  The pre-unblinding recommendation (a working note, not in this repository) was to keep the rule and thresholds and
+  fix how H1's interval is read (R1). It also documented that HL for calcifications on the test partition rejects even without leakage, and
+  recommended an amendment for the investigator's decision before stage 4 (R2); both are decisions 2 and 3 of
+  `docs/investigator_decisions_2026-12-15.md`.
 - **D2, one-sided bounds.** "One-sided at alpha 0.05" is read as the 5th percentile. The descriptor-only power
   tables of package 1.0 used the 2.5th percentile, which is stricter.
 

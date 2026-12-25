@@ -28,7 +28,6 @@ numbers are not results about CBIS-DDSM.
 | `src/stages.py` | Stage view selection (nested, training-only before stage 4), exact transfer sizes, gate checks and overrides |
 | `src/encoders.py` | ResNet-18 (primary), ResNet-50, DINOv2 ViT-S/14, Mammo-CLIP B5 (strict-load check), with licence and provenance |
 | `src/audit.py` | Photometric handling, preprocessing audit, crop-in-full-mammogram localisation, inspection gallery |
-| `docs/statistical_limitations.md` | H1 power and HL precision: what the simulations show, and a recommendation (no threshold changed) |
 | `src/confirm.py`, `scripts/run_confirmatory.py` | Development selection, code lock and the single confirmatory evaluation (`docs/confirmatory_evaluation.md`) |
 | `notebooks_src/08_development_selection.py` | Training partition only: HF, the strongest visual baseline for HI (chosen here), power before unblinding |
 | `notebooks_src/09_confirmatory_evaluation.py` | Test queries against the training gallery, once: five gates, Holm-corrected secondary family, same-backbone and baseline comparisons |
@@ -49,7 +48,6 @@ numbers are not results about CBIS-DDSM.
 | `notebooks/07_statistical_analysis.ipynb` | Patient-bootstrap intervals, paired differences, leakage profile, concept intervention, pilot stop rule |
 | `results/protocol_descriptor_only/` | Outputs of script 00 (real descriptor data) |
 | `results/smoke_test_synthetic/` | Outputs of the software test (synthetic images; `cache/` left out of the archive) |
-| `docs/competitor_comparison.md` | Similarity, reranking, constraint, objective and evaluation of the competing concept-retrieval work |
 | `CHANGELOG.md` | Every protocol change, with date and reason |
 
 ## Requirements
@@ -88,8 +86,7 @@ python scripts/run_confirmatory.py develop  --run full_idc --csv-dir data/csv --
 python scripts/run_confirmatory.py evaluate --run full_idc --csv-dir data/csv --feature-bank bank                # once
 ```
 
-See `docs/staged_execution.md`, `docs/encoders_and_preprocessing_audit.md`, `docs/remote_access_feasibility.md`,
-`docs/feature_bank_spec.md`, `docs/image_integrity_report.md` and `docs/execution_plan_idc.md`.
+See `docs/staged_execution.md` and `docs/feature_bank_spec.md`.
 
 ## Execution, route A (TCIA download)
 

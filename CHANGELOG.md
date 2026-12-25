@@ -2,6 +2,14 @@
 
 All dates are 2026. Entries for package 1.3.0 and earlier were made before any CBIS-DDSM image was read; 1.3.1 says what had been read.
 
+## Working notes removed from the repository (25 December)
+
+At the corresponding author's request (code only on GitHub), six internal working notes in `docs/` were removed from the
+current version (competitor comparison, remote-access feasibility, IDC execution plan, image-integrity report, encoder and
+preprocessing audit, statistical-limitations memo); they remain in the git history. Kept: the run guides
+(`QUICKSTART_colab.md`, `confirmatory_evaluation.md`, `staged_execution.md`), the feature-bank schema and the dated
+investigator-decision records, which the supplementary material cites for the post hoc disclosure.
+
 ## Manuscript removed from the repository (25 December)
 
 At the corresponding author's request ("remove it", 25 Dec 2026), the article and the files that hold its text are no
