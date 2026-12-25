@@ -2,6 +2,14 @@
 
 All dates are 2026. Entries for package 1.3.0 and earlier were made before any CBIS-DDSM image was read; 1.3.1 says what had been read.
 
+## Manuscript removed from the repository (25 December)
+
+At the corresponding author's request ("remove it", 25 Dec 2026), the article and the files that hold its text are no
+longer part of the repository's current version: `manuscript/` (template, bibliography, build scripts, generated
+PDFs and supplement), `scripts/check_manuscript_provenance.py` and `tests/test_provenance.py`, which check that
+manuscript. They remain in the git history up to 0db0469. No protocol file, locked code, result file or other check is
+changed; the Stop hook and CI skip the provenance step when no built manuscript is present.
+
 ## Illustration scripts with real data (25 December; post hoc, code only)
 
 Post hoc, computed after unblinding, development data only (no test data, no gate; decision record

@@ -176,8 +176,9 @@ not exclude a true effect between 0.50 and about 0.57.
   reason and would be reported.
 - Not run: the protocol's sensitivity analyses S1-S5 (they need a second test evaluation), digitiser strata (S6,
   not recoverable), the reader study (H7), an external cohort (H8) and the Mammo-CLIP baseline (no checkpoint).
-- Manuscript and supplementary material: `manuscript/submission/` (built by `manuscript/build_manuscript.py` and
-  `manuscript/build_supplement.py` from the result files).
+- Manuscript and supplementary material: not in this repository (removed on 25 Dec 2026; the article is under
+  review). The repository holds the code, the frozen protocol and code lock, and the result files that the article's
+  tables and figures are built from.
 
 ## Defensibility guard (package 1.4.1)
 
@@ -185,11 +186,11 @@ The guard layer in `.claude/` (with `CLAUDE.md`) is loaded by the coding assista
 
 | Piece | What it does |
 | --- | --- |
-| `.claude/settings.json` deny rules + `hooks/protocol_guard.py` (PreToolUse) | blocks edits to locked files, `config/`, `results/real/`, the feature bank and the generated manuscript, and any second confirmatory run or re-lock |
-| `hooks/defensibility_gate.py` (Stop) | a turn cannot end while the lock is broken, a second evaluation is recorded, ruff finds a bug, a test fails or `scripts/check_manuscript_provenance.py` fails; about 3 s, instant when nothing changed |
+| `.claude/settings.json` deny rules + `hooks/protocol_guard.py` (PreToolUse) | blocks edits to locked files, `config/`, `results/real/`, the feature bank and the generated manuscript (when present), and any second confirmatory run or re-lock |
+| `hooks/defensibility_gate.py` (Stop) | a turn cannot end while the lock is broken, a second evaluation is recorded, ruff finds a bug, a test fails or, when a built manuscript is present, its number-provenance check fails (the manuscript and that check are not in this repository); about 3 s, instant when nothing changed |
 | `agents/methods-auditor.md` | read-only referee: test-set use, traceability, gate reporting, post-hoc labelling, synthetic vs real, language |
 | `agents/performance-profiler.md` | profiles and proposes speedups with an equivalence test; locked code only as a proposal |
-| `skills/submission-check` | rebuilds both PDFs and runs every pre-submission check into `manuscript/submission/submission_check.md` |
+| `skills/submission-check` | the authors' pre-submission check; needs the manuscript sources, which are not in this repository |
 | `skills/post-hoc-analysis` (`/post-hoc-analysis <what>`) | the only allowed route for an analysis added after unblinding |
 
 Set up once: `python -m venv .venv && .venv/bin/pip install -r requirements-ci.txt` (plus the pipeline's own
